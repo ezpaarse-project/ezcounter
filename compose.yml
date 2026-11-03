@@ -7,10 +7,10 @@ services:
       - path: .env.local
         required: false
     volumes:
-      - ./data/db:/var/lib/postgresql
+      - postgres-data:/var/lib/postgresql
     restart: unless-stopped
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready']
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
       interval: 1s
       timeout: 3s
       retries: 5
@@ -84,7 +84,7 @@ services:
         required: false
     restart: unless-stopped
     volumes:
-      - ./data/harvester:/var/lib/ezcounter-harvester
+      - harvester-data:/var/lib/ezcounter-harvester
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -103,3 +103,9 @@ services:
       postgres:
         condition: service_healthy
     # Health check is built-in the image
+
+volumes:
+  postgres-data:
+    driver: local
+  harvester-data:
+    driver: local

@@ -121,5 +121,5 @@ export const router: FastifyPluginAsyncZod = async (fastify) => {
     import('./available-releases')
   );
 
-  await fastify.register(routes);
+  await routes(fastify, {});
 };

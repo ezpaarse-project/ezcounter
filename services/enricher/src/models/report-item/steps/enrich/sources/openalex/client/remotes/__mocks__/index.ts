@@ -16,4 +16,4 @@ export const createOpenAlexStore = vi
 
 export const createOpenAlexRemote = vi
   .fn<typeof original.createOpenAlexRemote>()
-  .mockReturnValue(mockedRemote);
+  .mockResolvedValue(mockedRemote);

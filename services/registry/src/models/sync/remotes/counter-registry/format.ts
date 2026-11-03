@@ -72,7 +72,7 @@ function isReleaseSupported(release: string): release is '5' | '5.1' {
   }
 
   logger.warn({
-    msg: 'Reference to a unsupported release from official registry',
+    msg: 'Reference to a unavailable release from official registry',
     release,
   });
 

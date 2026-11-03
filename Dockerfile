@@ -24,7 +24,9 @@ COPY . .
 RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm pnpm --store-dir /var/cache/pnpm ci
 
 # Run check to ensure everything can be bundled safely
-RUN --mount=type=cache,id=turbo,target=/turbo pnpm turbo run check
+RUN --mount=type=cache,id=turbo,target=/turbo \
+  pnpm turbo run db:generate && \
+  pnpm turbo run check
 
 # endregion
 # ---

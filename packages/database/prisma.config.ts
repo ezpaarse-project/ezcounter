@@ -5,7 +5,7 @@ import { defineConfig } from 'prisma/config';
 
 const url = URL.parse(env.POSTGRES_URL || '');
 if (url) {
-  url.username = env.POSTGRES_USERNAME || '';
+  url.username = env.POSTGRES_USER || '';
   url.password = env.POSTGRES_PASSWORD || '';
 }
 

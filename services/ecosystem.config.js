@@ -48,7 +48,7 @@ const dbEnv = {
   POSTGRES_URL:
     process.env['POSTGRES_URL'] ||
     'postgres://database:5432/ezcounter?schema=default',
-  POSTGRES_USERNAME: env('POSTGRES_USERNAME', 'postgres'),
+  POSTGRES_USER: env('POSTGRES_USER', 'postgres'),
 };
 
 const redisEnv = {

@@ -86,5 +86,5 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
 export const router: FastifyPluginAsyncZod = async (fastify) => {
   await fastify.registerModule('/:reportId', import('./_reportId'));
 
-  await fastify.register(routes);
+  await routes(fastify, {});
 };

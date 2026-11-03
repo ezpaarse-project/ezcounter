@@ -20,7 +20,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
       buildResponse(reply, {
         description: 'COUNTER Registry for ezCOUNTER',
         ezcRegistry: {
-          baseURL: new URL(request.host).href,
+          baseURL: `${request.protocol}://${request.host}${request.url}`,
           // TODO: do the counts
           hosts: 0,
           version: appVersion,
@@ -50,5 +50,5 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
 
 // Router of the module (routes + sub-modules)
 export const router: FastifyPluginAsyncZod = async (fastify) => {
-  await fastify.register(router);
+  await routes(fastify, {});
 };

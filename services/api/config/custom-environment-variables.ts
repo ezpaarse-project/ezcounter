@@ -75,7 +75,7 @@ const envDefinition: EnvOfConfig<typeof defaultConfig> = {
   /** PostgreSQL configuration */
   postgres: {
     url: defineString('POSTGRES_URL'),
-    username: defineString('POSTGRES_USERNAME'),
+    username: defineString('POSTGRES_USER'),
     password: defineString('POSTGRES_PASSWORD'),
   },
   /** Remote data hosts configuration */

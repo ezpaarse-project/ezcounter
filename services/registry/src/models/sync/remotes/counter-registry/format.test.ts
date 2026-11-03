@@ -224,7 +224,7 @@ describe('format registry service', () => {
     });
   });
 
-  it('should skip unsupported release', () => {
+  it('should skip unavailable release', () => {
     expect.assertions(1);
 
     const release = formatServiceToRelease(
@@ -263,7 +263,7 @@ describe('format registry report', () => {
     expect(report).toHaveProperty('supported', true);
   });
 
-  it('should skip unsupported release', () => {
+  it('should skip unavailable release', () => {
     expect.assertions(1);
 
     const report = formatReport(

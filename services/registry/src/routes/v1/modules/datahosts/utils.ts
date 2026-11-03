@@ -4,7 +4,7 @@ import type { DataHostReleaseID } from '~/models/datahost-release/dto';
 import type { DataHostReportID } from '~/models/datahost-report/dto';
 import { DataHostModel } from '~/models/datahost';
 import { DataHostReleaseModel } from '~/models/datahost-release';
-import { DataHostReportModel } from '~/models/datahost-report/__mocks__';
+import { DataHostReportModel } from '~/models/datahost-report';
 
 import { HTTPError } from '~/routes/v1/shared/errors';
 
