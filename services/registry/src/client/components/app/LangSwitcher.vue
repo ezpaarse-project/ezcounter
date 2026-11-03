@@ -1,49 +1,50 @@
+<script lang="ts">
+  import enFlag from '../../assets/locales/en.svg';
+  import frFlag from '../../assets/locales/fr.svg';
+
+  const langs: Record<string, { flag: string; title?: string }> = {
+    en: {
+      flag: enFlag,
+      title: 'English',
+    },
+    fr: {
+      flag: frFlag,
+      title: 'Français',
+    },
+  };
+</script>
+
 <script setup lang="ts">
   import { mdiTranslate } from '@mdi/js';
   import { computed } from 'vue';
   import { useI18n } from 'vue-i18n';
 
-  import enFlag from '../../assets/locales/en.svg';
-  import frFlag from '../../assets/locales/fr.svg';
+  const { locale, availableLocales } = useI18n();
 
-  const { locale } = useI18n();
-
-  const langs = [
-    {
-      flag: enFlag,
-      text: 'English',
-      value: 'en',
-    },
-    {
-      flag: frFlag,
-      text: 'Français',
-      value: 'fr',
-    },
-  ];
-
-  const current = computed(
-    () => langs.find(({ value }) => value === locale.value) ?? langs[0]
+  const locales = computed(() =>
+    // oxlint-disable-next-line oxc/no-map-spread
+    availableLocales.map((value) => ({ title: value, value, ...langs[value] }))
   );
 </script>
 
 <template>
   <v-menu>
     <template #activator="{ props }">
-      <v-btn :icon="mdiTranslate" v-bind="props"> </v-btn>
+      <v-btn :icon="mdiTranslate" v-bind="props" />
     </template>
 
-    <v-list>
-      <v-list-item
-        v-for="lang in langs"
-        :key="lang.value"
-        :title="lang.text"
-        :active="lang.value === current.value"
-        @click="locale = lang.value"
-      >
-        <template #prepend>
-          <img :src="lang.flag" width="32px" class="mr-2" />
-        </template>
-      </v-list-item>
+    <v-list data-testid="locales-list" :items="locales">
+      <template #item="{ props }">
+        <v-list-item
+          :active="props.value === locale"
+          v-bind="props"
+          @click="locale = props.value"
+        >
+          <template #prepend>
+            <img :src="langs[props.value].flag" width="32px" class="mr-2" />
+          </template>
+        </v-list-item>
+      </template>
     </v-list>
   </v-menu>
 </template>

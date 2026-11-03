@@ -22,8 +22,6 @@
     "fmt": "oxfmt",
     "lint": "oxlint",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest watch",
     "check": "tsc --noEmit --skipLibCheck"
   },
   "devDependencies": {

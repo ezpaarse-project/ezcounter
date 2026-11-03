@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import fastify from '@fastify/vite/plugin';
 import i18n from '@intlify/unplugin-vue-i18n/vite';
 import vue from '@vitejs/plugin-vue';
+import { playwright } from '@vitest/browser-playwright';
 import fonts from 'unplugin-fonts/vite';
 import vuetify from 'vite-plugin-vuetify';
 import { defineConfig } from 'vitest/config';
@@ -47,5 +48,23 @@ export default defineConfig({
     vuetify(),
   ],
 
+  resolve: {
+    tsconfigPaths: true,
+  },
+
   root: import.meta.dirname,
+
+  test: {
+    browser: {
+      enabled: true,
+      headless: true,
+      instances: [
+        { browser: 'chromium' },
+        { browser: 'firefox' },
+        { browser: 'webkit' },
+      ],
+      provider: playwright(),
+    },
+    setupFiles: ['vitest-browser-vue', './__tests__/setup.ts'],
+  },
 });

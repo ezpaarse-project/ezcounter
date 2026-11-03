@@ -10,6 +10,16 @@
     },
     "build": {
       "dependsOn": ["build:client", "build:server"]
+    },
+    "check:server": {},
+    "check:client": {},
+    "check": {
+      "dependsOn": ["check:server"]
+    },
+    "test:server": {},
+    "test:client": {},
+    "test": {
+      "dependsOn": ["test:server", "test:client"]
     }
   }
 }

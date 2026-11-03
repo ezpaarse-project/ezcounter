@@ -20,8 +20,6 @@
     "lint": "oxlint",
     "check": "tsc --noEmit --skipLibCheck",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest watch",
     "build": "tsdown",
     "start": "node --enable-source-maps dist/app.mjs"
   },

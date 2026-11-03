@@ -4,6 +4,7 @@ import { en, fr } from 'vuetify/locale';
 
 export default createI18n({
   fallbackLocale: 'en',
+  legacy: false,
   locale: 'en',
   messages: {
     en: {

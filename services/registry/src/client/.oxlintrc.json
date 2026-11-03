@@ -23,10 +23,17 @@
 
   "overrides": [
     {
-      "files": ["./**/*.vue"],
+      "files": ["./**/*.vue", "./**/vue.d.ts"],
       "rules": {
         // Vue is always using modules
         "import/unambiguous": "off",
+        // Vue conventions
+        "unicorn/filename-case": "off"
+      }
+    },
+    {
+      "files": ["./**/*.test.ts"],
+      "rules": {
         // Vue conventions
         "unicorn/filename-case": "off"
       }
