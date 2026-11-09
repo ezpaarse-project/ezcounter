@@ -7,6 +7,7 @@ export default defineConfig([
   // App
   {
     clean: false,
+    copy: [{ from: 'src/public', to: 'public' }],
     entry: 'src/app.ts',
     format: 'esm',
     minify: true,

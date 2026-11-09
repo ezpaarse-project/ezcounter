@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { render } from '~/client/__tests__/render.ts';
-import vuetify from '~/client/plugins/vuetify.ts';
+import { render } from '@/__tests__/render.ts';
+import vuetify from '@/plugins/vuetify.ts';
 
 import Component from './ThemeSwitcher.vue';
 

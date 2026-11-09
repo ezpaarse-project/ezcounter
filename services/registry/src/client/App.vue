@@ -12,6 +12,10 @@
   <v-app>
     <v-layout>
       <v-app-bar :title="t('app.name')" color="primary">
+        <template #prepend>
+          <v-img src="/favicon+white.svg" width="32" class="ml-2" />
+        </template>
+
         <template #append>
           <div class="d-flex ga-1">
             <AppLangSwitcher />

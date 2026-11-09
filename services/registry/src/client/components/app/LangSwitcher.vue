@@ -1,6 +1,6 @@
 <script lang="ts">
-  import enFlag from '../../assets/locales/en.svg';
-  import frFlag from '../../assets/locales/fr.svg';
+  import enFlag from '@/assets/locales/en.svg';
+  import frFlag from '@/assets/locales/fr.svg';
 
   const langs: Record<string, { flag: string; title?: string }> = {
     en: {

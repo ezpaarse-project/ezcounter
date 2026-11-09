@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
 
-import { render } from '~/client/__tests__/render.ts';
-import i18n from '~/client/plugins/i18n.ts';
+import { render } from '@/__tests__/render.ts';
+import i18n from '@/plugins/i18n.ts';
 
 import Component from './LangSwitcher.vue';
 

@@ -36,6 +36,15 @@
       {
         "groupName": "value-internal_models",
         "elementNamePattern": ["~/models/**"]
+      },
+      {
+        "groupName": "type-client",
+        "elementNamePattern": ["@/**"],
+        "modifiers": ["type"]
+      },
+      {
+        "groupName": "value-client",
+        "elementNamePattern": ["@/**"]
       }
     ],
     "newlinesBetween": false,
@@ -57,6 +66,9 @@
       { "newlinesBetween": true },
       "type-internal",
       "value-internal",
+      { "newlinesBetween": true },
+      "type-client",
+      "value-client",
       { "newlinesBetween": true },
       ["type-parent", "type-sibling", "type-index"],
       ["value-parent", "value-sibling", "value-index"],
