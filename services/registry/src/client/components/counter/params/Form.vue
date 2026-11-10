@@ -324,6 +324,7 @@
           :multiple="KNOWN_PARAMS[param.key]?.type === 'multiple'"
           :chips="KNOWN_PARAMS[param.key]?.type === 'multiple'"
           :rules="rules.value"
+          :disabled="!param.key"
           variant="outlined"
           density="compact"
           hide-details="auto"
@@ -334,13 +335,13 @@
         />
       </v-col>
 
-      <v-col cols="2">
+      <v-col cols="2" class="text-end">
         <v-btn
           :text="t('counter.params.form.actions.delete.label')"
-          :prepend-icon="mdiDelete"
+          :append-icon="mdiDelete"
           color="error"
-          variant="outlined"
-          class="h-100 w-100"
+          variant="flat"
+          height="40"
           @click="deleteParam(id)"
         />
       </v-col>
@@ -348,7 +349,7 @@
 
     <v-btn
       :text="t('counter.params.form.actions.add.label')"
-      :prepend-icon="mdiPlus"
+      :append-icon="mdiPlus"
       color="success"
       variant="flat"
       block
