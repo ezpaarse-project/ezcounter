@@ -142,7 +142,8 @@ export class DataHostModel extends Model {
    */
   async updateLocal(input: Omit<UpdateDataHost, 'local'>): Promise<DataHost> {
     const source = await this.findOne(input.id);
-    const target = merge(source, input);
+    // `merge` mutates the target, so we're merging the source in a new object to avoid empty diffs
+    const target = merge(merge({}, source), input);
 
     await createDataHostChange(
       {

@@ -69,7 +69,8 @@ export class DataHostReleaseModel extends Model {
       return source;
     }
 
-    const target = merge(source, { supported: true });
+    // `merge` mutates the target, so we're merging the source in a new object to avoid empty diffs
+    const target = merge(merge({}, source), { supported: true });
 
     await createDataHostReleaseChange(
       {
@@ -170,7 +171,8 @@ export class DataHostReleaseModel extends Model {
    */
   async updateLocal(input: UpdateDataHostRelease): Promise<DataHostRelease> {
     const source = await this.findOne(input);
-    const target = merge(source, input);
+    // `merge` mutates the target, so we're merging the source in a new object to avoid empty diffs
+    const target = merge(merge({}, source), input);
 
     await createDataHostReleaseChange(
       {

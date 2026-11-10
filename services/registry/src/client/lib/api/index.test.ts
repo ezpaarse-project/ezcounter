@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { ErrorResponse } from '~/routes/v1/shared/responses.ts';
 
-import { $fetch } from './api.ts';
+import { $fetch } from './index.ts';
 
 describe('api wrapper', () => {
   it('should call ofetch with baseURL', async () => {

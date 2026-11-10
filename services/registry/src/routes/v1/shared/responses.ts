@@ -184,3 +184,8 @@ export function buildResponse<Content, Meta = undefined>(
  * Validation for an empty response
  */
 export const EmptyResponse = z.null().describe('Success response');
+
+/**
+ * Type for an empty response
+ */
+export type EmptyResponse = z.infer<typeof EmptyResponse>;

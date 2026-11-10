@@ -1,2 +1,92 @@
 app:
   name: ezCOUNTER Registry
+
+  nav:
+    datahosts: Data Hosts
+
+  rules:
+    required: This field is required
+    duplicate: This value already exists
+
+datahosts:
+  table:
+    title: Data Hosts
+
+    columns:
+      name: Name
+      actions: Actions
+
+    actions:
+      add: Add a new data host
+      refresh: Refresh table
+      search: Search
+
+  form:
+    title:
+      create: Register a data host
+      update: Update data host's informations
+      delete: Unregister a data host
+
+    description:
+      delete: ...
+
+    sections:
+      general:
+        title: General
+
+    fields:
+      name:
+        label: Name
+      params:
+        label: Advanced params
+        description: If requests to the data host require additional parameters in the query string, enter them below.
+
+    actions:
+      open-source:
+        label: Open host in source
+      cancel:
+        label: Cancel
+      save:
+        label: Save
+      delete:
+        label: Delete
+
+    toasts:
+      created:
+        text: Data host registered
+      edited:
+        text: Data host informations updated
+      deleted:
+        text: Data host unregistered
+
+counter:
+  params:
+    form:
+      fields:
+        key:
+          label: Key
+          values:
+            access_method: List of Access_Methods (Regular, TDM) to include
+            access_type: List of Access_Types (Controlled, Open, Free_To_Read) to include
+            attributed: Usage attributed (or not) to institutions
+            attributes_to_show: List of extra elements to show as separate columns, otherwise usage is rolled up
+            author: Identifier of a specific author
+            country_code: List of Country_Codes to include
+            data_type: List of Data_Types to include
+            database: Name of a specific database
+            granularity: Month (default) or Totals (no monthly breakdown)
+            include_component_details: Include item component details
+            include_parent_details: Include item parent details (e.g. the journal of an article)
+            item_id: Identifier of a specific title
+            metric_type: List of Metric_Types to include
+            platform: Platform to report on
+            subdivision_code: List of Subdivision_Codes to include
+            yop: List of years or ranges (yyyy or yyyy-yyyy) of publication to include
+        value:
+          label: Value
+
+      actions:
+        delete:
+          label: Remove parameter
+        add:
+          label: Add new parameter

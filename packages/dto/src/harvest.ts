@@ -68,7 +68,7 @@ export const HarvestAdditionalParams = z
     data_type: z.array(z.string()).optional(),
     database: z.string().optional(),
     granularity: z.string().optional(),
-    include_components_details: z.boolean().optional(),
+    include_component_details: z.boolean().optional(),
     include_parent_details: z.boolean().optional(),
     item_id: z.string().optional(),
     metric_type: z.array(z.string()).optional(),

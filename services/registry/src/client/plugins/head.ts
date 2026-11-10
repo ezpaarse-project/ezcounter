@@ -6,7 +6,7 @@ export default createHead({
       htmlAttrs: { lang: 'en' },
       link: [
         {
-          href: '/favicon.svg',
+          href: 'favicon.svg',
           rel: 'icon',
           sizes: 'any',
           type: 'image/svg+xml',

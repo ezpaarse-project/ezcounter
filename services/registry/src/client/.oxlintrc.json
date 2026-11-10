@@ -32,7 +32,7 @@
       }
     },
     {
-      "files": ["./**/*.test.ts"],
+      "files": ["./composables/*.ts", "./**/*.test.ts"],
       "rules": {
         // Vue conventions
         "unicorn/filename-case": "off"
