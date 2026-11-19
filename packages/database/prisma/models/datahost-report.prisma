@@ -3,7 +3,7 @@ model DataHostReport {
   /// ID of the data host
   dataHostId String
   /// COUNTER Release
-  release    String
+  releaseId  String
   /// COUNTER report ID
   reportId   String
 
@@ -23,11 +23,11 @@ model DataHostReport {
   updatedAt DateTime? @updatedAt
 
   /// The release supported by data host
-  supportedRelease DataHostRelease        @relation(fields: [dataHostId, release], references: [dataHostId, release], onDelete: Cascade)
+  supportedRelease DataHostRelease        @relation(fields: [dataHostId, releaseId], references: [dataHostId, releaseId], onDelete: Cascade)
   /// Local changes to apply
   changes          DataHostReportChange[]
 
-  @@id([dataHostId, release, reportId])
+  @@id([dataHostId, releaseId, reportId])
 }
 
 model DataHostReportChange {
@@ -36,7 +36,7 @@ model DataHostReportChange {
   /// ID of the data host
   dataHostId String
   /// COUNTER Release
-  release    String
+  releaseId  String
   /// COUNTER report ID
   reportId   String
 
@@ -47,5 +47,5 @@ model DataHostReportChange {
   createdAt DateTime @default(now())
 
   /// The report supported by data host
-  target DataHostReport @relation(fields: [dataHostId, release, reportId], references: [dataHostId, release, reportId], onDelete: Cascade)
+  target DataHostReport @relation(fields: [dataHostId, releaseId, reportId], references: [dataHostId, releaseId, reportId], onDelete: Cascade)
 }

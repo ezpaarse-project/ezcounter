@@ -18,7 +18,10 @@ describe('delete release supported by Data Host', () => {
       release: 1,
     });
 
-    await deleteDataHostRelease({ dataHostId: 'id', release: '5.1' }, dbClient);
+    await deleteDataHostRelease(
+      { dataHostId: 'id', releaseId: '5.1' },
+      dbClient
+    );
 
     expect(dbClient.$transaction).toHaveBeenCalledOnce();
     expect(mockedTx.dataHostRelease.delete).toHaveBeenCalledExactlyOnceWith({
@@ -41,7 +44,7 @@ describe('delete release supported by Data Host', () => {
     vi.mocked(mockedTx.dataHostRelease.count).mockResolvedValueOnce(0);
 
     const promise = deleteDataHostRelease(
-      { dataHostId: 'id', release: '5.1' },
+      { dataHostId: 'id', releaseId: '5.1' },
       dbClient
     );
 

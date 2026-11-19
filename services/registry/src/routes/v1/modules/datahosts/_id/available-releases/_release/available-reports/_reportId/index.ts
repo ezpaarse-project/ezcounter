@@ -26,7 +26,7 @@ import {
  */
 const ModuleParams = z.object({
   id: z.string().min(1).describe('ID of the data host'),
-  release: z.literal(['5', '5.1']).describe('Release'),
+  releaseId: z.literal(['5', '5.1']).describe('Release'),
   reportId: z.string().toLowerCase().describe('Report ID'),
 });
 
@@ -34,13 +34,13 @@ const ModuleParams = z.object({
 export const routes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.route({
     handler: async (request, reply) => {
-      const { id, release, reportId } = request.params;
+      const { id, releaseId, reportId } = request.params;
 
       const reports = new DataHostReportModel();
 
       return buildResponse(
         reply,
-        await reports.findOne({ dataHostId: id, release, reportId })
+        await reports.findOne({ dataHostId: id, releaseId, reportId })
       );
     },
     method: 'GET',
@@ -48,7 +48,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
       ({ params }): Promise<void> =>
         assertReportRegistered({
           dataHostId: params.id,
-          release: params.release,
+          releaseId: params.releaseId,
           reportId: params.reportId,
         }),
     ],
@@ -70,13 +70,13 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
 
   fastify.route({
     handler: async (request, reply) => {
-      const { id, release, reportId } = request.params;
+      const { id, releaseId, reportId } = request.params;
 
       const reports = new DataHostReportModel();
 
       const exists = await reports.doesExists({
         dataHostId: id,
-        release,
+        releaseId,
         reportId,
       });
 
@@ -84,13 +84,13 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
         ? await reports.updateLocal({
             ...request.body,
             dataHostId: id,
-            release,
+            releaseId,
             reportId,
           })
         : await reports.createLocal({
             ...request.body,
             dataHostId: id,
-            release,
+            releaseId,
             reportId,
           });
 
@@ -105,19 +105,19 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
       ({ params }): Promise<void> =>
         assertReleaseRegistered({
           dataHostId: params.id,
-          release: params.release,
+          releaseId: params.releaseId,
         }),
     ],
     schema: {
       body: z.intersection(
         CreateDataHostReport.omit({
           dataHostId: true,
-          release: true,
+          releaseId: true,
           reportId: true,
         }),
         UpdateDataHostReport.omit({
           dataHostId: true,
-          release: true,
+          releaseId: true,
           reportId: true,
         })
       ),
@@ -139,13 +139,13 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
 
   fastify.route({
     handler: async (request, reply) => {
-      const { id, release, reportId } = request.params;
+      const { id, releaseId, reportId } = request.params;
 
       const reports = new DataHostReportModel();
 
       await reports.delete({
         dataHostId: id,
-        release,
+        releaseId,
         reportId,
       });
 
@@ -156,7 +156,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
       ({ params }): Promise<void> =>
         assertReleaseRegistered({
           dataHostId: params.id,
-          release: params.release,
+          releaseId: params.releaseId,
         }),
     ],
     schema: {

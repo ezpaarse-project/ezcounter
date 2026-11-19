@@ -41,7 +41,7 @@ export const DataHostRelease = z.object({
 
   periodFormat: HarvestDataHostOptions.shape.periodFormat.unwrap(),
 
-  release: HarvestDownloadOptions.shape.release,
+  releaseId: HarvestDownloadOptions.shape.release,
 
   requiredAuth: z
     .object({
@@ -73,7 +73,7 @@ export const DataHostReleaseChange = z.object({
 
   id: z.string().describe('ID of the change'),
 
-  release: DataHostRelease.shape.release,
+  releaseId: DataHostRelease.shape.releaseId,
 });
 
 /**

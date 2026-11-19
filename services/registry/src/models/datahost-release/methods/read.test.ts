@@ -73,7 +73,7 @@ describe('does Data Host supports release', () => {
     });
 
     await doesDataHostReleaseExists(
-      { dataHostId: 'id', release: '5' },
+      { dataHostId: 'id', releaseId: '5' },
       dbClient
     );
 
@@ -91,7 +91,7 @@ describe('does Data Host supports release', () => {
     });
 
     const promise = doesDataHostReleaseExists(
-      { dataHostId: 'id', release: '5.1' },
+      { dataHostId: 'id', releaseId: '5.1' },
       dbClient
     );
 
@@ -103,7 +103,7 @@ describe('does Data Host supports release', () => {
     vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce(0);
 
     const promise = doesDataHostReleaseExists(
-      { dataHostId: 'id', release: '5.1' },
+      { dataHostId: 'id', releaseId: '5.1' },
       dbClient
     );
 
@@ -132,7 +132,7 @@ describe('find one release supported by Data Host', () => {
     );
 
     await findOneDataHostRelease(
-      { dataHostId: 'id', release: '5.1' },
+      { dataHostId: 'id', releaseId: '5.1' },
       dbClient
     );
 

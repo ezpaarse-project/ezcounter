@@ -20,28 +20,28 @@ import {
  */
 const ModuleParams = z.object({
   id: z.string().min(1).describe('ID of the data host'),
-  release: z.literal(['5', '5.1']).describe('Release'),
+  releaseId: z.literal(['5', '5.1']).describe('Release'),
 });
 
 // Routes of the module
 export const routes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.route({
     handler: async (request, reply) => {
-      const { id, release } = request.params;
+      const { id, releaseId } = request.params;
       const { count, order, page, sort } = request.query;
 
       const [results, total] = await DataHostReportModel.$transaction(
         (reports) =>
           Promise.all([
             reports.findAll(
-              { dataHostId: id, release },
+              { dataHostId: id, releaseId },
               {
                 orderBy: { [sort || 'createdAt']: order },
                 skip: count * (page - 1),
                 take: count > 0 ? count : undefined,
               }
             ),
-            reports.countAll({ dataHostId: id, release }, null),
+            reports.countAll({ dataHostId: id, releaseId }, null),
           ])
       );
 
@@ -56,7 +56,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
       ({ params }): Promise<void> =>
         assertReleaseRegistered({
           dataHostId: params.id,
-          release: params.release,
+          releaseId: params.releaseId,
         }),
     ],
     schema: {

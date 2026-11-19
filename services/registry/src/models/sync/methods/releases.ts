@@ -63,7 +63,7 @@ const upsertHostRelease = (
   dbClient.$transaction(async (tx) => {
     const releaseId = {
       dataHostId: release.dataHostId,
-      release: release.release,
+      release: release.releaseId,
     };
 
     // Create if doesn't exists
@@ -119,7 +119,7 @@ async function deleteDataHostRelease(
   const updated = await unsupportDataHostRelease(
     {
       dataHostId: release.dataHostId,
-      release: release.release as '5' | '5.1',
+      releaseId: release.releaseId as '5' | '5.1',
     },
     tx
   );
@@ -151,7 +151,7 @@ export async function syncHostReleases(
     host.availableReleases.map(async (rel) => {
       await upsertHostRelease(syncId, rel);
       await syncHostReports(syncId, rel);
-      syncedReleases.add(rel.release);
+      syncedReleases.add(rel.releaseId);
     })
   );
 

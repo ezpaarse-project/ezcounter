@@ -38,7 +38,7 @@ describe('get /data-hosts/:id/available-releases/:release/available-reports/:rep
     firstMonthAvailable: null,
     lastMonthAvailable: null,
     params: {},
-    release: '5',
+    releaseId: '5',
     reportId: 'report_id',
     supported: null,
     updatedAt: null,
@@ -91,7 +91,7 @@ describe('get /data-hosts/:id/available-releases/:release/available-reports/:rep
 describe('put /data-hosts/:id/available-releases/:release/available-reports/:reportId', () => {
   const body: Omit<
     CreateDataHostReport,
-    'dataHostId' | 'release' | 'reportId'
+    'dataHostId' | 'releaseId' | 'reportId'
   > = {
     firstMonthAvailable: null,
     lastMonthAvailable: null,
@@ -103,7 +103,7 @@ describe('put /data-hosts/:id/available-releases/:release/available-reports/:rep
     createdAt: new Date(),
     dataHostId: 'id',
     params: {},
-    release: '5',
+    releaseId: '5',
     reportId: 'report_id',
     updatedAt: null,
     ...body,

@@ -34,7 +34,7 @@ describe('update release of Data Host', () => {
       {
         baseURL: '',
         dataHostId: 'id',
-        release: '5.1',
+        releaseId: '5.1',
       },
       dbClient
     );
@@ -55,7 +55,7 @@ describe('update release of Data Host', () => {
         params: {},
         paramsSeparator: '|',
         periodFormat: 'yyyy-MM',
-        release: '5.1',
+        releaseId: '5.1',
         requiredAuth: {
           api_key: true,
           customer_id: true,
@@ -97,7 +97,7 @@ describe('unsupport Data Host Release', () => {
     await unsupportDataHostRelease(
       {
         dataHostId: 'id',
-        release: '5.1',
+        releaseId: '5.1',
       },
       dbClient
     );
@@ -118,7 +118,7 @@ describe('unsupport Data Host Release', () => {
     const promise = unsupportDataHostRelease(
       {
         dataHostId: 'id',
-        release: '5.1',
+        releaseId: '5.1',
       },
       dbClient
     );

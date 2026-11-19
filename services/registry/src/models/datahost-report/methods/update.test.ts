@@ -28,7 +28,7 @@ describe('update report of Data Host', () => {
         dataHostId: 'id',
         firstMonthAvailable: null,
         lastMonthAvailable: null,
-        release: '5.1',
+        releaseId: '5.1',
         reportId: 'tr',
         supported: null,
       },
@@ -48,7 +48,7 @@ describe('update report of Data Host', () => {
         firstMonthAvailable: null,
         lastMonthAvailable: null,
         params: {},
-        release: '5.1',
+        releaseId: '5.1',
         reportId: 'tr',
         supported: null,
       },
@@ -79,7 +79,7 @@ describe('unsupport Data Host Report', () => {
     await unsupportDataHostReport(
       {
         dataHostId: 'id',
-        release: '5.1',
+        releaseId: '5.1',
         reportId: 'tr',
       },
       dbClient
@@ -101,7 +101,7 @@ describe('unsupport Data Host Report', () => {
     const promise = unsupportDataHostReport(
       {
         dataHostId: 'id',
-        release: '5.1',
+        releaseId: '5.1',
         reportId: 'tr',
       },
       dbClient

@@ -19,7 +19,7 @@ describe('delete report supported by Data Host', () => {
     });
 
     await deleteDataHostReport(
-      { dataHostId: 'id', release: '5.1', reportId: 'tr' },
+      { dataHostId: 'id', releaseId: '5.1', reportId: 'tr' },
       dbClient
     );
 
@@ -45,7 +45,7 @@ describe('delete report supported by Data Host', () => {
     vi.mocked(mockedTx.dataHostReport.count).mockResolvedValueOnce(0);
 
     const promise = deleteDataHostReport(
-      { dataHostId: 'id', release: '5.1', reportId: 'tr' },
+      { dataHostId: 'id', releaseId: '5.1', reportId: 'tr' },
       dbClient
     );
 

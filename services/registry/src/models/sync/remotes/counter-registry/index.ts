@@ -125,7 +125,9 @@ export class CounterRegistryRemote implements ISyncRemote {
           return formatServiceToRelease(
             service,
             platform,
-            reports.filter(({ release }) => release === link.counter_release)
+            reports.filter(
+              ({ releaseId: release }) => release === link.counter_release
+            )
           );
         })
       );

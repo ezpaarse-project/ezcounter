@@ -41,7 +41,7 @@ describe('get /datahosts/:id/available-releases/:release', () => {
     params: {},
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
-    release: '5',
+    releaseId: '5',
     requiredAuth: {},
     supported: true,
     updatedAt: null,
@@ -90,7 +90,7 @@ describe('get /datahosts/:id/available-releases/:release', () => {
 });
 
 describe('put /datahosts/:id/available-releases/:release', () => {
-  const body: Omit<CreateDataHostRelease, 'dataHostId' | 'release'> = {
+  const body: Omit<CreateDataHostRelease, 'dataHostId' | 'releaseId'> = {
     baseURL: 'https://counter.localhost/',
   };
 
@@ -103,7 +103,7 @@ describe('put /datahosts/:id/available-releases/:release', () => {
     params: {},
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
-    release: '5',
+    releaseId: '5',
     requiredAuth: {},
     supported: true,
     updatedAt: null,

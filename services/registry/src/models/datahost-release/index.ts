@@ -76,14 +76,14 @@ export class DataHostReleaseModel extends Model {
       {
         dataHostId: input.dataHostId,
         diff: objectDiff(source, target),
-        release: input.release,
+        releaseId: input.releaseId,
       },
       this.db
     );
 
     return this.findOne({
       dataHostId: input.dataHostId,
-      release: input.release,
+      releaseId: input.releaseId,
     });
   }
 
@@ -178,7 +178,7 @@ export class DataHostReleaseModel extends Model {
       {
         dataHostId: input.dataHostId,
         diff: objectDiff(source, target),
-        release: input.release,
+        releaseId: input.releaseId,
       },
       this.db
     );

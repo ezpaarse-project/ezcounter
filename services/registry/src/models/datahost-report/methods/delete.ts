@@ -22,9 +22,9 @@ export const deleteDataHostReport = (
 
     await tx.dataHostReport.delete({
       where: {
-        dataHostId_release_reportId: {
+        dataHostId_releaseId_reportId: {
           dataHostId: id.dataHostId,
-          release: id.release,
+          releaseId: id.releaseId,
           reportId: id.reportId,
         },
       },

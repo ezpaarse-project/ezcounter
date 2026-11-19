@@ -4,5 +4,5 @@ export * from './update';
 
 export type DataHostReleaseID = {
   dataHostId: string;
-  release: '5' | '5.1';
+  releaseId: '5' | '5.1';
 };

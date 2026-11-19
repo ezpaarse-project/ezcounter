@@ -3,7 +3,7 @@ model DataHostRelease {
   /// ID of the data host
   dataHostId String
   /// COUNTER Release
-  release    String
+  releaseId  String
 
   /// URL to access data host
   baseURL      String
@@ -35,7 +35,7 @@ model DataHostRelease {
   /// Local changes to apply
   changes          DataHostReleaseChange[]
 
-  @@id([dataHostId, release])
+  @@id([dataHostId, releaseId])
 }
 
 model DataHostReleaseChange {
@@ -44,7 +44,7 @@ model DataHostReleaseChange {
   /// ID of the data host
   dataHostId String
   /// COUNTER Release
-  release    String
+  releaseId  String
 
   /// Modifications to apply to release
   diff Json[]
@@ -53,5 +53,5 @@ model DataHostReleaseChange {
   createdAt DateTime @default(now())
 
   /// The release supported by data host
-  target DataHostRelease @relation(fields: [dataHostId, release], references: [dataHostId, release], onDelete: Cascade)
+  target DataHostRelease @relation(fields: [dataHostId, releaseId], references: [dataHostId, releaseId], onDelete: Cascade)
 }

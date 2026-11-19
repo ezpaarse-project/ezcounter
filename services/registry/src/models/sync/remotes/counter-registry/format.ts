@@ -109,7 +109,7 @@ export function formatReport(
     dataHostId: platformId,
     firstMonthAvailable: null,
     lastMonthAvailable: null,
-    release: report.counter_release,
+    releaseId: report.counter_release,
     reportId: report.report_id.toLowerCase(),
     supported: true,
   };
@@ -150,7 +150,7 @@ export function formatServiceToRelease(
     compliant: isServiceCompliant(service),
     dataHostId: platform.id,
     params,
-    release: service.counter_release,
+    releaseId: service.counter_release,
     requiredAuth: {
       api_key: service.api_key_required,
       customer_id: true,

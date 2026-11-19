@@ -35,7 +35,7 @@ export const DataHostReport = z.object({
     'Additional params to use when requesting data host using report'
   ),
 
-  release: HarvestDownloadOptions.shape.release,
+  releaseId: HarvestDownloadOptions.shape.release,
 
   reportId: HarvestReportOptions.shape.id,
 
@@ -64,7 +64,7 @@ export const DataHostReportChange = z.object({
 
   id: z.string().describe('ID of the change'),
 
-  release: DataHostReport.shape.release,
+  releaseId: DataHostReport.shape.releaseId,
 
   reportId: DataHostReport.shape.reportId,
 });

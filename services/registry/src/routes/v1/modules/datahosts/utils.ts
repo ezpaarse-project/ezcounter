@@ -49,7 +49,7 @@ export async function assertReleaseRegistered(
 
   throw new HTTPError(
     StatusCodes.NOT_FOUND,
-    `Release "${id.release}" is not registered for data host "${id.dataHostId}"`
+    `Release "${id.releaseId}" is not registered for data host "${id.dataHostId}"`
   );
 }
 
@@ -74,6 +74,6 @@ export async function assertReportRegistered(
 
   throw new HTTPError(
     StatusCodes.NOT_FOUND,
-    `Report "${id.reportId}" is not registered for release "${id.release}" of data host "${id.dataHostId}"`
+    `Report "${id.reportId}" is not registered for release "${id.releaseId}" of data host "${id.dataHostId}"`
   );
 }

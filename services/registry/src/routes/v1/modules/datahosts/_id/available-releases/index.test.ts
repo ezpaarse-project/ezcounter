@@ -36,7 +36,7 @@ describe('get /data-hosts/:id/available-releases', () => {
       params: {},
       paramsSeparator: '|',
       periodFormat: 'yyyy-MM',
-      release: '5',
+      releaseId: '5',
       requiredAuth: {},
       supported: true,
       updatedAt: null,
@@ -58,7 +58,7 @@ describe('get /data-hosts/:id/available-releases', () => {
       query: {
         count: '25',
         page: '3',
-        sort: 'release',
+        sort: 'releaseId',
       },
       url: '/data-hosts/id/available-releases',
     });

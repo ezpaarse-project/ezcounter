@@ -56,7 +56,7 @@ const upsertHostReport = (
   dbClient.$transaction(async (tx) => {
     const reportId = {
       dataHostId: report.dataHostId,
-      release: report.release,
+      release: report.releaseId,
       reportId: report.reportId,
     };
 
@@ -114,7 +114,7 @@ async function deleteDataHostReport(
   const updated = await unsupportDataHostReport(
     {
       dataHostId: report.dataHostId,
-      release: report.release as '5' | '5.1',
+      releaseId: report.releaseId as '5' | '5.1',
       reportId: report.reportId,
     },
     tx
@@ -155,7 +155,7 @@ export async function syncHostReports(
     const releases = await findAllDataHostReport(
       {
         dataHostId: release.dataHostId,
-        release: release.release,
+        releaseId: release.releaseId,
       },
       {},
       tx

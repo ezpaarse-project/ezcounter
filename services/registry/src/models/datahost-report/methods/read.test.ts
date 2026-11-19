@@ -20,7 +20,7 @@ describe('does Data Host supports report', () => {
     });
 
     await doesDataHostReportExists(
-      { dataHostId: 'id', release: '5', reportId: 'tr' },
+      { dataHostId: 'id', releaseId: '5', reportId: 'tr' },
       dbClient
     );
 
@@ -35,7 +35,7 @@ describe('does Data Host supports report', () => {
     });
 
     const promise = doesDataHostReportExists(
-      { dataHostId: 'id', release: '5.1', reportId: 'tr' },
+      { dataHostId: 'id', releaseId: '5.1', reportId: 'tr' },
       dbClient
     );
 
@@ -50,7 +50,7 @@ describe('does Data Host supports report', () => {
     });
 
     const promise = doesDataHostReportExists(
-      { dataHostId: 'id', release: '5.1', reportId: 'tr' },
+      { dataHostId: 'id', releaseId: '5.1', reportId: 'tr' },
       dbClient
     );
 
@@ -64,7 +64,7 @@ describe('find all reports supported by Data Host', () => {
     vi.mocked(dbClient.dataHostReport.findMany).mockResolvedValueOnce([]);
 
     await findAllDataHostReport(
-      { dataHostId: 'id', release: '5.1' },
+      { dataHostId: 'id', releaseId: '5.1' },
       {
         orderBy: { reportId: 'asc' },
         skip: 50,
@@ -90,7 +90,7 @@ describe('find all reports supported by Data Host', () => {
     vi.mocked(dbClient.dataHostReport.findMany).mockResolvedValueOnce([]);
 
     const promise = findAllDataHostReport(
-      { dataHostId: 'id', release: '5.1' },
+      { dataHostId: 'id', releaseId: '5.1' },
       {},
       dbClient
     );
@@ -108,7 +108,7 @@ describe('count all reports supported by Data Host', () => {
     });
 
     await countAllDataHostReport(
-      { dataHostId: 'id', release: '5' },
+      { dataHostId: 'id', releaseId: '5' },
       null,
       dbClient
     );
@@ -143,7 +143,7 @@ describe('find one report supported by Data Host', () => {
     );
 
     await findOneDataHostReport(
-      { dataHostId: 'id', release: '5.1', reportId: 'tr' },
+      { dataHostId: 'id', releaseId: '5.1', reportId: 'tr' },
       dbClient
     );
 
@@ -169,7 +169,7 @@ describe('find one report supported by Data Host', () => {
     );
 
     const promise = findOneDataHostReport(
-      { dataHostId: 'id', release: '5.1', reportId: 'tr' },
+      { dataHostId: 'id', releaseId: '5.1', reportId: 'tr' },
       dbClient
     );
 

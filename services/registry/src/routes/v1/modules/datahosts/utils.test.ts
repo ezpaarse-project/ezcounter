@@ -45,7 +45,7 @@ describe('assert if data host is registered', () => {
 describe('assert if data host release is registered', () => {
   const id: DataHostReleaseID = {
     dataHostId: 'id',
-    release: '5',
+    releaseId: '5',
   };
 
   it('should not throw if release is registered', async () => {
@@ -91,7 +91,7 @@ describe('assert if data host release is registered', () => {
 describe('assert if data host report is registered', () => {
   const id: DataHostReportID = {
     dataHostId: 'id',
-    release: '5',
+    releaseId: '5',
     reportId: 'report_id',
   };
 

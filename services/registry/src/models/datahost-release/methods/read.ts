@@ -76,7 +76,7 @@ export async function doesDataHostReleaseExists(
     select: { release: true },
     where: {
       dataHostId: id.dataHostId,
-      release: id.release,
+      releaseId: id.releaseId,
     },
   });
 
@@ -103,9 +103,9 @@ export const findOneDataHostRelease = (
       },
     },
     where: {
-      dataHostId_release: {
+      dataHostId_releaseId: {
         dataHostId: id.dataHostId,
-        release: id.release,
+        releaseId: id.releaseId,
       },
     },
   });

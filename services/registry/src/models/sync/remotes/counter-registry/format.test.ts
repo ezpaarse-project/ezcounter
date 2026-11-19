@@ -68,7 +68,7 @@ describe('format registry service', () => {
     const release = formatServiceToRelease(service, platform);
 
     expect(release).toHaveProperty('dataHostId', platform.id);
-    expect(release).toHaveProperty('release', '5.1');
+    expect(release).toHaveProperty('releaseId', '5.1');
     expect(release).toHaveProperty(
       'baseURL',
       'https://api.taylorandfrancis.com/v2/counterreports/r51'
@@ -251,7 +251,7 @@ describe('format registry report', () => {
     const report = formatReport(data, platform.id);
 
     expect(report).toHaveProperty('dataHostId', platform.id);
-    expect(report).toHaveProperty('release', '5.1');
+    expect(report).toHaveProperty('releaseId', '5.1');
     expect(report).toHaveProperty('reportId', 'tr');
   });
 

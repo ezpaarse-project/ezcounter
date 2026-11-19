@@ -134,7 +134,7 @@ describe('fetch data hosts', () => {
     const hosts = await Array.fromAsync(remote.fetchHostSyncData());
 
     expect(hosts[0]).toHaveProperty('name', 'Academy of Management (AOM)');
-    expect(hosts[0].availableReleases[0]).toHaveProperty('release', '5.1');
+    expect(hosts[0].availableReleases[0]).toHaveProperty('releaseId', '5.1');
     expect(hosts[0].availableReleases[0].availableReports[0]).toHaveProperty(
       'reportId',
       'pr'

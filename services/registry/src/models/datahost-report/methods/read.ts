@@ -31,7 +31,7 @@ export const findAllDataHostReport = (
     take: query.take,
     where: {
       dataHostId: releaseId.dataHostId,
-      release: releaseId.release,
+      releaseId: releaseId.releaseId,
     },
   });
 
@@ -53,7 +53,7 @@ export async function countAllDataHostReport(
     select: { reportId: true },
     where: {
       dataHostId: releaseId.dataHostId,
-      release: releaseId.release,
+      releaseId: releaseId.releaseId,
     },
   });
 
@@ -76,7 +76,7 @@ export async function doesDataHostReportExists(
     select: { reportId: true },
     where: {
       dataHostId: id.dataHostId,
-      release: id.release,
+      releaseId: id.releaseId,
       reportId: id.reportId,
     },
   });
@@ -104,9 +104,9 @@ export const findOneDataHostReport = (
       },
     },
     where: {
-      dataHostId_release_reportId: {
+      dataHostId_releaseId_reportId: {
         dataHostId: id.dataHostId,
-        release: id.release,
+        releaseId: id.releaseId,
         reportId: id.reportId,
       },
     },

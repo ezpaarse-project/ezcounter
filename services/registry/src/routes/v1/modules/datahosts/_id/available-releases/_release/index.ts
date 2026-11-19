@@ -26,20 +26,20 @@ import {
  */
 const ModuleParams = z.object({
   id: z.string().min(1).describe('ID of the data host'),
-  release: z.literal(['5', '5.1']).describe('Release'),
+  releaseId: z.literal(['5', '5.1']).describe('Release'),
 });
 
 // Routes of the module
 export const routes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.route({
     handler: async (request, reply) => {
-      const { id, release } = request.params;
+      const { id, releaseId } = request.params;
 
       const releases = new DataHostReleaseModel();
 
       return buildResponse(
         reply,
-        await releases.findOne({ dataHostId: id, release })
+        await releases.findOne({ dataHostId: id, releaseId })
       );
     },
     method: 'GET',
@@ -47,7 +47,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
       ({ params }): Promise<void> =>
         assertReleaseRegistered({
           dataHostId: params.id,
-          release: params.release,
+          releaseId: params.releaseId,
         }),
     ],
     schema: {
@@ -68,25 +68,25 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
 
   fastify.route({
     handler: async (request, reply) => {
-      const { id, release } = request.params;
+      const { id, releaseId: release } = request.params;
 
       const releases = new DataHostReleaseModel();
 
       const exists = await releases.doesExists({
         dataHostId: id,
-        release,
+        releaseId: release,
       });
 
       const result = exists
         ? await releases.updateLocal({
             ...request.body,
             dataHostId: id,
-            release,
+            releaseId: release,
           })
         : await releases.createLocal({
             ...request.body,
             dataHostId: id,
-            release,
+            releaseId: release,
           });
 
       if (!exists) {
@@ -101,8 +101,8 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
     ],
     schema: {
       body: z.intersection(
-        CreateDataHostRelease.omit({ dataHostId: true, release: true }),
-        UpdateDataHostRelease.omit({ dataHostId: true, release: true })
+        CreateDataHostRelease.omit({ dataHostId: true, releaseId: true }),
+        UpdateDataHostRelease.omit({ dataHostId: true, releaseId: true })
       ),
       params: ModuleParams,
       response: {
@@ -122,11 +122,11 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
 
   fastify.route({
     handler: async (request, reply) => {
-      const { id, release } = request.params;
+      const { id, releaseId } = request.params;
 
       const releases = new DataHostReleaseModel();
 
-      await releases.delete({ dataHostId: id, release });
+      await releases.delete({ dataHostId: id, releaseId });
 
       reply.statusCode = StatusCodes.NO_CONTENT;
     },

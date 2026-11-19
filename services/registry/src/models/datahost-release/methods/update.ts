@@ -24,9 +24,9 @@ export const updateDataHostRelease = (
       changes: true,
     },
     where: {
-      dataHostId_release: {
+      dataHostId_releaseId: {
         dataHostId: data.dataHostId,
-        release: data.release,
+        releaseId: data.releaseId,
       },
     },
   });
@@ -51,9 +51,9 @@ export const unsupportDataHostRelease = (
       changes: true,
     },
     where: {
-      dataHostId_release: {
+      dataHostId_releaseId: {
         dataHostId: id.dataHostId,
-        release: id.release,
+        releaseId: id.releaseId,
       },
     },
   });

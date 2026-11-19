@@ -32,7 +32,7 @@ describe('get /datahosts/:id/available-releases/:release/available-reports', () 
       firstMonthAvailable: null,
       lastMonthAvailable: null,
       params: {},
-      release: '5',
+      releaseId: '5',
       reportId: 'reportId',
       supported: null,
       updatedAt: null,
