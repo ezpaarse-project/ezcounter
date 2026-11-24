@@ -4,7 +4,7 @@ import type { PaginationParams } from '~/lib/prisma';
 
 import type { DataHostID } from '~/models/datahost/dto';
 
-import type { DataHostReleaseID } from '../dto';
+import type { DataHostReleaseID, DataHostReleaseRaw } from '../dto';
 
 /**
  * Get all releases supported by a data host with pagination options
@@ -19,9 +19,7 @@ export const findAllDataHostRelease = (
   dataHostId: DataHostID,
   query: PaginationParams,
   tx: Prisma.TransactionClient
-): Promise<
-  Prisma.DataHostReleaseGetPayload<{ include: { changes: true } }>[]
-> =>
+): Promise<DataHostReleaseRaw[]> =>
   tx.dataHostRelease.findMany({
     include: {
       changes: {
@@ -50,8 +48,8 @@ export async function countAllDataHostRelease(
   query: null,
   tx: Prisma.TransactionClient
 ): Promise<number> {
-  const { release: count } = await tx.dataHostRelease.count({
-    select: { release: true },
+  const { releaseId: count } = await tx.dataHostRelease.count({
+    select: { releaseId: true },
     where: {
       dataHostId,
     },
@@ -72,8 +70,8 @@ export async function doesDataHostReleaseExists(
   id: DataHostReleaseID,
   tx: Prisma.TransactionClient
 ): Promise<boolean> {
-  const { release: count } = await tx.dataHostRelease.count({
-    select: { release: true },
+  const { releaseId: count } = await tx.dataHostRelease.count({
+    select: { releaseId: true },
     where: {
       dataHostId: id.dataHostId,
       releaseId: id.releaseId,
@@ -95,7 +93,7 @@ export async function doesDataHostReleaseExists(
 export const findOneDataHostRelease = (
   id: DataHostReleaseID,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostReleaseGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostReleaseRaw> =>
   tx.dataHostRelease.findUniqueOrThrow({
     include: {
       changes: {

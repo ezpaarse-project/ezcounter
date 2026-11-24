@@ -2,7 +2,12 @@ import { createId as cuid2 } from '@paralleldrive/cuid2';
 
 import type { Prisma } from '@ezcounter/database';
 
-import type { DataHostID, UpdateDataHost } from '../dto';
+import {
+  type DataHostID,
+  type DataHostRaw,
+  type UpdateDataHost,
+  queryDataHostRaw,
+} from '../dto';
 
 /**
  * Update data host
@@ -15,15 +20,11 @@ import type { DataHostID, UpdateDataHost } from '../dto';
 export const updateDataHost = (
   data: Partial<UpdateDataHost> & { id: DataHostID },
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostRaw> =>
   tx.dataHost.update({
+    ...queryDataHostRaw,
     data,
-    include: {
-      changes: true,
-    },
-    where: {
-      id: data.id,
-    },
+    where: { id: data.id },
   });
 
 /**
@@ -37,14 +38,12 @@ export const updateDataHost = (
 export const unlinkDataHost = (
   id: DataHostID,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostRaw> =>
   tx.dataHost.update({
+    ...queryDataHostRaw,
     data: {
       id: cuid2(),
       local: true,
-    },
-    include: {
-      changes: true,
     },
     where: { id },
   });

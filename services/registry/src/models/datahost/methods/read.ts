@@ -2,6 +2,8 @@ import type { Prisma } from '@ezcounter/database';
 
 import type { PaginationParams } from '~/lib/prisma';
 
+import { type DataHostRaw, queryDataHostRaw } from '../dto';
+
 /**
  * Get all data hosts with pagination options
  *
@@ -13,13 +15,9 @@ import type { PaginationParams } from '~/lib/prisma';
 export const findAllDataHost = (
   query: PaginationParams,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostGetPayload<{ include: { changes: true } }>[]> =>
+): Promise<DataHostRaw[]> =>
   tx.dataHost.findMany({
-    include: {
-      changes: {
-        orderBy: { createdAt: 'asc' },
-      },
-    },
+    ...queryDataHostRaw,
     orderBy: query.orderBy,
     skip: query.skip,
     take: query.take,
@@ -36,11 +34,7 @@ export const findAllDataHost = (
 export async function* scrollAllDataHosts(
   query: Omit<PaginationParams, 'skip'>,
   tx: Prisma.TransactionClient
-): AsyncGenerator<
-  Prisma.DataHostGetPayload<{ include: { changes: true } }>,
-  void,
-  unknown
-> {
+): AsyncGenerator<DataHostRaw, void, unknown> {
   // oxlint-disable-next-line no-magic-numbers
   const take = query.take || 10;
   let skip = 0;
@@ -48,11 +42,7 @@ export async function* scrollAllDataHosts(
   while (true) {
     // oxlint-disable-next-line no-await-in-loop
     const hosts = await tx.dataHost.findMany({
-      include: {
-        changes: {
-          orderBy: { createdAt: 'asc' },
-        },
-      },
+      ...queryDataHostRaw,
       orderBy: query.orderBy || { createdAt: 'asc' },
       skip,
       take,
@@ -119,12 +109,8 @@ export async function doesDataHostExists(
 export const findOneDataHost = (
   id: string,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostRaw> =>
   tx.dataHost.findUniqueOrThrow({
-    include: {
-      changes: {
-        orderBy: { createdAt: 'asc' },
-      },
-    },
+    ...queryDataHostRaw,
     where: { id },
   });

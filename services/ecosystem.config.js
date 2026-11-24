@@ -146,7 +146,7 @@ module.exports = {
         OPENALEX_API_KEY: env('OPENALEX_API_KEY'),
         OPENALEX_BASE_URL: env(
           'OPENALEX_BASE_URL',
-          'https://unpaywall.inist.fr/api/graphql/'
+          'https://api.openalex.org/'
         ),
         OPENALEX_IS_CNRS_GATEWAY: Boolean(
           env('OPENALEX_IS_CNRS_GATEWAY', false)

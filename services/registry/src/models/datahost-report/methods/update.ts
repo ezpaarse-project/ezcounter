@@ -1,6 +1,11 @@
 import type { Prisma } from '@ezcounter/database';
 
-import type { DataHostReportID, UpdateDataHostReport } from '../dto';
+import {
+  type DataHostReportID,
+  type DataHostReportRaw,
+  type UpdateDataHostReport,
+  queryDataHostReportRaw,
+} from '../dto';
 
 /**
  * Update a report supported by a data host
@@ -13,12 +18,10 @@ import type { DataHostReportID, UpdateDataHostReport } from '../dto';
 export const updateDataHostReport = (
   data: Partial<UpdateDataHostReport> & DataHostReportID,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostReportGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostReportRaw> =>
   tx.dataHostReport.update({
+    ...queryDataHostReportRaw,
     data,
-    include: {
-      changes: true,
-    },
     where: {
       dataHostId_releaseId_reportId: {
         dataHostId: data.dataHostId,
@@ -39,13 +42,11 @@ export const updateDataHostReport = (
 export const unsupportDataHostReport = (
   id: DataHostReportID,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostReportGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostReportRaw> =>
   tx.dataHostReport.update({
+    ...queryDataHostReportRaw,
     data: {
       supported: false,
-    },
-    include: {
-      changes: true,
     },
     where: {
       dataHostId_releaseId_reportId: {

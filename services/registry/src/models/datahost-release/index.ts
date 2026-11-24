@@ -45,9 +45,9 @@ export class DataHostReleaseModel extends Model {
    * @returns The available release
    */
   async create(input: CreateDataHostRelease): Promise<DataHostRelease> {
-    const dataHost = await createDataHostRelease(input, this.db);
+    const release = await createDataHostRelease(input, this.db);
 
-    return applyDataHostReleaseChanges(dataHost);
+    return applyDataHostReleaseChanges(release);
   }
 
   /**
@@ -142,9 +142,9 @@ export class DataHostReleaseModel extends Model {
    * @returns The release
    */
   async findOne(id: DataHostReleaseID): Promise<DataHostRelease> {
-    const dataHost = await findOneDataHostRelease(id, this.db);
+    const release = await findOneDataHostRelease(id, this.db);
 
-    return applyDataHostReleaseChanges(dataHost);
+    return applyDataHostReleaseChanges(release);
   }
 
   // UPDATE
@@ -157,9 +157,9 @@ export class DataHostReleaseModel extends Model {
    * @returns The available release
    */
   async update(input: UpdateDataHostRelease): Promise<DataHostRelease> {
-    const dataHost = await updateDataHostRelease(input, this.db);
+    const release = await updateDataHostRelease(input, this.db);
 
-    return applyDataHostReleaseChanges(dataHost);
+    return applyDataHostReleaseChanges(release);
   }
 
   /**

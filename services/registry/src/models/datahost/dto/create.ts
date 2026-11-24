@@ -9,6 +9,7 @@ export const CreateDataHost = DataHost
   // Readonly properties
   .omit({
     _appliedChanges: true,
+    _availableReleaseIds: true,
     createdAt: true,
     updatedAt: true,
   })

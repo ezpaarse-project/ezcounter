@@ -4,7 +4,11 @@ import type { PaginationParams } from '~/lib/prisma';
 
 import type { DataHostReleaseID } from '~/models/datahost-release/dto';
 
-import type { DataHostReportID } from '../dto';
+import {
+  type DataHostReportID,
+  type DataHostReportRaw,
+  queryDataHostReportRaw,
+} from '../dto';
 
 /**
  * Get all reports supported by a data host for a given release with pagination options
@@ -19,13 +23,9 @@ export const findAllDataHostReport = (
   releaseId: DataHostReleaseID,
   query: PaginationParams,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostReportGetPayload<{ include: { changes: true } }>[]> =>
+): Promise<DataHostReportRaw[]> =>
   tx.dataHostReport.findMany({
-    include: {
-      changes: {
-        orderBy: { createdAt: 'asc' },
-      },
-    },
+    ...queryDataHostReportRaw,
     orderBy: query.orderBy,
     skip: query.skip,
     take: query.take,
@@ -96,13 +96,9 @@ export async function doesDataHostReportExists(
 export const findOneDataHostReport = (
   id: DataHostReportID,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostReportGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostReportRaw> =>
   tx.dataHostReport.findUniqueOrThrow({
-    include: {
-      changes: {
-        orderBy: { createdAt: 'asc' },
-      },
-    },
+    ...queryDataHostReportRaw,
     where: {
       dataHostId_releaseId_reportId: {
         dataHostId: id.dataHostId,

@@ -3,6 +3,7 @@ import type { Prisma } from '@ezcounter/database';
 import type {
   CreateDataHostRelease,
   CreateDataHostReleaseChange,
+  DataHostReleaseRaw,
 } from '../dto';
 
 /**
@@ -16,11 +17,13 @@ import type {
 export const createDataHostRelease = (
   data: CreateDataHostRelease,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostReleaseGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostReleaseRaw> =>
   tx.dataHostRelease.create({
     data,
     include: {
-      changes: true,
+      changes: {
+        orderBy: { createdAt: 'asc' },
+      },
     },
   });
 

@@ -1,8 +1,10 @@
-import type { Prisma } from '@ezcounter/database';
-
 import { applyDiff } from '~/models/diff/methods';
 
-import { DataHostReport, DataHostReportDiffEntry } from '../dto/read';
+import {
+  DataHostReport,
+  DataHostReportDiffEntry,
+  type DataHostReportRaw,
+} from '../dto/read';
 
 /**
  * Helper to apply changes on a report
@@ -13,9 +15,7 @@ import { DataHostReport, DataHostReportDiffEntry } from '../dto/read';
  * @returns The report with list of id applied
  */
 export function applyDataHostReportChanges(
-  report: Prisma.DataHostReportGetPayload<{
-    include: { changes: true };
-  }>
+  report: DataHostReportRaw
 ): DataHostReport {
   let target = DataHostReport.parse({
     ...report,

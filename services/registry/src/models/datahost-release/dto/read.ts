@@ -1,3 +1,4 @@
+import type { Prisma } from '@ezcounter/database';
 import { z } from '@ezcounter/dto';
 import {
   HarvestAdditionalParams,
@@ -10,6 +11,24 @@ import {
 import { DiffEntry, prepareDiffFor } from '~/models/diff/dto';
 
 const diff = prepareDiffFor<DataHostRelease>();
+
+/**
+ * Prisma Query to get release before case
+ */
+export const queryDataHostReleaseRaw = {
+  include: {
+    changes: {
+      orderBy: { createdAt: 'asc' },
+    },
+  },
+} as const satisfies Prisma.DataHostReleaseDefaultArgs;
+
+/**
+ * Type for a release before cast
+ */
+export type DataHostReleaseRaw = Prisma.DataHostReleaseGetPayload<
+  typeof queryDataHostReleaseRaw
+>;
 
 /**
  * Validation for a release supported by Data Host

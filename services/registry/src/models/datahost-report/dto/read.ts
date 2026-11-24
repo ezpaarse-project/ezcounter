@@ -1,3 +1,4 @@
+import type { Prisma } from '@ezcounter/database';
 import { z } from '@ezcounter/dto';
 import {
   HarvestAdditionalParams,
@@ -10,6 +11,24 @@ import {
 import { DiffEntry, prepareDiffFor } from '~/models/diff/dto';
 
 const diff = prepareDiffFor<DataHostReport>();
+
+/**
+ * Prisma Query to get report before case
+ */
+export const queryDataHostReportRaw = {
+  include: {
+    changes: {
+      orderBy: { createdAt: 'asc' },
+    },
+  },
+} as const satisfies Prisma.DataHostReportDefaultArgs;
+
+/**
+ * Type for a report before cast
+ */
+export type DataHostReportRaw = Prisma.DataHostReportGetPayload<
+  typeof queryDataHostReportRaw
+>;
 
 /**
  * Validation for a report supported by Data Host

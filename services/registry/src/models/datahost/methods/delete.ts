@@ -20,9 +20,7 @@ export const deleteDataHost = (
     }
 
     await tx.dataHost.delete({
-      where: {
-        id,
-      },
+      where: { id },
     });
 
     return true;

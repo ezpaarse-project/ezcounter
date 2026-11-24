@@ -1,6 +1,6 @@
 import type { DataHostRelease, Prisma } from '@ezcounter/database';
 
-import type { DataHostReleaseID } from '../dto';
+import type { DataHostReleaseID, DataHostReleaseRaw } from '../dto';
 
 /**
  * Update a release supported by a data host
@@ -13,7 +13,7 @@ import type { DataHostReleaseID } from '../dto';
 export const updateDataHostRelease = (
   data: Partial<DataHostRelease> & DataHostReleaseID,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostReleaseGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostReleaseRaw> =>
   tx.dataHostRelease.update({
     data: {
       ...data,
@@ -21,7 +21,9 @@ export const updateDataHostRelease = (
       requiredAuth: data.requiredAuth == null ? undefined : data.requiredAuth,
     },
     include: {
-      changes: true,
+      changes: {
+        orderBy: { createdAt: 'asc' },
+      },
     },
     where: {
       dataHostId_releaseId: {
@@ -42,13 +44,15 @@ export const updateDataHostRelease = (
 export const unsupportDataHostRelease = (
   id: DataHostReleaseID,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostReleaseGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostReleaseRaw> =>
   tx.dataHostRelease.update({
     data: {
       supported: false,
     },
     include: {
-      changes: true,
+      changes: {
+        orderBy: { createdAt: 'asc' },
+      },
     },
     where: {
       dataHostId_releaseId: {

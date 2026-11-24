@@ -1,6 +1,11 @@
 import type { Prisma } from '@ezcounter/database';
 
-import type { CreateDataHostReport, CreateDataHostReportChange } from '../dto';
+import {
+  type CreateDataHostReport,
+  type CreateDataHostReportChange,
+  type DataHostReportRaw,
+  queryDataHostReportRaw,
+} from '../dto';
 
 /**
  * Create report supported by data host
@@ -13,12 +18,10 @@ import type { CreateDataHostReport, CreateDataHostReportChange } from '../dto';
 export const createDataHostReport = (
   data: CreateDataHostReport,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostReportGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostReportRaw> =>
   tx.dataHostReport.create({
+    ...queryDataHostReportRaw,
     data,
-    include: {
-      changes: true,
-    },
   });
 
 /**

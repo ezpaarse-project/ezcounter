@@ -1,6 +1,11 @@
 import type { Prisma } from '@ezcounter/database';
 
-import type { CreateDataHost, CreateDataHostChange } from '../dto';
+import {
+  type CreateDataHost,
+  type CreateDataHostChange,
+  type DataHostRaw,
+  queryDataHostRaw,
+} from '../dto';
 
 /**
  * Create data host
@@ -13,12 +18,10 @@ import type { CreateDataHost, CreateDataHostChange } from '../dto';
 export const createDataHost = (
   data: CreateDataHost,
   tx: Prisma.TransactionClient
-): Promise<Prisma.DataHostGetPayload<{ include: { changes: true } }>> =>
+): Promise<DataHostRaw> =>
   tx.dataHost.create({
+    ...queryDataHostRaw,
     data,
-    include: {
-      changes: true,
-    },
   });
 
 /**

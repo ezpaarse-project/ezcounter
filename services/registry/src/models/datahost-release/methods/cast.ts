@@ -1,8 +1,10 @@
-import type { Prisma } from '@ezcounter/database';
-
 import { applyDiff } from '~/models/diff/methods';
 
-import { DataHostRelease, DataHostReleaseDiffEntry } from '../dto/read';
+import {
+  DataHostRelease,
+  DataHostReleaseDiffEntry,
+  type DataHostReleaseRaw,
+} from '../dto/read';
 
 /**
  * Helper to apply changes on a release
@@ -12,7 +14,7 @@ import { DataHostRelease, DataHostReleaseDiffEntry } from '../dto/read';
  * @returns The release with list of id applied
  */
 export function applyDataHostReleaseChanges(
-  release: Prisma.DataHostReleaseGetPayload<{ include: { changes: true } }>
+  release: DataHostReleaseRaw
 ): DataHostRelease {
   let target = DataHostRelease.parse({
     ...release,
