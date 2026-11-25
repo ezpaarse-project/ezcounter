@@ -16,8 +16,8 @@ export const CreateDataHost = DataHost
   // Optional properties (have default in db schema)
   .partial({
     id: true,
-    local: true,
     params: true,
+    sourceURL: true,
   });
 
 /**

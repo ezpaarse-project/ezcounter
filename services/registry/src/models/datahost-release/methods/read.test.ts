@@ -124,7 +124,7 @@ describe('find one release supported by Data Host', () => {
         params: {},
         paramsSeparator: '|',
         periodFormat: 'yyyy-MM-dd',
-        release: '5.1',
+        releaseId: '5.1',
         requiredAuth: null,
         supported: false,
         updatedAt: null,

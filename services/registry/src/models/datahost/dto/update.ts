@@ -15,8 +15,8 @@ export const UpdateDataHost = DataHost
   })
   // Optional properties (have default in db schema)
   .partial({
-    local: true,
     params: true,
+    sourceURL: true,
   });
 
 /**

@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import type { DataHost } from '@ezcounter/database';
+
 import { dbClient } from '~/lib/prisma';
 
 import {
@@ -48,32 +50,29 @@ describe('scroll through data hosts', () => {
     expect.assertions(4);
 
     // Mock data
-    const mockHosts = [
+    const mockHosts: DataHost[] = [
       {
-        changes: [],
         createdAt: new Date(),
         id: '1',
-        local: true,
         name: 'Host 1',
         params: {},
+        sourceURL: null,
         updatedAt: null,
       },
       {
-        changes: [],
         createdAt: new Date(),
         id: '2',
-        local: true,
         name: 'Host 2',
         params: {},
+        sourceURL: null,
         updatedAt: null,
       },
       {
-        changes: [],
         createdAt: new Date(),
         id: '3',
-        local: true,
         name: 'Host 3',
         params: {},
+        sourceURL: null,
         updatedAt: null,
       },
     ];
@@ -202,9 +201,9 @@ describe('find one Data Host', () => {
     vi.mocked(dbClient.dataHost.findUniqueOrThrow).mockResolvedValueOnce({
       createdAt: new Date(),
       id: 'id',
-      local: true,
       name: '',
       params: {},
+      sourceURL: null,
       updatedAt: null,
     });
 

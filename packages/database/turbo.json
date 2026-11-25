@@ -22,6 +22,7 @@
     },
     "db:push": {
       "cache": false,
+      "interactive": true,
       "env": ["POSTGRES_URL", "POSTGRES_USER", "POSTGRES_PASSWORD"]
     },
     "db:gui": {

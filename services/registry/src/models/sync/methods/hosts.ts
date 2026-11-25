@@ -138,7 +138,7 @@ export async function syncHosts(
   await dbClient.$transaction(async (tx) => {
     const hosts = scrollAllDataHosts({}, tx);
     for await (const host of hosts) {
-      if (!syncedHosts.has(host.id) && host.local === false) {
+      if (!syncedHosts.has(host.id) && host.sourceURL === null) {
         await deleteDataHost(syncId, host, tx);
       }
     }

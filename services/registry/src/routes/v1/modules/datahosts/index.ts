@@ -56,7 +56,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
     },
     method: 'POST',
     schema: {
-      body: CreateDataHost.omit({ local: true }),
+      body: CreateDataHost.omit({ sourceURL: true }),
       response: {
         ...describeErrors([
           StatusCodes.BAD_REQUEST,

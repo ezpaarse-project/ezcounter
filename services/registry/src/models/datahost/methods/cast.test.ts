@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
-import type { DataHost, DataHostChange } from '@ezcounter/database';
+import type { DataHostChange } from '@ezcounter/database';
 
+import type { DataHostRaw } from '../dto';
 import { applyDataHostChanges } from './cast';
 
 describe('apply changes on a report', () => {
-  const report: DataHost = {
+  const report: DataHostRaw = {
+    availableReleases: [],
+    changes: [],
     createdAt: new Date(),
     id: 'id',
-    local: true,
     name: '',
     params: {},
+    sourceURL: null,
     updatedAt: null,
   };
 

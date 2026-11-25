@@ -19,7 +19,7 @@ describe('create Release of Data Host', () => {
     params: {},
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
-    release: '5.1',
+    releaseId: '5.1',
     requiredAuth: {
       api_key: true,
       customer_id: true,
@@ -85,7 +85,7 @@ describe('create Release Change of Data Host', () => {
       },
     ],
     id: 'change-id',
-    release: '5.1',
+    releaseId: '5.1',
   };
 
   it('should query DB', async () => {

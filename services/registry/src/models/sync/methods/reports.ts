@@ -56,7 +56,7 @@ const upsertHostReport = (
   dbClient.$transaction(async (tx) => {
     const reportId = {
       dataHostId: report.dataHostId,
-      release: report.releaseId,
+      releaseId: report.releaseId,
       reportId: report.reportId,
     };
 
@@ -110,7 +110,6 @@ async function deleteDataHostReport(
   report: DataHostReport,
   tx: Prisma.TransactionClient
 ): Promise<void> {
-  // TODO: when creating "local" report -> set supported to false and add change
   const updated = await unsupportDataHostReport(
     {
       dataHostId: report.dataHostId,

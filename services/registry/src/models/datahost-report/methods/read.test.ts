@@ -80,7 +80,7 @@ describe('find all reports supported by Data Host', () => {
       take: 25,
       where: {
         dataHostId: 'id',
-        release: '5.1',
+        releaseId: '5.1',
       },
     });
   });
@@ -117,7 +117,7 @@ describe('count all reports supported by Data Host', () => {
       select: { reportId: true },
       where: {
         dataHostId: 'id',
-        release: '5',
+        releaseId: '5',
       },
     });
   });
@@ -130,7 +130,7 @@ describe('find one report supported by Data Host', () => {
     firstMonthAvailable: '',
     lastMonthAvailable: '',
     params: {},
-    release: '5.1',
+    releaseId: '5.1',
     reportId: 'tr',
     supported: true,
     updatedAt: null,

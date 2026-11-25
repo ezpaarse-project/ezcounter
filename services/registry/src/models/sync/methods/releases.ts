@@ -63,7 +63,7 @@ const upsertHostRelease = (
   dbClient.$transaction(async (tx) => {
     const releaseId = {
       dataHostId: release.dataHostId,
-      release: release.releaseId,
+      releaseId: release.releaseId,
     };
 
     // Create if doesn't exists
@@ -161,7 +161,7 @@ export async function syncHostReleases(
 
     return Promise.all(
       releases.map(async (rel) => {
-        if (rel.supported && !syncedReleases.has(rel.release)) {
+        if (rel.supported && !syncedReleases.has(rel.releaseId)) {
           await deleteDataHostRelease(syncId, rel, tx);
         }
       })

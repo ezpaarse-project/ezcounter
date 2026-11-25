@@ -17,7 +17,7 @@ describe('apply changes on a report', () => {
     params: {},
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
-    release: '5.1',
+    releaseId: '5.1',
     requiredAuth: {
       customer_id: true,
       requestor_id: true,
@@ -48,7 +48,7 @@ describe('apply changes on a report', () => {
       },
     ],
     id: 'change-id',
-    release: '5.1',
+    releaseId: '5.1',
   };
 
   it('should create a new object', () => {
@@ -100,7 +100,7 @@ describe('apply changes on a report', () => {
           dataHostId: 'id',
           diff: [],
           id: 'change-id',
-          release: '5.1',
+          releaseId: '5.1',
         },
       ],
     };
@@ -145,7 +145,7 @@ describe('apply changes on a report', () => {
             },
           ],
           id: 'change-id',
-          release: '5.1',
+          releaseId: '5.1',
           reportId: 'tr',
         },
       ],
@@ -166,7 +166,7 @@ describe('apply changes on a report', () => {
   it('should throw on invalid report', () => {
     expect.assertions(1);
 
-    const input = { ...report, changes: [], release: 'abc' };
+    const input = { ...report, changes: [], releaseId: 'abc' };
     // oxlint-disable-next-line typescript/explicit-function-return-type
     const fnc = () => applyDataHostReleaseChanges(input);
 

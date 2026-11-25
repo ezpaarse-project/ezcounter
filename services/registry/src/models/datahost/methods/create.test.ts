@@ -10,9 +10,9 @@ describe('create Data Host', () => {
   const dataHost: DataHost = {
     createdAt: new Date(),
     id: 'id',
-    local: true,
     name: '',
     params: {},
+    sourceURL: null,
     updatedAt: null,
   };
 
@@ -37,9 +37,9 @@ describe('create Data Host', () => {
     const promise = createDataHost(
       {
         id: 'id',
-        local: true,
         name: '',
         params: {},
+        sourceURL: null,
       },
       dbClient
     );

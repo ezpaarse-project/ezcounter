@@ -38,7 +38,7 @@ export class SyncModel {
 
     const activities = new SyncActivityModel();
     const sync = await activities.create({
-      sourceUrl: handler.sourceURL,
+      sourceUrl: handler.publicURL.href,
       startedAt,
       status: 'processing',
     });

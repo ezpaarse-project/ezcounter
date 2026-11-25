@@ -4,12 +4,11 @@ model DataHost {
   id String @id @default(cuid(2))
 
   /// Name of the host
-  name  String
-  /// Is the host local to this registry
-  local Boolean @default(false)
-
+  name      String
+  /// URL to redirect user to host in source, `null` if local
+  sourceURL String?
   /// Additional params of the host
-  params Json @default("{}")
+  params    Json    @default("{}")
 
   /// When the data host was created (or seen for the first time)
   createdAt DateTime  @default(now())

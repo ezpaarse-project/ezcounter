@@ -35,11 +35,13 @@ type CounterRegistryRemoteConfig = {
 export class CounterRegistryRemote implements ISyncRemote {
   private $fetch: $Fetch;
 
-  public sourceURL: string;
+  public publicURL: URL;
 
   constructor(config: CounterRegistryRemoteConfig) {
+    this.publicURL = new URL(config.baseURL);
+
     this.$fetch = ofetch.create({
-      baseURL: config.baseURL,
+      baseURL: new URL('/api', this.publicURL).href,
       headers: {
         'User-Agent': `Mozilla/5.0 (compatible; ezCOUNTER/registry:${appVersion}; +${appHomepage})`,
       },
@@ -47,8 +49,6 @@ export class CounterRegistryRemote implements ISyncRemote {
       retryDelay: config.retryDelay,
       timeout: config.timeout,
     });
-
-    this.sourceURL = config.baseURL;
   }
 
   /**
@@ -132,11 +132,14 @@ export class CounterRegistryRemote implements ISyncRemote {
         })
       );
 
-      yield formatPlatformToHost(
-        platform,
-        // oxlint-disable-next-line no-implicit-coercion
-        releases.filter((release) => !!release)
-      );
+      yield {
+        ...formatPlatformToHost(
+          platform,
+          // oxlint-disable-next-line no-implicit-coercion - Type guard
+          releases.filter((release) => !!release)
+        ),
+        sourceURL: new URL(`/platform/${platform.id}`, this.publicURL).href,
+      };
     }
   }
 }

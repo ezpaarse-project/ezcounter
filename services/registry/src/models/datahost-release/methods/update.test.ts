@@ -16,7 +16,7 @@ describe('update release of Data Host', () => {
     params: {},
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
-    release: '5.1',
+    releaseId: '5.1',
     requiredAuth: {
       api_key: true,
       customer_id: true,
@@ -80,7 +80,7 @@ describe('unsupport Data Host Release', () => {
     params: {},
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
-    release: '5.1',
+    releaseId: '5.1',
     requiredAuth: {
       api_key: true,
       customer_id: true,

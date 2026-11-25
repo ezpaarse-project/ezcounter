@@ -49,13 +49,16 @@ export const DataHost = z.object({
 
   id: z.string().describe('ID of the host'),
 
-  local: z.boolean().describe('Is the host local to this registry'),
-
   name: z.string().describe('Name of the host'),
 
   params: HarvestAdditionalParams.describe(
     'Additional params to use when requesting host'
   ),
+
+  sourceURL: z
+    .url()
+    .nullable()
+    .describe('URL to redirect user to host in source, `null` if local'),
 
   updatedAt: z.coerce.date().nullable().describe('Last update date'),
 });

@@ -24,11 +24,12 @@ const server = await createTestServer(async (fastify) => {
 describe('get /datahosts/:id', () => {
   const host: DataHost = {
     _appliedChanges: [],
+    _availableReleaseIds: [],
     createdAt: new Date(),
     id: 'id',
-    local: true,
     name: 'name',
     params: {},
+    sourceURL: null,
     updatedAt: null,
   };
 
@@ -77,10 +78,11 @@ describe('put /datahosts/:id', () => {
 
   const host: DataHost = {
     _appliedChanges: [],
+    _availableReleaseIds: [],
     createdAt: new Date(),
     id: 'id',
-    local: true,
     params: {},
+    sourceURL: null,
     updatedAt: null,
     ...body,
   };

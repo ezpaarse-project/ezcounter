@@ -174,8 +174,9 @@ export const formatPlatformToHost = (
 ): DataHostSync => ({
   availableReleases,
   id: platform.id,
-  local: false,
   name: platform.abbrev
     ? `${platform.name} (${platform.abbrev})`
     : platform.name,
+  // Source URL will be resolved later
+  sourceURL: '',
 });

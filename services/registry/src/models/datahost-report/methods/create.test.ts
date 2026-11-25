@@ -13,7 +13,7 @@ describe('create report of Data Host', () => {
     firstMonthAvailable: null,
     lastMonthAvailable: null,
     params: {},
-    release: '5.1',
+    releaseId: '5.1',
     reportId: 'tr',
     supported: null,
     updatedAt: null,
@@ -72,7 +72,7 @@ describe('create Report Change of Data Host', () => {
       },
     ],
     id: 'change-id',
-    release: '5.1',
+    releaseId: '5.1',
     reportId: 'tr',
   };
 

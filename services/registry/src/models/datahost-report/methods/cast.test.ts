@@ -13,7 +13,7 @@ describe('apply changes on a report', () => {
     params: {
       foo: 'bar',
     },
-    release: '5.1',
+    releaseId: '5.1',
     reportId: 'tr',
     supported: null,
     updatedAt: null,
@@ -41,7 +41,7 @@ describe('apply changes on a report', () => {
       },
     ],
     id: 'change-id',
-    release: '5.1',
+    releaseId: '5.1',
     reportId: 'tr',
   };
 
@@ -94,7 +94,7 @@ describe('apply changes on a report', () => {
           dataHostId: 'id',
           diff: [],
           id: 'change-id',
-          release: '5.1',
+          releaseId: '5.1',
           reportId: 'tr',
         },
       ],
@@ -141,7 +141,7 @@ describe('apply changes on a report', () => {
             },
           ],
           id: 'change-id',
-          release: '5.1',
+          releaseId: '5.1',
           reportId: 'tr',
         },
       ],

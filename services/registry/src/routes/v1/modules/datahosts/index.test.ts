@@ -55,10 +55,11 @@ describe('post /datahosts', () => {
 
   const host: DataHost = {
     _appliedChanges: [],
+    _availableReleaseIds: [],
     createdAt: new Date(),
     id: 'id',
-    local: true,
     params: {},
+    sourceURL: null,
     updatedAt: null,
     ...body,
   };

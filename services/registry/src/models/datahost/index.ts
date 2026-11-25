@@ -59,7 +59,7 @@ export class DataHostModel extends Model {
   createLocal(input: Omit<CreateDataHost, 'local'>): Promise<DataHost> {
     return this.create({
       ...input,
-      local: true,
+      sourceURL: null,
     });
   }
 

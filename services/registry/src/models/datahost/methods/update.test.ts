@@ -10,9 +10,9 @@ describe('update Data Host', () => {
   const dataHost: DataHost = {
     createdAt: new Date(),
     id: 'id',
-    local: true,
     name: '',
     params: {},
+    sourceURL: null,
     updatedAt: null,
   };
 
@@ -38,9 +38,9 @@ describe('update Data Host', () => {
     const promise = updateDataHost(
       {
         id: 'id',
-        local: true,
         name: '',
         params: {},
+        sourceURL: null,
       },
       dbClient
     );
@@ -53,9 +53,9 @@ describe('make Data Host local', () => {
   const dataHost: DataHost = {
     createdAt: new Date(),
     id: 'new-id',
-    local: false,
     name: '',
     params: {},
+    sourceURL: 'https://example-counter.localhost/id',
     updatedAt: null,
   };
 
@@ -69,7 +69,7 @@ describe('make Data Host local', () => {
       expect.objectContaining({
         data: {
           id: expect.toSatisfy((val) => typeof val === 'string'),
-          local: true,
+          sourceURL: null,
         },
       })
     );
