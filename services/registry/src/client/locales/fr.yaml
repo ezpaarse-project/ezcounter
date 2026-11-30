@@ -1,2 +1,348 @@
 app:
-  name: Registre ezCOUNTER
+  name: ezCOUNTER Registre
+  loading: Chargement...
+
+  rules:
+    required: Ce champ est requis
+    duplicate: Cette valeur existe déjà
+    invalidURL: Cette URL est invalide
+
+  errors:
+    unknown: Une erreur inconnue est survenue
+
+  nav:
+    datahosts: Points d'accès
+
+datahosts:
+  table:
+    title: Points d'accès
+
+    columns:
+      name:
+        label: Nom
+      availableReleaseIds:
+        label: Versions disponibles
+      actions:
+        label: Actions
+
+    actions:
+      add:
+        label: Enregistrer un nouveau point d'accès
+      update:
+        label: Mettre à jour les informations du point d'accès
+      delete:
+        label: Déréférencer le point d'accès
+      refresh:
+        label: Rafraîchir les données
+      search:
+        label: Recherche (WIP)
+
+  form:
+    fields:
+      name:
+        label: Nom
+      params:
+        label: Paramètres avancés
+        description: Si les requêtes vers le point d'accès nécessitent des paramètres supplémentaires dans la querystring, saisissez-les ci-dessous.
+
+    create:
+      title: Enregistrer un point d'accès
+      toasts:
+        loading:
+          text: Mise à jour du référentiel...
+        success:
+          text: Point d'accès enregistré
+        error:
+          text: "Impossible d'enregistrer le point d'accès : {error}"
+      actions:
+        cancel:
+          label: Annuler
+        submit:
+          label: Sauvegarder
+
+    update:
+      title: Mettre à jour les informations d'un point d'accès
+      toasts:
+        loading:
+          text: Mise à jour du référentiel...
+        success:
+          text: Point d'accès mis à jour
+        error:
+          text: "Impossible de mettre à jour le point d'accès : {error}"
+      actions:
+        cancel:
+          label: Annuler
+        submit:
+          label: Sauvegarder
+
+    delete:
+      title: Déréférencer un point d'accès
+      description: ''
+      toasts:
+        loading:
+          text: Mise à jour du référentiel...
+        success:
+          text: Point d'accès déréférencé
+        error:
+          text: "Impossible de déréférencer le point d'accès : {error}"
+      actions:
+        cancel:
+          label: Annuler
+        submit:
+          label: Déréférencer
+
+  card:
+    # fields:
+    actions:
+      update:
+        label: Mettre à jour les informations du point d'accès
+      delete:
+        label: Déréférencer le point d'accès
+      open-source:
+        label: Ouvrir le point d'accès dans la source
+
+datahost-releases:
+  form:
+    fields:
+      reportId:
+        label: Version de COUNTER
+      supported:
+        label: Version prise en charge
+      baseURL:
+        label: URL du point d'accès
+      compliant:
+        label: Version conforme COUNTER
+        description: Ceci signifie que ce point d'accès a été audité et que les moissons réussissent généralement
+      requiredAuth:
+        label: Paramètres d'authentification requis
+        fields:
+          customer_id:
+            label: Le Customer ID est requis
+          requestor_id:
+            label: Le Requestor ID est requis
+          api_key:
+            label: La clé d'API est requise
+      availableSince:
+        label: Premier mois disponible
+        description: Les demandes de moissonnage précédant ce mois seront effectués via la précédente version de COUNTER. Si aucune autre version est disponible la requête sera rejetée.
+      periodFormat:
+        label: Format de période
+        description: Si le point d'accès n'accepte pas le format standard 'yyyy-MM-dd', veuillez saisir le format ici.
+      paramsSeparator:
+        label: Séparateur pour les paramètres à valeurs multiples
+        description: Si le point d'accès n'accepte pas le séparateur standard '\|' pour les paramètres à valeurs multiples, veuillez saisir le séparateur ici.
+      params:
+        label: Paramètres avancés
+        description: Si les requêtes vers le point d'accès utilisant cette version nécessitent des paramètres supplémentaires dans la querystring, saisissez-les ci-dessous.
+
+    create:
+      title: Enregistrer une version pour un point d'accès
+      toasts:
+        loading:
+          text: Mise à jour du référentiel...
+        success:
+          text: Version enregistrée
+        error:
+          text: "Impossible d'enregistrer la version : {error}"
+      actions:
+        cancel:
+          label: Annuler
+        submit:
+          label: Sauvegarder
+
+    update:
+      title: Mettre à jour les informations de la version
+      toasts:
+        loading:
+          text: Mise à jour du référentiel...
+        success:
+          text: Version mise à jour
+        error:
+          text: 'Impossible de mettre à jour la version : {error}'
+      actions:
+        cancel:
+          label: Annuler
+        submit:
+          label: Sauvegarder
+
+    delete:
+      title: Déréférencer une version pour un point d'accès
+      description: ''
+      toasts:
+        loading:
+          text: Mise à jour du référentiel...
+        success:
+          text: Version déréférencée
+        error:
+          text: 'Impossible de déréférencer la version : {error}'
+      actions:
+        cancel:
+          label: Annuler
+        submit:
+          label: Déréférencer
+
+  card:
+    fields:
+      supported:
+        label: Version prise en charge
+        states:
+          true: Pris en charge
+          false: Non pris en charge
+      baseURL:
+        label: URL
+      compliant:
+        label: Conforme COUNTER
+        states:
+          true: Conforme
+          false: Non conforme
+      requiredAuth:
+        label: Paramètres d'authentification
+        fields:
+          customer_id:
+            label: Le Customer ID est requis
+          requestor_id:
+            label: Le Requestor ID est requis
+          api_key:
+            label: La clé d'API est requise
+      periodFormat:
+        label: Format de période
+      paramsSeparator:
+        label: Séparateur pour les paramètres
+    actions:
+      create:
+        label: Enregistrer une nouvelle version
+      update:
+        label: Mettre à jour les informations de la version
+      delete:
+        label: Déréférencer la version
+
+datahost-reports:
+  form:
+    fields:
+      reportId:
+        label: Identifiant du rapport
+      supported:
+        label: Rapport pris en charge
+        description: Indique si le rapport est pris en charge par le point d'accès (surcharge le point d'accès si changé)
+      firstMonthAvailable:
+        label: Premier mois disponible
+        description: Premier mois pour lequel les données d'utilisation ont été traitées et sont disponibles (surcharge les informations du point d'accès)
+      lastMonthAvailable:
+        label: Dernier mois disponible
+        description: Dernier mois pour lequel les données d'utilisation ont été traitées et sont disponibles (surcharge les informations du point d'accès)
+      params:
+        label: Paramètres avancés
+        description: Si les requêtes vers le point d'accès pour ce rapport nécessitent des paramètres supplémentaires dans la querystring, saisissez-les ci-dessous.
+
+    create:
+      title: Enregistrer un rapport pour un point d'accès
+      toasts:
+        loading:
+          text: Mise à jour du référentiel...
+        success:
+          text: Rapport enregistré
+        error:
+          text: "Impossible d'enregistrer le rapport : {error}"
+      actions:
+        cancel:
+          label: Annuler
+        submit:
+          label: Sauvegarder
+
+    update:
+      title: Mettre à jour les informations du rapport
+      toasts:
+        loading:
+          text: Mise à jour du référentiel...
+        success:
+          text: Rapport mis à jour
+        error:
+          text: 'Impossible de mettre à jour le rapport : {error}'
+      actions:
+        cancel:
+          label: Annuler
+        submit:
+          label: Sauvegarder
+
+    delete:
+      title: Déréférencer un rapport pour un point d'accès
+      description: ''
+      toasts:
+        loading:
+          text: Mise à jour du référentiel...
+        success:
+          text: Rapport déréférencé
+        error:
+          text: 'Impossible de déréférencer le rapport : {error}'
+      actions:
+        cancel:
+          label: Annuler
+        submit:
+          label: Déréférencer
+
+  table:
+    title: Rapports
+
+    columns:
+      reportId:
+        label: Rapport
+      supported:
+        label: Pris en charge
+        states:
+          true: Pris en charge
+          false: Non pris en charge
+          null: Respecter le point d'accès
+      firstMonthAvailable:
+        label: Premier mois disponible
+        states:
+          null: Respecter le point d'accès
+      lastMonthAvailable:
+        label: Premier mois disponible
+        states:
+          null: Respecter le point d'accès
+      actions:
+        label: Actions
+
+    actions:
+      add:
+        label: Enregistrer un nouveau rapport
+      update:
+        label: Mettre à jour les informations du rapport
+      delete:
+        label: Déréférencer le rapport
+      refresh:
+        label: Rafraîchir les données
+      search:
+        label: Recherche (WIP)
+
+counter:
+  params:
+    form:
+      fields:
+        key:
+          label: Clé
+          values:
+            access_method: Liste d'Access_Methods (Regular, TDM) à inclure
+            access_type: Liste d'Access_Types (Controlled, Open, Free_To_Read) à inclure
+            attributed: Usage attribué (ou non) à des institutions
+            attributes_to_show: Liste d'éléments supplémentaires à afficher en colonnes distinctes, sinon l'usage est agrégé
+            author: Identifiant d'un auteur précis
+            country_code: Liste de Country_Codes à inclure
+            data_type: Liste de Data_Types à inclure
+            database: Nom d'une base de données précise
+            granularity: Month (par défaut) ou Totals (sans ventilation mensuelle)
+            include_component_details: Inclure le détail des composants de l'item
+            include_parent_details: Inclure le détail des parents de l'item (ex. la revue d'un article)
+            item_id: Identifiant d'un titre précis
+            metric_type: Liste de Metric_Types à inclure
+            platform: Plateforme concernée par le rapport
+            subdivision_code: Liste de Subdivision_Codes à inclure
+            yop: Liste d'années ou de plages (yyyy ou yyyy-yyyy) de publication à inclure
+        value:
+          label: Valeur
+
+      actions:
+        delete:
+          label: Supprimer
+        add:
+          label: Ajouter un paramètre

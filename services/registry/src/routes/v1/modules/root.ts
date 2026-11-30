@@ -4,6 +4,8 @@ import { StatusCodes } from 'http-status-codes';
 import { z } from '@ezcounter/dto';
 import { RouteResponseWithRegistry } from '@ezcounter/dto/registry';
 
+import { DataHostModel } from '~/models/datahost';
+
 // oxlint-disable-next-line import/extensions
 import { version as appVersion } from '~/../package.json' with { type: 'json' };
 
@@ -21,8 +23,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
         description: 'COUNTER Registry for ezCOUNTER',
         ezcRegistry: {
           baseURL: `${request.protocol}://${request.host}${request.url}`,
-          // TODO: do the counts
-          hosts: 0,
+          hosts: await new DataHostModel().countAll(null),
           version: appVersion,
         },
         name: 'ezCOUNTER Registry',

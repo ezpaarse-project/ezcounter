@@ -1,6 +1,6 @@
 <script setup lang="ts">
-  import { mdiClose } from '@mdi/js';
-  import { computed, ref, shallowRef } from 'vue';
+  import { mdiApi, mdiClose, mdiDelete } from '@mdi/js';
+  import { ref, shallowRef } from 'vue';
   import { useI18n } from 'vue-i18n';
 
   import type { DataHost } from '~/models/datahost/dto';
@@ -8,21 +8,17 @@
   import { useDeleteDataHost } from '@/composables/queries/datahosts';
   import { useToastsStore } from '@/stores/toasts';
 
-  import Form from './FormDelete.vue';
-
   const emit = defineEmits<{
     submit: [DataHost];
   }>();
 
-  const { deleteDataHost, deleteStatus } = useDeleteDataHost();
+  const { mutateAsync, isLoading } = useDeleteDataHost();
 
   const { addToast } = useToastsStore();
   const { t } = useI18n();
 
   const isOpen = shallowRef(false);
   const model = ref<DataHost | undefined>();
-
-  const isLoading = computed(() => deleteStatus.value === 'loading');
 
   /**
    * Close the dialog
@@ -45,21 +41,25 @@
       return;
     }
 
-    let promise = deleteDataHost(model.value);
+    let promise = mutateAsync(model.value);
 
     addToast({
       error: (error) => {
         close();
-        return { text: error.message };
+        return {
+          text: t('datahosts.form.delete.toasts.error.text', {
+            error: error.message,
+          }),
+        };
       },
       promise,
       success: () => {
         close(model.value);
         return {
-          text: t('datahosts.form.toasts.deleted.text'),
+          text: t('datahosts.form.delete.toasts.success.text'),
         };
       },
-      text: 'Pending',
+      text: t('datahosts.form.delete.toasts.loading.text'),
     });
   }
 
@@ -79,20 +79,33 @@
 
 <template>
   <v-dialog v-model="isOpen" max-width="500">
-    <Form v-model="model" :loading="isLoading" @submit="del()">
+    <v-card
+      :title="t(`datahosts.form.delete.title`)"
+      :text="t('datahosts.form.delete.description')"
+      :prependIcon="mdiApi"
+    >
       <template #append>
         <v-btn :icon="mdiClose" variant="text" @click="close()" />
       </template>
 
       <template #actions>
         <v-btn
-          :text="t('datahosts.form.actions.cancel.label')"
+          :text="t('datahosts.form.delete.actions.cancel.label')"
           :append-icon="mdiClose"
           :disabled="isLoading"
           variant="text"
           @click="close()"
         />
+
+        <v-btn
+          :text="t('datahosts.form.delete.actions.submit.label')"
+          :append-icon="mdiDelete"
+          :loading="isLoading"
+          variant="elevated"
+          color="red"
+          @click="del()"
+        />
       </template>
-    </Form>
+    </v-card>
   </v-dialog>
 </template>

@@ -8,6 +8,7 @@ import type { FastifyInstance } from 'fastify';
 export async function registerModules(fastify: FastifyInstance): Promise<void> {
   await Promise.all([
     fastify.registerModule('/', import('./root')),
+    fastify.registerModule('/config', import('./config')),
     fastify.registerModule('/datahosts', import('./datahosts')),
   ]);
 }

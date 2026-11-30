@@ -28,8 +28,8 @@ const OPENAPI_INFOS = {
 
 const OPENAPI_TAGS = [
   { description: 'Health management', name: 'health' },
-  { description: 'Harvest management', name: 'harvest' },
-  { description: 'Data host management', name: 'data-host' },
+  { description: 'Data host management', name: 'datahost' },
+  { description: 'Config management', name: 'config' },
 ];
 
 /**

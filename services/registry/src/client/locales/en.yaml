@@ -1,63 +1,319 @@
 app:
   name: ezCOUNTER Registry
-
-  nav:
-    datahosts: Data Hosts
+  loading: Chargement...
 
   rules:
     required: This field is required
     duplicate: This value already exists
+    invalidURL: This URL is invalid
+
+  errors:
+    unknown: An unknown error occurred
+
+  nav:
+    datahosts: Data Hosts
 
 datahosts:
   table:
     title: Data Hosts
 
     columns:
-      name: Name
-      actions: Actions
+      name:
+        label: Name
+      availableReleaseIds:
+        label: Releases available
+      actions:
+        label: Actions
 
     actions:
-      add: Add a new data host
-      refresh: Refresh table
-      search: Search
+      add:
+        label: Register a new data host
+      update:
+        label: Update the data host's informations
+      delete:
+        label: Unregister the data host
+      refresh:
+        label: Refresh data
+      search:
+        label: Search (WIP)
 
   form:
-    title:
-      create: Register a data host
-      update: Update data host's informations
-      delete: Unregister a data host
-
-    description:
-      delete: ...
-
-    sections:
-      general:
-        title: General
-
     fields:
       name:
         label: Name
       params:
         label: Advanced params
-        description: If requests to the data host require additional parameters in the query string, enter them below.
+        description: If requests to the data host requires additional parameters in the query string, enter them below.
 
+    create:
+      title: Register a data host
+      toasts:
+        loading:
+          text: Updating registry data...
+        success:
+          text: Data host registered
+        error:
+          text: 'Cannot register data host: {error}'
+      actions:
+        cancel:
+          label: Cancel
+        submit:
+          label: Save
+
+    update:
+      title: Update data host's informations
+      toasts:
+        loading:
+          text: Updating registry data...
+        success:
+          text: Data host updated
+        error:
+          text: 'Cannot update data host: {error}'
+      actions:
+        cancel:
+          label: Cancel
+        submit:
+          label: Save
+
+    delete:
+      title: Unregister a data host
+      description: ''
+      toasts:
+        loading:
+          text: Updating registry data...
+        success:
+          text: Data host unregistered
+        error:
+          text: 'Cannot unregister data host: {error}'
+      actions:
+        cancel:
+          label: Cancel
+        submit:
+          label: Unregister
+
+  card:
+    # fields:
     actions:
+      update:
+        label: Update the data host's informations
+      delete:
+        label: Unregister the data host
       open-source:
         label: Open host in source
-      cancel:
-        label: Cancel
-      save:
-        label: Save
-      delete:
-        label: Delete
 
-    toasts:
-      created:
-        text: Data host registered
-      edited:
-        text: Data host informations updated
-      deleted:
-        text: Data host unregistered
+datahost-releases:
+  form:
+    fields:
+      releaseId:
+        label: COUNTER release
+      supported:
+        label: Release is supported
+      baseURL:
+        label: URL of the host
+      compliant:
+        label: Release is COUNTER compliant
+        description: Meaning that this data host has been audited and harvests are generally successful
+      requiredAuth:
+        label: Required authentication parameters
+        fields:
+          customer_id:
+            label: Customer ID is required
+          requestor_id:
+            label: Requestor ID is required
+          api_key:
+            label: API Key is required
+      availableSince:
+        label: First available month
+        description: Harvesting requests before this month will be made via the previous version of COUNTER. If no other version is available the request will be rejected.
+      periodFormat:
+        label: Period format
+        description: If the data host does not accept the standard format 'yyyy-MM-dd', please enter the format here.
+      paramsSeparator:
+        label: Separator for multi valued parameters
+        description: If the data host does not accept the standard separator '\|' for multi valued parameters, please enter the separator here.
+      params:
+        label: Advanced params
+        description: If requests to the data host using this release requires additional parameters in the query string, enter them below.
+
+    create:
+      title: Register a release for a data host
+      toasts:
+        loading:
+          text: Updating registry data...
+        success:
+          text: Release registered
+        error:
+          text: 'Cannot register release: {error}'
+      actions:
+        cancel:
+          label: Cancel
+        submit:
+          label: Save
+
+    update:
+      title: Update release's informations
+      toasts:
+        loading:
+          text: Updating registry data...
+        success:
+          text: Release updated
+        error:
+          text: 'Cannot update release: {error}'
+      actions:
+        cancel:
+          label: Cancel
+        submit:
+          label: Save
+
+    delete:
+      title: Unregister a release for a data host
+      description: ''
+      toasts:
+        loading:
+          text: Updating registry data...
+        success:
+          text: Release unregistered
+        error:
+          text: 'Cannot unregister release: {error}'
+      actions:
+        cancel:
+          label: Cancel
+        submit:
+          label: Unregister
+
+  card:
+    fields:
+      supported:
+        label: Release supported
+        states:
+          true: Supported
+          false: Not supported
+      baseURL:
+        label: URL
+      compliant:
+        label: COUNTER compliant
+        states:
+          true: Compliant
+          false: Not compliant
+      requiredAuth:
+        label: Authentication parameters
+        fields:
+          customer_id:
+            label: Customer ID is required
+          requestor_id:
+            label: Requestor ID is required
+          api_key:
+            label: API Key is required
+      periodFormat:
+        label: Period format
+      paramsSeparator:
+        label: Separator for parameters
+    actions:
+      create:
+        label: Register a new release
+      update:
+        label: Update the release's informations
+      delete:
+        label: Unregister the release
+
+datahost-reports:
+  form:
+    fields:
+      reportId:
+        label: Identifier of the report
+      supported:
+        label: Report is supported
+        description: Indicates whether the ratio is supported by the host (overrides host information if changed)
+      firstMonthAvailable:
+        label: First available month
+        description: First month for which usage data has been processed and is available (overrides host information)
+      lastMonthAvailable:
+        label: Last available month
+        description: Last month for which usage data has been processed and is available (overrides host information)
+      params:
+        label: Advanced params
+        description: If requests to the data host for this report requires additional parameters in the query string, enter them below.
+
+    create:
+      title: Register a report for a data host
+      toasts:
+        loading:
+          text: Updating registry data...
+        success:
+          text: Report registered
+        error:
+          text: 'Cannot register report: {error}'
+      actions:
+        cancel:
+          label: Cancel
+        submit:
+          label: Save
+
+    update:
+      title: Update report's informations
+      toasts:
+        loading:
+          text: Updating registry data...
+        success:
+          text: Report updated
+        error:
+          text: 'Cannot update report: {error}'
+      actions:
+        cancel:
+          label: Cancel
+        submit:
+          label: Save
+
+    delete:
+      title: Unregister a report for a data host
+      description: ''
+      toasts:
+        loading:
+          text: Updating registry data...
+        success:
+          text: Report unregistered
+        error:
+          text: 'Cannot unregister report: {error}'
+      actions:
+        cancel:
+          label: Cancel
+        submit:
+          label: Unregister
+
+  table:
+    title: Reports
+
+    columns:
+      reportId:
+        label: Report
+      supported:
+        label: Supported
+        states:
+          true: Supported
+          false: Not supported
+          null: Respect data host
+      firstMonthAvailable:
+        label: First month available
+        states:
+          null: Respect data host
+      lastMonthAvailable:
+        label: First month available
+        states:
+          null: Respect data host
+      actions:
+        label: Actions
+
+    actions:
+      add:
+        label: Register a new report
+      update:
+        label: Update the report's informations
+      delete:
+        label: Unregister the report
+      refresh:
+        label: Refresh data
+      search:
+        label: Search (WIP)
 
 counter:
   params:
@@ -87,6 +343,6 @@ counter:
 
       actions:
         delete:
-          label: Remove parameter
+          label: Delete
         add:
           label: Add new parameter

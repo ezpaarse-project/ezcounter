@@ -70,6 +70,7 @@
     "tsdown": "catalog:build",
     "tsx": "catalog:dev",
     "typescript": "catalog:dev",
+    "universal-cookie": "^8.1.2",
     "unplugin-fonts": "^2.1.0",
     "vite": "^8.3.5",
     "vite-plugin-vuetify": "^2.1.3",

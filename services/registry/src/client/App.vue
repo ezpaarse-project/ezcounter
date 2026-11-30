@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import { useHead } from '@unhead/vue';
+  import { computed } from 'vue';
   import { useI18n } from 'vue-i18n';
 
   import AppLangSwitcher from './components/app/LangSwitcher.vue';
@@ -7,6 +9,12 @@
   import AppToastsMessages from './components/app/ToastsMessages.vue';
 
   const { t } = useI18n();
+
+  const titleTemplate = computed(() => `%s | ${t('app.name')}`);
+
+  useHead({
+    titleTemplate,
+  });
 </script>
 
 <template>

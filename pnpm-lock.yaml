@@ -801,6 +801,9 @@ importers:
       typescript:
         specifier: catalog:dev
         version: 7.0.2
+      universal-cookie:
+        specifier: ^8.1.2
+        version: 8.1.2
       unplugin-fonts:
         specifier: ^2.1.0
         version: 2.1.0(esbuild@0.28.2)(postcss@8.5.32)(rolldown@1.2.15)(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0))
@@ -5230,6 +5233,9 @@ packages:
       vite:
         optional: true
 
+  universal-cookie@8.1.2:
+    resolution: {integrity: sha512-kcKzTGNsxVytujrYOvQbvh//QyFrA53HrzCGyzh6i9ujCww5gfPrLK0tG+jJD40SIIldiEjBNPPSR8fBMS21GA==}
+
   universalify@0.1.2:
     resolution: {integrity: sha512-rBJeI5CXAlmy1pV+617WB9J63U6XcazHHF2f2dbJix4XzpUF0RS3Zbj0FGIOCAva5P/d/GBOYaACQ1w+0azUkg==}
     engines: {node: '>= 4.0.0'}
@@ -9477,6 +9483,10 @@ snapshots:
       - rollup
       - unloader
       - webpack
+
+  universal-cookie@8.1.2:
+    dependencies:
+      cookie: 1.1.1
 
   universalify@0.1.2: {}
 

@@ -8,7 +8,7 @@
     "types": ["vite/client", "@intlify/unplugin-vue-i18n/messages"],
     "allowArbitraryExtensions": true,
     "target": "es2023",
-    "lib": ["ES2023", "DOM"],
+    "lib": ["ESNext", "DOM"],
     "skipLibCheck": true,
 
     /* Bundler mode */

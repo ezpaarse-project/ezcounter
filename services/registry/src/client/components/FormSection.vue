@@ -4,13 +4,27 @@
     icon: string;
   }>();
 
-  const isOpen = defineModel<boolean>({ default: true });
+  const isOpen = defineModel<boolean>({ default: false });
 </script>
 
 <template>
-  <v-card :title="title" :prepend-icon="icon" variant="outlined">
-    <template #text>
-      <slot />
-    </template>
-  </v-card>
+  <v-expansion-panels
+    v-model="isOpen"
+    variant="accordion"
+    color=""
+    flat
+    class="border-thin"
+  >
+    <v-expansion-panel :value="true">
+      <template #title>
+        <v-icon :icon="icon" class="mr-2" />
+
+        {{ title }}
+      </template>
+
+      <template #text>
+        <slot />
+      </template>
+    </v-expansion-panel>
+  </v-expansion-panels>
 </template>

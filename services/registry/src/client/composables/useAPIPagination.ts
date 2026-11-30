@@ -1,58 +1,14 @@
-import type { AsyncStatus, DataState } from '@pinia/colada';
-import type { DataTableHeader } from 'vuetify';
-import type { VDataTableServer } from 'vuetify/components';
-import {
-  type ComputedRef,
-  type MaybeRefOrGetter,
-  type Ref,
-  computed,
-  shallowRef,
-  toValue,
-} from 'vue';
+import { type ComputedRef, type Ref, computed, shallowRef } from 'vue';
 
-import type {
-  PaginationMeta,
-  SuccessResponse,
-} from '~/routes/v1/shared/responses';
-
-/**
- * Type helper to have available options for a `v-data-table-server`
- *
- * The omit is used to "fix" type (TS bug ?)
- */
-type VDataTableOptions = Omit<
-  InstanceType<typeof VDataTableServer>['$props'],
-  ''
->;
-
-/**
- * Type helper to have autocompletion for `name` in headers
- */
-type VDataTableHeader<Type> =
-  | DataTableHeader
-  | (DataTableHeader & { value: keyof Type });
-
-type UseDataTableOptions<Type> = {
-  headers: MaybeRefOrGetter<VDataTableHeader<Type>[]>;
-  state: MaybeRefOrGetter<
-    DataState<SuccessResponse<Type[], PaginationMeta>, Error>
-  >;
-  status: MaybeRefOrGetter<AsyncStatus>;
-};
-
-type UseDataTableReturn = {
-  tableOptions: ComputedRef<VDataTableOptions>;
-};
-
-type UseServerPaginationOptions = {
-  order?: 'asc' | 'desc';
-  sort?: string;
-};
+// oxlint-disable-next-line no-magic-numbers - Default value
+const count = shallowRef(10);
 
 /**
  * Return type of the composable
  */
-type UseServerPaginationReturn = {
+export type UseAPIPaginationReturn = {
+  /** Order to sort data */
+  order: Ref<'asc' | 'desc'>;
   /** Page of the table */
   page: Ref<number>;
   /** Number of items in the table */
@@ -62,12 +18,9 @@ type UseServerPaginationReturn = {
     keys: ComputedRef<string[]>;
     params: ComputedRef<Record<string, unknown>>;
   };
-  /** Composable to manage `v-data-table-server` options */
-  useDataTable: <Type>(opts: UseDataTableOptions<Type>) => UseDataTableReturn;
+  /** Key to sort data */
+  sort: Ref<string | undefined>;
 };
-
-// oxlint-disable-next-line no-magic-numbers - Default value
-const count = shallowRef(10);
 
 /**
  * Helper to manage server-side pagination
@@ -78,41 +31,18 @@ const count = shallowRef(10);
  */
 // oxlint-disable-next-line max-lines-per-function
 export function useAPIPagination(
-  rootOpts: UseServerPaginationOptions = {}
-): UseServerPaginationReturn {
+  rootOpts: {
+    order?: 'asc' | 'desc';
+    sort?: string;
+  } = {}
+): UseAPIPaginationReturn {
   const order = shallowRef(rootOpts.order ?? 'asc');
   const page = shallowRef(1);
   const sort = shallowRef(rootOpts.sort);
 
-  const useDataTable = <Type>(
-    opts: UseDataTableOptions<Type>
-  ): UseDataTableReturn => ({
-    tableOptions: computed(() => {
-      const { data } = toValue(opts.state);
-      const status = toValue(opts.status);
-
-      return {
-        headers: toValue(opts.headers),
-        items: data?.content ?? [],
-        itemsLength: data?.meta.total ?? 0,
-        itemsPerPage: count.value,
-        loading: status === 'loading' && 'primary',
-        'onUpdate:itemsPerPage': (value) => {
-          count.value = value;
-        },
-        'onUpdate:sortBy': ([col]) => {
-          sort.value = col?.key;
-          order.value = col?.order;
-        },
-        sortBy: sort.value
-          ? [{ key: sort.value, order: order.value }]
-          : undefined,
-      };
-    }),
-  });
-
   return {
     itemsPerPage: count,
+    order,
     page,
     queryOptions: {
       keys: computed(() => [
@@ -125,6 +55,6 @@ export function useAPIPagination(
         sort: sort.value,
       })),
     },
-    useDataTable,
+    sort,
   };
 }

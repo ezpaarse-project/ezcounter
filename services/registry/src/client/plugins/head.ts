@@ -12,8 +12,6 @@ export default createHead({
           type: 'image/svg+xml',
         },
       ],
-      title: 'Home',
-      titleTemplate: '%s | ezCOUNTER Registry',
     },
   ],
 });
