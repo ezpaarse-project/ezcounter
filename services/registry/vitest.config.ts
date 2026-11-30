@@ -7,6 +7,7 @@ export default defineConfig({
 
   test: {
     clearMocks: true,
+    exclude: ['**/node_modules/**', '**/.git/**', '**/src/client/**'],
     setupFiles: ['./__tests__/setup.ts'],
   },
 });

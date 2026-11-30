@@ -34,7 +34,7 @@ describe('format registry platform', () => {
 
     const host = formatPlatformToHost(platform);
 
-    expect(host).toHaveProperty('local', false);
+    expect(host).not.toHaveProperty('sourceURL', null);
   });
 
   it('should add abbrev to name', () => {

@@ -15,7 +15,7 @@ describe('delete release supported by Data Host', () => {
 
     // @ts-expect-error Prisma types are complex
     vi.mocked(mockedTx.dataHostRelease.count).mockResolvedValueOnce({
-      release: 1,
+      releaseId: 1,
     });
 
     await deleteDataHostRelease(
@@ -26,9 +26,9 @@ describe('delete release supported by Data Host', () => {
     expect(dbClient.$transaction).toHaveBeenCalledOnce();
     expect(mockedTx.dataHostRelease.delete).toHaveBeenCalledExactlyOnceWith({
       where: {
-        dataHostId_release: {
+        dataHostId_releaseId: {
           dataHostId: 'id',
-          release: '5.1',
+          releaseId: '5.1',
         },
       },
     });

@@ -26,11 +26,11 @@ vi.mock(import('~/routes/v1/modules/datahosts/utils'));
 const server = await createTestServer(async (fastify) => {
   await fastify.register(routes, {
     prefix:
-      '/data-hosts/:id/available-releases/:release/available-reports/:reportId',
+      '/data-hosts/:id/available-releases/:releaseId/available-reports/:reportId',
   });
 });
 
-describe('get /data-hosts/:id/available-releases/:release/available-reports/:reportId', () => {
+describe('get /data-hosts/:id/available-releases/:releaseId/available-reports/:reportId', () => {
   const report: DataHostReport = {
     _appliedChanges: [],
     createdAt: new Date(),
@@ -88,7 +88,7 @@ describe('get /data-hosts/:id/available-releases/:release/available-reports/:rep
   });
 });
 
-describe('put /data-hosts/:id/available-releases/:release/available-reports/:reportId', () => {
+describe('put /data-hosts/:id/available-releases/:releaseId/available-reports/:reportId', () => {
   const body: Omit<
     CreateDataHostReport,
     'dataHostId' | 'releaseId' | 'reportId'
@@ -186,7 +186,7 @@ describe('put /data-hosts/:id/available-releases/:release/available-reports/:rep
   });
 });
 
-describe('delete /data-hosts/:id/available-releases/:release/available-reports/:reportId', () => {
+describe('delete /data-hosts/:id/available-releases/:releaseId/available-reports/:reportId', () => {
   it('should delete data host report', async () => {
     expect.assertions(1);
     vi.mocked(assertReleaseRegistered).mockResolvedValueOnce();
@@ -199,7 +199,7 @@ describe('delete /data-hosts/:id/available-releases/:release/available-reports/:
 
     expect(mockedDataHostReportModel.delete).toHaveBeenCalledExactlyOnceWith({
       dataHostId: 'id',
-      release: '5',
+      releaseId: '5',
       reportId: 'report_id',
     });
   });

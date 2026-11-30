@@ -19,11 +19,11 @@ vi.mock(import('~/routes/v1/modules/datahosts/utils'));
 
 const server = await createTestServer(async (fastify) => {
   await fastify.register(routes, {
-    prefix: '/datahosts/:id/available-releases/:release/available-reports',
+    prefix: '/datahosts/:id/available-releases/:releaseId/available-reports',
   });
 });
 
-describe('get /datahosts/:id/available-releases/:release/available-reports', () => {
+describe('get /datahosts/:id/available-releases/:releaseId/available-reports', () => {
   const reports: DataHostReport[] = [
     {
       _appliedChanges: [],
@@ -61,7 +61,7 @@ describe('get /datahosts/:id/available-releases/:release/available-reports', () 
 
     expect(response).toHaveProperty('statusCode', 200);
     expect(mockedDataHostReportModel.findAll).toHaveBeenCalledExactlyOnceWith(
-      { dataHostId: 'id', release: '5' },
+      { dataHostId: 'id', releaseId: '5' },
       {
         orderBy: { reportId: 'asc' },
         skip: 50,
@@ -69,7 +69,7 @@ describe('get /datahosts/:id/available-releases/:release/available-reports', () 
       }
     );
     expect(mockedDataHostReportModel.countAll).toHaveBeenCalledExactlyOnceWith(
-      { dataHostId: 'id', release: '5' },
+      { dataHostId: 'id', releaseId: '5' },
       null
     );
     expect(content).toBeInstanceOf(Array);

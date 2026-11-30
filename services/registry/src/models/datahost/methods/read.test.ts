@@ -27,7 +27,14 @@ describe('find all Data Host', () => {
     );
 
     expect(dbClient.dataHost.findMany).toHaveBeenCalledExactlyOnceWith({
-      include: { changes: { orderBy: { createdAt: 'asc' } } },
+      include: {
+        availableReleases: {
+          include: { changes: { orderBy: { createdAt: 'asc' } } },
+        },
+        changes: {
+          orderBy: { createdAt: 'asc' },
+        },
+      },
       orderBy: { id: 'asc' },
       skip: 50,
       take: 25,
@@ -93,6 +100,9 @@ describe('scroll through data hosts', () => {
     expect(hosts).toStrictEqual(mockHosts);
     expect(dbClient.dataHost.findMany).toHaveBeenNthCalledWith(1, {
       include: {
+        availableReleases: {
+          include: { changes: { orderBy: { createdAt: 'asc' } } },
+        },
         changes: {
           orderBy: { createdAt: 'asc' },
         },
@@ -103,6 +113,9 @@ describe('scroll through data hosts', () => {
     });
     expect(dbClient.dataHost.findMany).toHaveBeenNthCalledWith(2, {
       include: {
+        availableReleases: {
+          include: { changes: { orderBy: { createdAt: 'asc' } } },
+        },
         changes: {
           orderBy: { createdAt: 'asc' },
         },
@@ -113,6 +126,9 @@ describe('scroll through data hosts', () => {
     });
     expect(dbClient.dataHost.findMany).toHaveBeenNthCalledWith(3, {
       include: {
+        availableReleases: {
+          include: { changes: { orderBy: { createdAt: 'asc' } } },
+        },
         changes: {
           orderBy: { createdAt: 'asc' },
         },
@@ -134,6 +150,9 @@ describe('scroll through data hosts', () => {
     expect(hosts).toStrictEqual([]);
     expect(dbClient.dataHost.findMany).toHaveBeenCalledExactlyOnceWith({
       include: {
+        availableReleases: {
+          include: { changes: { orderBy: { createdAt: 'asc' } } },
+        },
         changes: {
           orderBy: { createdAt: 'asc' },
         },
@@ -212,10 +231,11 @@ describe('find one Data Host', () => {
     expect(dbClient.dataHost.findUniqueOrThrow).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({
         include: {
+          availableReleases: {
+            include: { changes: { orderBy: { createdAt: 'asc' } } },
+          },
           changes: {
-            orderBy: {
-              createdAt: 'asc',
-            },
+            orderBy: { createdAt: 'asc' },
           },
         },
       })

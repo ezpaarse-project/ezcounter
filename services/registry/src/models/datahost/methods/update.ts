@@ -43,7 +43,7 @@ export const unlinkDataHost = (
     ...queryDataHostRaw,
     data: {
       id: cuid2(),
-      local: true,
+      sourceURL: null,
     },
     where: { id },
   });

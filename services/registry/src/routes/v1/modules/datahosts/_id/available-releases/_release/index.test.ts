@@ -26,11 +26,11 @@ vi.mock(import('~/routes/v1/modules/datahosts/utils'));
 
 const server = await createTestServer(async (fastify) => {
   await fastify.register(routes, {
-    prefix: '/datahosts/:id/available-releases/:release',
+    prefix: '/datahosts/:id/available-releases/:releaseId',
   });
 });
 
-describe('get /datahosts/:id/available-releases/:release', () => {
+describe('get /datahosts/:id/available-releases/:releaseId', () => {
   const release: DataHostRelease = {
     _appliedChanges: [],
     availableSince: null,
@@ -89,7 +89,7 @@ describe('get /datahosts/:id/available-releases/:release', () => {
   });
 });
 
-describe('put /datahosts/:id/available-releases/:release', () => {
+describe('put /datahosts/:id/available-releases/:releaseId', () => {
   const body: Omit<CreateDataHostRelease, 'dataHostId' | 'releaseId'> = {
     baseURL: 'https://counter.localhost/',
   };
@@ -190,7 +190,7 @@ describe('put /datahosts/:id/available-releases/:release', () => {
   });
 });
 
-describe('delete /datahosts/:id/available-releases/:release', () => {
+describe('delete /datahosts/:id/available-releases/:releaseId', () => {
   it('should delete data host release', async () => {
     expect.assertions(1);
     vi.mocked(assertDataHostRegistered).mockResolvedValueOnce();
@@ -203,7 +203,7 @@ describe('delete /datahosts/:id/available-releases/:release', () => {
 
     expect(mockedDataHostReleaseModel.delete).toHaveBeenCalledExactlyOnceWith({
       dataHostId: 'id',
-      release: '5',
+      releaseId: '5',
     });
   });
 

@@ -50,13 +50,13 @@ describe('count all releases supported by Data Host', () => {
     expect.hasAssertions();
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce({
-      release: 0,
+      releaseId: 0,
     });
 
     await countAllDataHostRelease('id', null, dbClient);
 
     expect(dbClient.dataHostRelease.count).toHaveBeenCalledExactlyOnceWith({
-      select: { release: true },
+      select: { releaseId: true },
       where: {
         dataHostId: 'id',
       },
@@ -69,7 +69,7 @@ describe('does Data Host supports release', () => {
     expect.assertions(1);
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce({
-      release: 1,
+      releaseId: 1,
     });
 
     await doesDataHostReleaseExists(
@@ -78,8 +78,8 @@ describe('does Data Host supports release', () => {
     );
 
     expect(dbClient.dataHostRelease.count).toHaveBeenCalledExactlyOnceWith({
-      select: { release: true },
-      where: { dataHostId: 'id', release: '5' },
+      select: { releaseId: true },
+      where: { dataHostId: 'id', releaseId: '5' },
     });
   });
 
@@ -87,7 +87,7 @@ describe('does Data Host supports release', () => {
     expect.assertions(1);
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce({
-      release: 1,
+      releaseId: 1,
     });
 
     const promise = doesDataHostReleaseExists(

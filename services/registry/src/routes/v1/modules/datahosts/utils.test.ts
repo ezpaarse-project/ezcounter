@@ -18,6 +18,7 @@ import {
 } from './utils';
 
 vi.mock(import('~/models/datahost'));
+vi.mock(import('~/models/datahost-report'));
 vi.mock(import('~/models/datahost-release'));
 
 describe('assert if data host is registered', () => {

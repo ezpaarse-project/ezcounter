@@ -26,9 +26,9 @@ describe('delete report supported by Data Host', () => {
     expect(dbClient.$transaction).toHaveBeenCalledOnce();
     expect(mockedTx.dataHostReport.delete).toHaveBeenCalledExactlyOnceWith({
       where: {
-        dataHostId_release_reportId: {
+        dataHostId_releaseId_reportId: {
           dataHostId: 'id',
-          release: '5.1',
+          releaseId: '5.1',
           reportId: 'tr',
         },
       },

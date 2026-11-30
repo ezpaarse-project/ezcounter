@@ -7,7 +7,7 @@ import { CounterRegistryRemote } from '.';
 describe('fetch data hosts', () => {
   const server = setupServer(
     // oxlint-disable-next-line typescript/no-explicit-any
-    http.get('https://mocked-registry.localhost/v1/platform', () =>
+    http.get('https://mocked-registry.localhost/api/v1/platform', () =>
       HttpResponse.json([
         // Valid host
         {
@@ -35,11 +35,11 @@ describe('fetch data hosts', () => {
           sushi_services: [
             {
               counter_release: '5.1',
-              url: 'https://mocked-registry.localhost/v1/sushi-service/38641ece-a528-4296-b18f-64762e7adfe6/?format=json',
+              url: 'https://mocked-registry.localhost/api/v1/sushi-service/38641ece-a528-4296-b18f-64762e7adfe6/?format=json',
             },
             {
               counter_release: '5',
-              url: 'https://mocked-registry.localhost/v1/sushi-service/21f2d1ed-76fe-4ecc-b939-83209f3de125/?format=json',
+              url: 'https://mocked-registry.localhost/api/v1/sushi-service/21f2d1ed-76fe-4ecc-b939-83209f3de125/?format=json',
             },
           ],
         },
@@ -61,14 +61,14 @@ describe('fetch data hosts', () => {
           sushi_services: [
             {
               counter_release: '5',
-              url: 'https://mocked-registry.localhost/v1/sushi-service/21f2d1ed-76fe-4ecc-b939-83209f3de125/?format=json',
+              url: 'https://mocked-registry.localhost/api/v1/sushi-service/21f2d1ed-76fe-4ecc-b939-83209f3de125/?format=json',
             },
           ],
         },
       ])
     ),
     http.get(
-      'https://mocked-registry.localhost/v1/sushi-service/38641ece-a528-4296-b18f-64762e7adfe6',
+      'https://mocked-registry.localhost/api/v1/sushi-service/38641ece-a528-4296-b18f-64762e7adfe6',
       () =>
         // Valid service
         HttpResponse.json({
@@ -84,7 +84,7 @@ describe('fetch data hosts', () => {
         })
     ),
     http.get(
-      'https://mocked-registry.localhost/v1/sushi-service/21f2d1ed-76fe-4ecc-b939-83209f3de125',
+      'https://mocked-registry.localhost/api/v1/sushi-service/21f2d1ed-76fe-4ecc-b939-83209f3de125',
       () =>
         // Invalid service (audit status)
         HttpResponse.json({
@@ -99,10 +99,10 @@ describe('fetch data hosts', () => {
           url: 'https://journals.aom.org/',
         })
     ),
-    http.get('https://error-registry.localhost/v1/platform', () =>
+    http.get('https://error-registry.localhost/api/v1/platform', () =>
       HttpResponse.json({ message: 'Something went wrong' }, { status: 500 })
     ),
-    http.get('https://network-registry.localhost/v1/platform', () =>
+    http.get('https://network-registry.localhost/api/v1/platform', () =>
       HttpResponse.error()
     )
   );

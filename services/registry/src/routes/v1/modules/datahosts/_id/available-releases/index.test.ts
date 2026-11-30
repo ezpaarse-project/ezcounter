@@ -69,7 +69,7 @@ describe('get /data-hosts/:id/available-releases', () => {
     expect(mockedDataHostReleaseModel.findAll).toHaveBeenCalledExactlyOnceWith(
       'id',
       {
-        orderBy: { release: 'asc' },
+        orderBy: { releaseId: 'asc' },
         skip: 50,
         take: 25,
       }
