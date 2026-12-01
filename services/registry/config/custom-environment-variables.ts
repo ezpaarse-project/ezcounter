@@ -31,6 +31,10 @@ const envDefinition: EnvOfConfig<typeof defaultConfig> = {
        */
       allowedProxies: defineString('ALLOWED_PROXIES'),
     },
+    /**
+     * Public URL to access HTTP server - will be guessed if left empty
+     */
+    publicURL: defineString('HTTP_PUBLIC_URL'),
   },
   /** Log configuration */
   log: {

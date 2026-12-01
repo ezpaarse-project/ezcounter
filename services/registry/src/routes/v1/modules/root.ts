@@ -4,6 +4,8 @@ import { StatusCodes } from 'http-status-codes';
 import { z } from '@ezcounter/dto';
 import { RouteResponseWithRegistry } from '@ezcounter/dto/registry';
 
+import { appConfig } from '~/lib/config';
+
 import { DataHostModel } from '~/models/datahost';
 
 // oxlint-disable-next-line import/extensions
@@ -18,17 +20,30 @@ import {
 // Routes of the module
 export const routes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.route({
-    handler: async (request, reply) =>
-      buildResponse(reply, {
+    handler: async (request, reply) => {
+      const { publicURL } = appConfig.http;
+      let url = URL.parse(
+        publicURL?.at(-1) === '/' ? publicURL : `${publicURL}/`
+      );
+
+      // Cannot use config, trying to guess
+      if (!url) {
+        const path = request.url.replace(/\/api(?<version>\/v1)?\/$/iv, '/');
+        url = new URL(`${request.protocol}://${request.host}${path}`);
+      }
+
+      return buildResponse(reply, {
         description: 'COUNTER Registry for ezCOUNTER',
         ezcRegistry: {
-          baseURL: `${request.protocol}://${request.host}${request.url}`,
+          baseURL: new URL('api', url).href,
           hosts: await new DataHostModel().countAll(null),
+          publicURL: url.href,
           version: appVersion,
         },
         name: 'ezCOUNTER Registry',
         version: appVersion,
-      }),
+      });
+    },
     method: 'GET',
     schema: {
       response: {

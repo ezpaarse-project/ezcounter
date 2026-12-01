@@ -15,7 +15,7 @@
 
 <template>
   <v-row dense class="text-body-medium">
-    <template v-for="field of fields" :key="field.value" ">
+    <template v-for="field of fields" :key="field.value">
       <v-col cols="6" class="text-medium-emphasis">
         <slot
           :name="`label.${field.value.toString()}`"

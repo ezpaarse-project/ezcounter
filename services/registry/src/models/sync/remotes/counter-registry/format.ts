@@ -95,7 +95,7 @@ const isServiceCompliant = (service: CounterService): boolean =>
  * @param report The report
  * @param platformId The ID of the platform having the report
  *
- * @returns data needed to sync a report of the data host
+ * @returns The data needed to sync a report of the data host
  */
 export function formatReport(
   report: CounterPlatformReport,

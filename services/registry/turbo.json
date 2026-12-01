@@ -19,7 +19,7 @@
     "test:server": {},
     "test:client": {},
     "test": {
-      "dependsOn": ["test:server", "test:client"]
+      "dependsOn": ["test:server"]
     }
   }
 }

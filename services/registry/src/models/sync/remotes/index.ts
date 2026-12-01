@@ -21,7 +21,9 @@ type RemoteTypes = 'ezcounter' | 'counter-registry' | null;
  *
  * @returns Type of remote
  */
-async function guessRemoteType(conf: FetchOptions): Promise<RemoteTypes> {
+async function guessRemoteType(
+  conf: FetchOptions & { publicURL: string }
+): Promise<RemoteTypes> {
   if (!conf.baseURL) {
     return null;
   }
@@ -32,6 +34,7 @@ async function guessRemoteType(conf: FetchOptions): Promise<RemoteTypes> {
     if (RouteResponseWithRegistry.validate(data)) {
       // Override config to use data provided by service
       conf.baseURL = data.ezcRegistry.baseURL;
+      conf.publicURL = data.ezcRegistry.publicURL;
       return 'ezcounter';
     }
 
@@ -55,6 +58,7 @@ async function guessRemoteType(conf: FetchOptions): Promise<RemoteTypes> {
 export async function createSyncRemote(): Promise<ISyncRemote | null> {
   const conf = {
     ...config,
+    publicURL: '',
     retryDelay:
       config.retryDelay.milliseconds || milliseconds(config.retryDelay),
     timeout: config.timeout.milliseconds || milliseconds(config.timeout),

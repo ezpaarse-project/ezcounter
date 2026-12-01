@@ -6,6 +6,7 @@ import { z } from '.';
 export const RegistryInfo = z.object({
   baseURL: z.url(),
   hosts: z.number(),
+  publicURL: z.url(),
   version: z.string(),
 });
 
