@@ -3,15 +3,15 @@ import { describe, expect, it, vi } from 'vitest';
 import type { HarvestRequestData } from '@ezcounter/dto/queues';
 import type { MessageMeta } from '@ezcounter/rabbitmq';
 
-import { prepareHarvestJobsFromHarvestRequest } from '~/models/harvest-request';
 // oxlint-disable-next-line vitest/no-mocks-import - mocked DataHostModel binds to a mockDeep instance
 import { mockedHarvestJobModel } from '~/models/harvest/__mocks__';
+import { prepareHarvestJobsFromHarvestRequest } from '~/models/harvest/methods';
 
 import { queueHarvestJobs } from './dispatch';
 import { onHarvestRequest } from './request';
 
 vi.mock(import('~/models/harvest'));
-vi.mock(import('~/models/harvest-request'));
+vi.mock(import('~/models/harvest/methods/request'));
 vi.mock(import('./dispatch'));
 
 describe('process Harvest Request', () => {

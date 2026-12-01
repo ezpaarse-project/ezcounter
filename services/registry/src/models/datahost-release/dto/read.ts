@@ -3,7 +3,8 @@ import { HarvestCatchAllParams } from '@ezcounter/dto/harvest';
 import { z } from '@ezcounter/dto/lib/zod';
 import { DataHostRelease } from '@ezcounter/dto/models/datahost-release';
 
-import { DiffEntry, prepareDiffFor } from '~/models/diff/dto';
+import { prepareDiffFor } from '~/models/diff';
+import { DiffEntry } from '~/models/diff/dto';
 
 const diff = prepareDiffFor<DataHostRelease>();
 

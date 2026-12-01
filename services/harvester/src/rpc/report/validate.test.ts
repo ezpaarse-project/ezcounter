@@ -7,12 +7,12 @@ import type { MessageMeta } from '@ezcounter/rabbitmq';
 
 import { receiveThroughTCP } from '~/lib/tcp/server';
 
-import { validateReport } from '~/models/report/validation';
+import { validateReport } from '~/models/report';
 
 import { onValidationRequest } from './validate';
 
 vi.mock(import('~/lib/tcp/server'));
-vi.mock(import('~/models/report/validation'));
+vi.mock(import('~/models/report/methods/validate'));
 
 describe('handle Validation Request', () => {
   it('should setup TCP server before sending address', async () => {

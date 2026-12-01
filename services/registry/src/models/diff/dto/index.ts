@@ -52,31 +52,6 @@ export const describeDiffEntry = <
     }),
   ]);
 
-/**
- * Prepare `describeDiffEntry` to be used to describe changes on given type param
- *
- * @returns Functions to describe diff entries about type
- */
-export const prepareDiffFor = <
-  Reference extends Record<string, unknown>,
->() => ({
-  describe: <
-    Value extends z.ZodType,
-    Key extends string = Exclude<keyof Reference, number | symbol>,
-  >(
-    key: Key,
-    value: Value
-  ) => describeDiffEntry(z.literal(key), value),
-
-  describeNested: <
-    Value extends z.ZodUnion,
-    Key extends string = Exclude<keyof Reference, number | symbol>,
-  >(
-    key: Key,
-    values: Value
-  ) => describeDiffEntry(z.templateLiteral([key, '.', z.string()]), values),
-});
-
 // oxlint-enable typescript/explicit-function-return-type
 
 /**
@@ -113,12 +88,6 @@ export const DiffEntry = z.discriminatedUnion('type', [
     type: z.literal('removed'),
   }),
 ]);
-// Export const DiffEntry = z.object({
-//   Key: z.string(),
-//   NewValue: DiffValue.optional(),
-//   OldValue: DiffValue.optional(),
-//   Type: z.enum(['added', 'changed', 'removed']),
-// })
 
 /**
  * Type for a diff entry (based on https://github.com/unjs/ohash)

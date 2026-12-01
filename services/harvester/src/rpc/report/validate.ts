@@ -9,7 +9,7 @@ import { appLogger } from '~/lib/logger';
 import { createRPCServer } from '~/lib/rabbitmq';
 import { receiveThroughTCP } from '~/lib/tcp/server';
 
-import { validateReport } from '~/models/report/validation';
+import { validateReport } from '~/models/report';
 
 const QUEUE_NAME = 'ezcounter.rpc:reports.validate';
 

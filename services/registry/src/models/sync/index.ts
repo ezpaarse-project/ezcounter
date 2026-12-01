@@ -1,11 +1,11 @@
 import { z } from '@ezcounter/dto';
 
 import type { SyncActivity, SyncError } from '~/models/sync-activity/dto';
+import type { ISyncRemote } from '~/models/sync/source/types';
 import { SyncActivityModel } from '~/models/sync-activity';
+import { createSyncRemote } from '~/models/sync/source';
 
-import type { ISyncRemote } from './remotes/types';
-import { syncHosts } from './methods/hosts';
-import { createSyncRemote } from './remotes';
+import { syncHosts } from './methods';
 
 export class SyncModel {
   /**

@@ -7,7 +7,7 @@ import {
 import { appLogger } from '~/lib/logger';
 import { createRPCServer } from '~/lib/rabbitmq';
 
-import { checkCredentials } from '~/models/data-host/auth/check';
+import { checkCredentials } from '~/models/data-host';
 import { IdleTimeoutController } from '~/models/idle-timeout';
 
 const QUEUE_NAME = 'ezcounter.rpc:data-host.auth.check';

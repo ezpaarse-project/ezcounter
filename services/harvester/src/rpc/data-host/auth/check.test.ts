@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { AuthCheckOptions } from '@ezcounter/dto/rpc/auth-check';
 import type { MessageMeta } from '@ezcounter/rabbitmq';
 
-import { checkCredentials } from '~/models/data-host/auth/check';
+import { checkCredentials } from '~/models/data-host';
 import { IdleTimeoutController } from '~/models/idle-timeout';
 
 import { onCredentialsCheckRequest } from './check';

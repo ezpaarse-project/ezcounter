@@ -8,7 +8,7 @@ import { appConfig } from '~/lib/config';
 import { appLogger } from '~/lib/logger';
 import { rabbitClient, type rabbitmq } from '~/lib/rabbitmq';
 
-import { harvestReport } from '~/models/report/harvest';
+import { harvestReport } from '~/models/report';
 
 import { sendHarvestJobStatusEvent } from './status';
 

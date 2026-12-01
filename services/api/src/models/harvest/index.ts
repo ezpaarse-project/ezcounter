@@ -10,14 +10,15 @@ import {
   type HarvestJobFilters,
   type UpdateHarvestJob,
 } from './dto';
-import { createManyHarvestJob } from './methods/create';
 import {
   countAllHarvestJob,
+  createManyHarvestJob,
+  failManyHarvestJob,
   findAllHarvestJob,
   findManyHarvestJobById,
-} from './methods/read';
-import { failManyHarvestJob, updateOneHarvestJob } from './methods/update';
-import { updateOneHarvestJobThrottled } from './methods/update-throttled';
+  updateOneHarvestJob,
+  updateOneHarvestJobThrottled,
+} from './methods';
 
 export class HarvestJobModel extends DBModel {
   /**

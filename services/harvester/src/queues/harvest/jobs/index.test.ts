@@ -7,13 +7,13 @@ import type { rabbitmq } from '~/lib/rabbitmq';
 import { mockedChannel } from '~/lib/__mocks__/rabbitmq';
 import { appConfig } from '~/lib/config';
 
-import { harvestReport } from '~/models/report/harvest';
+import { harvestReport } from '~/models/report';
 
 import { processHarvestQueue } from '.';
 import { sendHarvestJobStatusEvent } from './status';
 
 vi.mock(import('node:timers/promises'));
-vi.mock(import('~/models/report/harvest'));
+vi.mock(import('~/models/report/methods/harvest'));
 vi.mock(import('./status'));
 
 describe('harvest Process', () => {

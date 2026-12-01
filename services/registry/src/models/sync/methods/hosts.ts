@@ -5,6 +5,7 @@ import type { DataHost, Prisma } from '@ezcounter/database';
 import { dbClient } from '~/lib/prisma';
 
 import type { DiffEntry } from '~/models/diff/dto';
+import type { ISyncRemote } from '~/models/sync/source/types';
 import {
   createDataHost,
   doesDataHostExists,
@@ -17,7 +18,6 @@ import { areHashEqual, objectDiff } from '~/models/diff/methods';
 import { createSyncHostAction } from '~/models/sync-activity/methods';
 
 import type { DataHostSync } from '../dto';
-import type { ISyncRemote } from '../remotes/types';
 import { syncHostReleases } from './releases';
 
 /**

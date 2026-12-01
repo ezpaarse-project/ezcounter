@@ -1,8 +1,8 @@
 import type { AppPublicConfig } from '~/lib/config.ts';
 
-import type { DataHostRelease } from '~/models/datahost-release/dto/index.ts';
-import type { DataHostReport } from '~/models/datahost-report/dto/index.ts';
-import type { DataHost } from '~/models/datahost/dto/index.ts';
+import type { DataHostRelease } from '~/models/datahost-release/dto';
+import type { DataHostReport } from '~/models/datahost-report/dto';
+import type { DataHost } from '~/models/datahost/dto';
 
 import type {
   EmptyResponse,

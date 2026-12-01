@@ -4,8 +4,7 @@ import { EnrichJobData } from '@ezcounter/dto/queues';
 import { appLogger } from '~/lib/logger';
 import { createConsumer } from '~/lib/rabbitmq';
 
-import { enrichReportItem } from '~/models/report-item/steps/enrich';
-import { insertReportItem } from '~/models/report-item/steps/insert';
+import { enrichReportItem, insertReportItem } from '~/models/report-item';
 
 const EXCHANGE_NAME = 'ezcounter:enrich.jobs';
 

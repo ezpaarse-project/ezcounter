@@ -24,8 +24,8 @@ import {
   CounterCodes,
   asHarvestError,
   asHarvestException,
-} from '~/models/report/exceptions';
-import { extractReportExceptions } from '~/models/report/extraction/exceptions';
+} from '~/models/report/dto/exceptions';
+import { extractReportExceptions } from '~/models/report/methods/extract/exceptions';
 
 // oxlint-disable-next-line import/extensions
 import { version as appVersion } from '~/../package.json' with { type: 'json' };

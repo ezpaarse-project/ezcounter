@@ -8,11 +8,11 @@ import { fetchReportAsStream } from '@ezcounter/counter';
 import { appConfig } from '~/lib/config';
 import { createWriteStream, mkdir, unlink } from '~/lib/fs';
 
-import { extractReportExceptions } from '~/models/report/extraction/exceptions';
+import { extractReportExceptions } from '~/models/report/methods/extract/exceptions';
 
 import { checkCredentials } from './check';
 
-vi.mock(import('~/models/report/extraction/exceptions'));
+vi.mock(import('~/models/report/methods/extract/exceptions'));
 
 describe('credentials check', () => {
   it('should fetch report', async () => {

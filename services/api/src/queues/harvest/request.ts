@@ -8,7 +8,7 @@ import { appLogger } from '~/lib/logger';
 import { createConsumer, createPublisher } from '~/lib/rabbitmq';
 
 import { HarvestJobModel } from '~/models/harvest';
-import { prepareHarvestJobsFromHarvestRequest } from '~/models/harvest-request';
+import { prepareHarvestJobsFromHarvestRequest } from '~/models/harvest/methods';
 
 import { queueHarvestJobs } from './dispatch';
 

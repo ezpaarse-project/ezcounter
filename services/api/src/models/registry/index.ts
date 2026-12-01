@@ -13,7 +13,7 @@ import { RemoteModel } from '~/models/remote-model';
 // oxlint-disable-next-line import/extensions
 import { version as appVersion } from '~/../package.json';
 
-import { mergeSupportedReports } from './methods/reports';
+import { mergeSupportedReports } from './methods';
 
 const { registry: config } = appConfig.dataHost;
 const logger = appLogger.child({ scope: 'registry' });
