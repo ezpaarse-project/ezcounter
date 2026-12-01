@@ -1,6 +1,6 @@
-// oxlint-disable unicorn/max-nested-calls
-import { z } from '../../..';
 import { HarvestError, HarvestReportPeriodDate } from '../../../harvest';
+// oxlint-disable unicorn/max-nested-calls
+import { z } from '../../../lib/zod';
 
 const EnrichSourceStatusEvent = z
   .object({

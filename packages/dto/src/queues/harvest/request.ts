@@ -1,11 +1,11 @@
-// oxlint-disable unicorn/max-nested-calls
-import { z } from '../..';
 import {
   HarvestDataHostOptions,
   HarvestDownloadOptions,
   HarvestHooks,
   HarvestReportOptions,
 } from '../../harvest';
+// oxlint-disable unicorn/max-nested-calls
+import { z } from '../../lib/zod';
 import { HarvestJobData } from './jobs';
 
 /**

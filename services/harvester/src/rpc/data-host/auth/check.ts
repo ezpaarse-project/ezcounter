@@ -1,8 +1,8 @@
 import type { MessageMeta, Reply } from '@ezcounter/rabbitmq';
 import {
-  DataHostAuthCheckOptions,
-  type DataHostAuthCheckResult,
-} from '@ezcounter/dto/data-host';
+  AuthCheckOptions,
+  type AuthCheckResponse,
+} from '@ezcounter/dto/rpc/auth-check';
 
 import { appLogger } from '~/lib/logger';
 import { createRPCServer } from '~/lib/rabbitmq';
@@ -22,9 +22,9 @@ const logger = appLogger.child({ queue: QUEUE_NAME, scope: 'rpc' });
  * @param reply - Reply to request
  */
 export async function onCredentialsCheckRequest(
-  data: DataHostAuthCheckOptions,
+  data: AuthCheckOptions,
   meta: MessageMeta,
-  reply: Reply<DataHostAuthCheckResult>
+  reply: Reply<AuthCheckResponse>
 ): Promise<void> {
   try {
     let timeout: IdleTimeoutController | undefined = undefined;
@@ -57,7 +57,7 @@ export function serveCredentialsCheckJobs(): void {
       queue: QUEUE_NAME,
       queueOptions: { durable: true },
     },
-    schema: DataHostAuthCheckOptions,
+    schema: AuthCheckOptions,
   });
 
   server.on('ready', () => {

@@ -18,6 +18,7 @@
     "dev": "tsx watch --inspect=0.0.0.0 src/app.ts",
     "fmt": "oxfmt",
     "lint": "oxlint",
+    "check": "tsc --noEmit --skipLibCheck",
     "test": "vitest run",
     "build": "tsdown",
     "start": "node --enable-source-maps dist/app.mjs"
@@ -56,6 +57,6 @@
     "vitest-mock-extended": "catalog:test"
   },
   "engines": {
-    "node": "^24"
+    "node": "^26"
   }
 }

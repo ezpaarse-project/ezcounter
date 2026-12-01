@@ -23,7 +23,7 @@ export function uploadThroughTCP(
 
   let buf = Buffer.alloc(0);
   socket.on('data', (msg) => {
-    buf = Buffer.concat([buf, msg]);
+    buf = Buffer.concat([buf, Buffer.from(msg)]);
   });
 
   socket.on('connect', () => {

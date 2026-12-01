@@ -1,16 +1,10 @@
-import { type $Fetch, ofetch } from 'ofetch';
 import { chainUnchecked as chain } from 'stream-chain';
 
 import { appLogger } from '~/lib/logger';
 import { jsonStreamArray } from '~/lib/stream/json';
 
 import type { DataHostSync } from '~/models/sync/dto';
-
-// oxlint-disable-next-line import/extensions
-import {
-  homepage as appHomepage,
-  version as appVersion,
-} from '~/../package.json' with { type: 'json' };
+import { RemoteModel } from '~/models/remote-model';
 
 import type { ISyncRemote } from '../types';
 import { CounterPlatform, CounterService } from './dto';
@@ -32,23 +26,20 @@ type CounterRegistryRemoteConfig = {
 /**
  * Wrapper around ezCOUNTER API to sync data hosts
  */
-export class CounterRegistryRemote implements ISyncRemote {
-  private $fetch: $Fetch;
-
+export class CounterRegistryRemote extends RemoteModel implements ISyncRemote {
   public publicURL: URL;
 
   constructor(config: CounterRegistryRemoteConfig) {
-    this.publicURL = new URL(config.baseURL);
+    const publicURL = new URL(config.baseURL);
 
-    this.$fetch = ofetch.create({
-      baseURL: new URL('/api', this.publicURL).href,
-      headers: {
-        'User-Agent': `Mozilla/5.0 (compatible; ezCOUNTER/registry:${appVersion}; +${appHomepage})`,
-      },
+    super({
+      baseURL: new URL('/api', publicURL).href,
       retry: config.retry,
       retryDelay: config.retryDelay,
       timeout: config.timeout,
     });
+
+    this.publicURL = publicURL;
   }
 
   /**

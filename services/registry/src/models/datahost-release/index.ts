@@ -11,7 +11,7 @@ import type {
   DataHostReleaseID,
   UpdateDataHostRelease,
 } from './dto';
-import { Model, createModelTransaction } from '../model';
+import { DBModel, createModelTransaction } from '../db-model';
 import {
   applyDataHostReleaseChanges,
   countAllDataHostRelease,
@@ -24,7 +24,7 @@ import {
   updateDataHostRelease,
 } from './methods';
 
-export class DataHostReleaseModel extends Model {
+export class DataHostReleaseModel extends DBModel {
   /**
    * Start a new transaction
    *

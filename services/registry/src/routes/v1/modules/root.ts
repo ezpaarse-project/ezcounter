@@ -10,12 +10,11 @@ import { DataHostModel } from '~/models/datahost';
 
 // oxlint-disable-next-line import/extensions
 import { version as appVersion } from '~/../package.json' with { type: 'json' };
-
 import {
   buildResponse,
   describeErrors,
   describeSuccess,
-} from '../shared/responses';
+} from '~/routes/v1/shared/responses';
 
 // Routes of the module
 export const routes: FastifyPluginAsyncZod = async (fastify) => {

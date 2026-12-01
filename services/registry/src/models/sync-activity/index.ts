@@ -3,7 +3,7 @@ import type { PaginationParams } from '~/lib/prisma';
 import type { DataHostID } from '~/models/datahost/dto';
 import type { DiffEntry } from '~/models/diff/dto';
 
-import { Model, createModelTransaction } from '../model';
+import { DBModel, createModelTransaction } from '../db-model';
 import {
   type CreateSyncActivity,
   type CreateSyncHostAction,
@@ -25,7 +25,7 @@ import {
   updateSyncActivity,
 } from './methods';
 
-export class SyncActivityModel extends Model {
+export class SyncActivityModel extends DBModel {
   /**
    * Start a new transaction
    *

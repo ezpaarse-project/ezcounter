@@ -3,9 +3,6 @@ import { describe, expect, it, vi } from 'vitest';
 import type { HarvestRequestData } from '@ezcounter/dto/queues';
 import type { MessageMeta } from '@ezcounter/rabbitmq';
 
-import type { DataHostSupportedRelease } from '~/models/data-host/dto';
-// oxlint-disable-next-line vitest/no-mocks-import - mocked DataHostModel binds to a mockDeep instance
-import { mockedDataHostModel } from '~/models/data-host/__mocks__';
 import { prepareHarvestJobsFromHarvestRequest } from '~/models/harvest-request';
 // oxlint-disable-next-line vitest/no-mocks-import - mocked DataHostModel binds to a mockDeep instance
 import { mockedHarvestJobModel } from '~/models/harvest/__mocks__';
@@ -13,7 +10,6 @@ import { mockedHarvestJobModel } from '~/models/harvest/__mocks__';
 import { queueHarvestJobs } from './dispatch';
 import { onHarvestRequest } from './request';
 
-vi.mock(import('~/models/data-host'));
 vi.mock(import('~/models/harvest'));
 vi.mock(import('~/models/harvest-request'));
 vi.mock(import('./dispatch'));
@@ -73,35 +69,10 @@ describe('process Harvest Request', () => {
     },
   ];
 
-  const releases: DataHostSupportedRelease[] = [
-    {
-      baseURL: 'https://datahost.localhost/r51',
-      createdAt: new Date(),
-      dataHostId: 'my-counter-datahost',
-      params: {},
-      paramsSeparator: '|',
-      periodFormat: 'yyyy-MM-dd',
-      release: '5.1',
-      updatedAt: null,
-    },
-    {
-      baseURL: 'https://datahost.localhost',
-      createdAt: new Date(),
-      dataHostId: 'my-counter-datahost',
-      params: {},
-      paramsSeparator: '|',
-      periodFormat: 'yyyy-MM-dd',
-      release: '5',
-      updatedAt: null,
-    },
-  ];
-
   describe('harvest jobs', () => {
     it('should transform request into jobs', async () => {
       expect.hasAssertions();
-      vi.mocked(
-        mockedDataHostModel.findAllReleasesSupported
-      ).mockResolvedValueOnce(releases);
+
       vi.mocked(queueHarvestJobs).mockImplementationOnce((jobs) =>
         Promise.resolve(jobs.map(({ id }) => ({ id })))
       );
@@ -115,9 +86,7 @@ describe('process Harvest Request', () => {
 
     it('should create jobs in DB', async () => {
       expect.hasAssertions();
-      vi.mocked(
-        mockedDataHostModel.findAllReleasesSupported
-      ).mockResolvedValueOnce(releases);
+
       vi.mocked(queueHarvestJobs).mockImplementationOnce((jobs) =>
         Promise.resolve(jobs.map(({ id }) => ({ id })))
       );
@@ -131,9 +100,7 @@ describe('process Harvest Request', () => {
 
     it('should queue jobs', async () => {
       expect.hasAssertions();
-      vi.mocked(
-        mockedDataHostModel.findAllReleasesSupported
-      ).mockResolvedValueOnce(releases);
+
       vi.mocked(queueHarvestJobs).mockImplementationOnce((jobs) =>
         Promise.resolve(jobs.map(({ id }) => ({ id })))
       );

@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { z } from '@ezcounter/dto';
 
-import type { ErrorResponse } from '~/routes/v1/responses';
-import { createTestServer } from '~/../__tests__/fastify/v1';
-import { HTTPError } from '~/routes/v1/errors';
+import { createTestServer } from '~/routes/v1/__tests__/http';
+
+import type { ErrorResponse } from './shared/responses';
+import { HTTPError } from './shared/errors';
 
 const server = await createTestServer(async (fastify) => {
   fastify.route({

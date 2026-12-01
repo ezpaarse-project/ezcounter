@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import type { DataHost } from '@ezcounter/dto/models/datahost';
+import type { DataHostRelease } from '@ezcounter/dto/models/datahost-release';
 import type { HarvestRequestContent } from '@ezcounter/dto/queues';
 
-import type { DataHostWithSupportedData } from '~/models/data-host/dto';
-
-// oxlint-disable-next-line vitest/no-mocks-import - mocked DataHostModel binds to a mockDeep instance
-import { mockedDataHostModel } from '../data-host/__mocks__';
+// oxlint-disable-next-line vitest/no-mocks-import - mocked RegistryModel binds to a mockDeep instance
+import { mockedRegistryModel } from '../registry/__mocks__';
 import { resolveRequestContextPerHostname } from './context';
 
-vi.mock(import('~/models/data-host'));
+vi.mock(import('~/models/registry'));
 
 describe('resolve context of Harvest Request', () => {
   // oxlint-disable-next-line consistent-function-scoping
@@ -33,88 +33,74 @@ describe('resolve context of Harvest Request', () => {
   });
 
   // oxlint-disable-next-line consistent-function-scoping
-  const getDataHost = (): DataHostWithSupportedData => ({
+  const getDataHost = (): DataHost => ({
+    _appliedChanges: [],
+    _availableReleaseIds: ['5.1'],
     createdAt: new Date(),
     id: 'my-counter-datahost',
+    name: 'COUNTER Data Host',
     params: {},
-    supportedReleases: [
-      {
-        baseURL: 'https://my-counter.datahost.com/r51',
-        createdAt: new Date(),
-        dataHostId: 'my-counter-datahost',
-        params: {},
-        paramsSeparator: '|',
-        periodFormat: 'yyyy-MM-dd',
-        release: '5.1',
-        supportedReports: [],
-        updatedAt: null,
-      },
-    ],
+    sourceURL: null,
+    updatedAt: null,
+  });
+
+  // oxlint-disable-next-line consistent-function-scoping
+  const getRelease = (): DataHostRelease => ({
+    _appliedChanges: [],
+    availableSince: null,
+    baseURL: 'https://my-counter.datahost.com/r51',
+    compliant: true,
+    createdAt: new Date(),
+    dataHostId: 'my-counter-datahost',
+    params: {},
+    paramsSeparator: '|',
+    periodFormat: 'yyyy-MM-dd',
+    releaseId: '5.1',
+    requiredAuth: {},
+    supported: true,
     updatedAt: null,
   });
 
   it('should get data host with supported data', async () => {
-    expect.hasAssertions();
+    expect.assertions(2);
+
     const request = getRequest();
 
     await resolveRequestContextPerHostname([request]);
 
-    expect(
-      mockedDataHostModel.findOneWithSupportedData
-    ).toHaveBeenCalledExactlyOnceWith('my-counter-datahost');
+    expect(mockedRegistryModel.findOneHost).toHaveBeenCalledExactlyOnceWith(
+      'my-counter-datahost'
+    );
+    expect(mockedRegistryModel.findOneRelease).toHaveBeenCalledExactlyOnceWith(
+      'my-counter-datahost',
+      '5.1'
+    );
   });
 
-  it('should skip if host in unknown', async () => {
-    expect.hasAssertions();
+  it('should skip if host is unknown', async () => {
+    expect.assertions(1);
+
     const request = getRequest();
 
-    vi.mocked(
-      mockedDataHostModel.findOneWithSupportedData
-    ).mockRejectedValueOnce(new Error('Data host not found'));
+    vi.mocked(mockedRegistryModel.findOneHost).mockRejectedValueOnce(
+      new Error('Data host not found')
+    );
 
     const result = await resolveRequestContextPerHostname([request]);
 
     expect(result.size).toBe(0);
   });
 
-  it('should skip if cannot get host with supported data', async () => {
-    expect.hasAssertions();
-    const request = getRequest();
+  it('should skip if release is unknown', async () => {
+    expect.assertions(1);
 
-    vi.mocked(
-      mockedDataHostModel.findOneWithSupportedData
-    ).mockRejectedValueOnce(new Error('DB error'));
-
-    const result = await resolveRequestContextPerHostname([request]);
-
-    expect(result.size).toBe(0);
-  });
-
-  it('should skip if base URL is invalid', async () => {
-    expect.hasAssertions();
     const request = getRequest();
     const dataHost = getDataHost();
-    dataHost.supportedReleases[0].baseURL = 'foobar';
 
-    vi.mocked(
-      mockedDataHostModel.findOneWithSupportedData
-    ).mockResolvedValueOnce(dataHost);
-
-    const result = await resolveRequestContextPerHostname([request]);
-
-    // oxlint-disable-next-line unicorn/no-useless-undefined
-    expect(result.get(undefined)).toHaveLength(1);
-  });
-
-  it('should skip if release is unsupported', async () => {
-    expect.hasAssertions();
-    const request = getRequest();
-    request.download.release = '5';
-    const dataHost = getDataHost();
-
-    vi.mocked(
-      mockedDataHostModel.findOneWithSupportedData
-    ).mockResolvedValueOnce(dataHost);
+    vi.mocked(mockedRegistryModel.findOneHost).mockResolvedValueOnce(dataHost);
+    vi.mocked(mockedRegistryModel.findOneRelease).mockRejectedValueOnce(
+      new Error('Release not found')
+    );
 
     const result = await resolveRequestContextPerHostname([request]);
 
@@ -122,7 +108,8 @@ describe('resolve context of Harvest Request', () => {
   });
 
   it('should group requests by hostname', async () => {
-    expect.hasAssertions();
+    expect.assertions(4);
+
     const request1 = getRequest();
     request1.download.dataHost.id = 'my-counter-datahost1';
     const request2 = getRequest();
@@ -130,24 +117,26 @@ describe('resolve context of Harvest Request', () => {
     const request3 = getRequest();
     request3.download.dataHost.id = 'my-counter-datahost3';
 
-    const dataHost1 = getDataHost();
-    dataHost1.id = 'my-counter-datahost1';
-    const dataHost2 = getDataHost();
-    dataHost2.id = 'my-counter-datahost2';
-    const dataHost3 = getDataHost();
-    dataHost3.id = 'my-counter-datahost3';
-    dataHost3.supportedReleases[0].baseURL =
-      'https://my-other.datahost.com/r51';
+    const host1 = getDataHost();
+    host1.id = 'my-counter-datahost1';
+    vi.mocked(mockedRegistryModel.findOneHost).mockResolvedValueOnce(host1);
+    const host2 = getDataHost();
+    host2.id = 'my-counter-datahost2';
+    vi.mocked(mockedRegistryModel.findOneHost).mockResolvedValueOnce(host2);
+    const host3 = getDataHost();
+    host3.id = 'my-counter-datahost3';
+    vi.mocked(mockedRegistryModel.findOneHost).mockResolvedValueOnce(host3);
 
-    vi.mocked(
-      mockedDataHostModel.findOneWithSupportedData
-    ).mockResolvedValueOnce(dataHost1);
-    vi.mocked(
-      mockedDataHostModel.findOneWithSupportedData
-    ).mockResolvedValueOnce(dataHost2);
-    vi.mocked(
-      mockedDataHostModel.findOneWithSupportedData
-    ).mockResolvedValueOnce(dataHost3);
+    const rel1 = getRelease();
+    rel1.dataHostId = host1.id;
+    vi.mocked(mockedRegistryModel.findOneRelease).mockResolvedValueOnce(rel1);
+    const rel2 = getRelease();
+    rel2.dataHostId = host2.id;
+    vi.mocked(mockedRegistryModel.findOneRelease).mockResolvedValueOnce(rel2);
+    const rel3 = getRelease();
+    rel3.dataHostId = host3.id;
+    rel3.baseURL = 'https://my-other.datahost.com/r51';
+    vi.mocked(mockedRegistryModel.findOneRelease).mockResolvedValueOnce(rel3);
 
     const result = await resolveRequestContextPerHostname([
       request1,
@@ -165,7 +154,7 @@ describe('resolve context of Harvest Request', () => {
 
     expect(result.get('my-other.datahost.com')).toHaveProperty(
       '0.dataHost',
-      dataHost3
+      host3
     );
   });
 });

@@ -7,8 +7,8 @@ import type {
 } from '@ezcounter/counter/dto';
 import type { SUSHIReportHeader as R5ReportHeader } from '@ezcounter/counter/schemas/r5';
 
-import { z } from '../../..';
 import { HarvestEnrichOptions, HarvestInsertOptions } from '../../../harvest';
+import { z } from '../../../lib/zod';
 
 /**
  * Type for any report header from any COUNTER release

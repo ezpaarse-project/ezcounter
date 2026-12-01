@@ -2,7 +2,7 @@ import { Readable } from 'node:stream';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import type { DataHostAuthCheckOptions } from '@ezcounter/dto/data-host';
+import type { AuthCheckOptions } from '@ezcounter/dto/rpc/auth-check';
 import { fetchReportAsStream } from '@ezcounter/counter';
 
 import { appConfig } from '~/lib/config';
@@ -19,7 +19,7 @@ describe('credentials check', () => {
     expect.hasAssertions();
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: 'https://counter.localhost/',
@@ -47,7 +47,7 @@ describe('credentials check', () => {
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
     vi.setSystemTime(new Date(2025, 5));
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: 'https://counter.localhost/',
@@ -74,7 +74,7 @@ describe('credentials check', () => {
     expect.hasAssertions();
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: '',
@@ -104,7 +104,7 @@ describe('credentials check', () => {
       },
     ]);
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: '',
@@ -139,7 +139,7 @@ describe('credentials check', () => {
       }
     );
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: '',
@@ -167,7 +167,7 @@ describe('credentials check', () => {
       },
     ]);
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: '',
@@ -192,7 +192,7 @@ describe('credentials check', () => {
       new Error('Invalid exception')
     );
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: '',
@@ -215,7 +215,7 @@ describe('credentials check', () => {
     expect.hasAssertions();
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: '',
@@ -237,7 +237,7 @@ describe('credentials check', () => {
 
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: '',

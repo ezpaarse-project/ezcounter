@@ -1,14 +1,14 @@
 import { vi } from 'vitest';
 import { mockDeep } from 'vitest-mock-extended';
 
-import { Model, type TransactionCreator } from '~/models/model';
+import { DBModel, type TransactionCreator } from '~/models/db-model';
 
 import type * as original from '..';
 
 export const mockedSyncActivityModel = mockDeep<original.SyncActivityModel>();
 
 export const SyncActivityModel = vi.fn<typeof original.SyncActivityModel>(
-  class MockedModel extends Model {
+  class MockedModel extends DBModel {
     static $transaction: TransactionCreator<original.SyncActivityModel> =
       // oxlint-disable-next-line vitest/require-mock-type-parameters
       vi.fn((executor) => Promise.resolve(executor(mockedSyncActivityModel)));

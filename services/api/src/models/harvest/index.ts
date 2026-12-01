@@ -2,7 +2,7 @@ import type { HarvestJobData } from '@ezcounter/dto/queues';
 
 import type { PaginationParams } from '~/lib/prisma';
 
-import { Model, createModelTransaction } from '../model';
+import { DBModel, createModelTransaction } from '../db-model';
 import {
   type FailHarvestJob,
   type HarvestHooks,
@@ -19,7 +19,7 @@ import {
 import { failManyHarvestJob, updateOneHarvestJob } from './methods/update';
 import { updateOneHarvestJobThrottled } from './methods/update-throttled';
 
-export class HarvestJobModel extends Model {
+export class HarvestJobModel extends DBModel {
   /**
    * Start a new transaction
    *

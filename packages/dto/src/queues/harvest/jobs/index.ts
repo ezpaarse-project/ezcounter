@@ -1,9 +1,9 @@
-import { z } from '../../..';
 import {
   HarvestDownloadOptions,
   HarvestEnrichOptions,
   HarvestInsertOptions,
 } from '../../../harvest';
+import { z } from '../../../lib/zod';
 
 /**
  * Validation for the data used to harvest a COUNTER report

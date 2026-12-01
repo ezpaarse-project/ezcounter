@@ -1,21 +1,15 @@
-import { type $Fetch, ofetch } from 'ofetch';
-
 import { appLogger } from '~/lib/logger';
 
 import type { DataHostSync } from '~/models/sync/dto';
 import { DataHostRelease } from '~/models/datahost-release/dto';
 import { DataHostReport } from '~/models/datahost-report/dto';
 import { DataHost } from '~/models/datahost/dto';
+import { RemoteModel } from '~/models/remote-model';
 
 import type {
   PaginationMeta as PaginationMetaV1,
   SuccessResponse as SuccessResponseV1,
 } from '~/routes/v1/shared/responses';
-// oxlint-disable-next-line import/extensions
-import {
-  homepage as appHomepage,
-  version as appVersion,
-} from '~/../package.json' with { type: 'json' };
 
 import type { ISyncRemote } from '../types';
 import { formatHost, formatRelease, formatReport } from './format';
@@ -34,18 +28,13 @@ type EzCounterRemoteConfig = {
 /**
  * Wrapper around ezCOUNTER API to sync data hosts
  */
-export class EzCounterRemote implements ISyncRemote {
-  private $fetch: $Fetch;
-
+export class EzCounterRemote extends RemoteModel implements ISyncRemote {
   public publicURL: URL;
 
   constructor(config: EzCounterRemoteConfig) {
-    this.publicURL = new URL(config.publicURL);
-
-    this.$fetch = ofetch.create({
+    super({
       baseURL: config.baseURL,
       headers: {
-        'User-Agent': `Mozilla/5.0 (compatible; ezCOUNTER/registry:${appVersion}; +${appHomepage})`,
         'X-API-Key': config.apiKey,
       },
       method: 'GET',
@@ -53,6 +42,8 @@ export class EzCounterRemote implements ISyncRemote {
       retryDelay: config.retryDelay,
       timeout: config.timeout,
     });
+
+    this.publicURL = new URL(config.publicURL);
   }
 
   /**

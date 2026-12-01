@@ -1,4 +1,4 @@
-import { z } from '.';
+import { z } from './lib/zod';
 
 export const EnrichSource = z.enum(['ezunpaywall', 'openalex']);
 

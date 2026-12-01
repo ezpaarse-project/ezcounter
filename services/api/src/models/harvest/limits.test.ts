@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { DataHostSupportedReport } from '~/models/data-host/dto';
+import type { DataHostReport } from '@ezcounter/dto/models/datahost-report';
 
 import type { HarvestReportOptions } from './dto';
 import { limitReportOptionsWithSupported } from './limits';
@@ -13,14 +13,15 @@ describe('limit report with supported', () => {
   });
 
   // oxlint-disable-next-line consistent-function-scoping
-  const getSupportedReport = (): DataHostSupportedReport => ({
+  const getSupportedReport = (): DataHostReport => ({
+    _appliedChanges: [],
     createdAt: new Date(),
     dataHostId: '',
-    firstMonthAvailable: '',
-    id: 'ir',
-    lastMonthAvailable: '',
+    firstMonthAvailable: null,
+    lastMonthAvailable: null,
     params: {},
-    release: '5.1',
+    releaseId: '5.1',
+    reportId: 'ir',
     supported: true,
     updatedAt: null,
   });

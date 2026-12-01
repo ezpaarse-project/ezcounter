@@ -11,7 +11,7 @@ import type { ErrorResponse } from '~/routes/v1/shared/responses';
 import {
   createTestServer,
   deserializeSuccessResponse,
-} from '~/../__tests__/fastify/v1';
+} from '~/routes/v1/__tests__/http';
 import {
   assertReleaseRegistered,
   assertReportRegistered,

@@ -1,9 +1,9 @@
-import { z } from '.';
 import {
   EnrichEzUnpaywallOptions,
   EnrichOpenAlexOptions,
   EnrichSource,
 } from './enrich';
+import { z } from './lib/zod';
 
 /**
  * Validation for the auth to use when requesting a COUNTER endpoint

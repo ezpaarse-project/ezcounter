@@ -8,29 +8,11 @@ import {
 } from 'fastify-type-provider-zod';
 import { StatusCodes } from 'http-status-codes';
 
-import { openapiPlugin } from '~/plugins/openapi';
-
-import { HTTPError } from './errors';
-import { buildResponse } from './responses';
-
-/**
- * Utility to register a router
- *
- * @param fastify - Fastify instance
- * @param module - Module
- * @param prefix - Prefix for routes
- *
- * @returns Promise that resolves when router is registered
- */
-async function registerRouter(
-  fastify: FastifyInstance,
-  module: Promise<{ default: FastifyPluginAsync }>,
-  prefix: string
-): Promise<void> {
-  const { default: router } = await module;
-
-  return fastify.register(router, { prefix });
-}
+import { modulePlugin } from './module.plugin';
+import { registerModules } from './modules';
+import { openapiPlugin } from './openapi.plugin';
+import { HTTPError } from './shared/errors';
+import { buildResponse } from './shared/responses';
 
 /**
  * Prepare validation, error handling, etc.
@@ -112,10 +94,6 @@ export const v1: FastifyPluginAsync = async (fastify) => {
   await fastify.register(openapiPlugin, { transform: jsonSchemaTransform });
 
   // Register routes
-  await Promise.all([
-    registerRouter(fastify, import('./data-hosts'), '/data-hosts'),
-    registerRouter(fastify, import('./harvests'), '/harvests'),
-    registerRouter(fastify, import('./health'), '/health'),
-    registerRouter(fastify, import('./reports'), '/reports'),
-  ]);
+  await fastify.register(modulePlugin);
+  await registerModules(fastify);
 };

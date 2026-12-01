@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { z } from '@ezcounter/dto';
 
 import type { ErrorResponse } from '~/routes/v1/shared/responses';
-import { createTestServer } from '~/../__tests__/fastify/v1';
+import { createTestServer } from '~/routes/v1/__tests__/http';
 import { HTTPError } from '~/routes/v1/shared/errors';
 
 const server = await createTestServer(async (fastify) => {

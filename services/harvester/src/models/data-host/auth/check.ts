@@ -6,13 +6,13 @@ import { addMonths, formatDate } from 'date-fns';
 import { StatusCodes } from 'http-status-codes';
 
 import type {
-  DataHostAuthCheckOptions,
-  DataHostAuthCheckResult,
-} from '@ezcounter/dto/data-host';
-import type {
   HarvestDownloadOptions,
   HarvestException,
 } from '@ezcounter/dto/harvest';
+import type {
+  AuthCheckOptions,
+  AuthCheckResponse,
+} from '@ezcounter/dto/rpc/auth-check';
 import { PERIOD_FORMAT, fetchReportAsStream } from '@ezcounter/counter';
 
 import { appConfig } from '~/lib/config';
@@ -62,7 +62,7 @@ const AUTH_EXCEPTION_CODES = new Set([
  */
 async function cacheReport(
   reportPath: string,
-  options: DataHostAuthCheckOptions,
+  options: AuthCheckOptions,
   timeout?: IdleTimeoutController
 ): Promise<number> {
   const defaultMonth = formatDate(
@@ -110,9 +110,9 @@ async function cacheReport(
  */
 async function getAuthExceptions(
   report: { path: string; httpCode: number },
-  options: DataHostAuthCheckOptions,
+  options: AuthCheckOptions,
   timeout?: IdleTimeoutController
-): Promise<DataHostAuthCheckResult> {
+): Promise<AuthCheckResponse> {
   // Mapping options into harvest ones, leaving blank unused ones
   const harvestOptions: HarvestDownloadOptions = {
     cacheKey: '',
@@ -174,9 +174,9 @@ async function uncacheReport(reportPath: string): Promise<void> {
  * @returns The check result
  */
 export async function checkCredentials(
-  options: DataHostAuthCheckOptions,
+  options: AuthCheckOptions,
   timeout?: IdleTimeoutController
-): Promise<DataHostAuthCheckResult> {
+): Promise<AuthCheckResponse> {
   const reportPath = join(config.dir, `${randomUUID()}.json`);
 
   try {

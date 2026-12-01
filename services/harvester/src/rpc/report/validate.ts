@@ -1,4 +1,4 @@
-import type { ReportValidationResponse } from '@ezcounter/dto/rpc';
+import type { ReportValidationResponse } from '@ezcounter/dto/rpc/report/validate';
 import type { MessageMeta, Reply } from '@ezcounter/rabbitmq';
 import {
   ReportValidationOptions,

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { DataHostAuthCheckOptions } from '@ezcounter/dto/data-host';
+import type { AuthCheckOptions } from '@ezcounter/dto/rpc/auth-check';
 import type { MessageMeta } from '@ezcounter/rabbitmq';
 
 import { checkCredentials } from '~/models/data-host/auth/check';
@@ -18,7 +18,7 @@ describe('handle Credentials check Request', () => {
       success: true,
     });
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: '',
@@ -51,7 +51,7 @@ describe('handle Credentials check Request', () => {
       success: true,
     });
 
-    const options: DataHostAuthCheckOptions = {
+    const options: AuthCheckOptions = {
       dataHost: {
         auth: {},
         baseURL: '',

@@ -10,7 +10,7 @@ import type {
   DataHostID,
   UpdateDataHost,
 } from './dto';
-import { Model, createModelTransaction } from '../model';
+import { DBModel, createModelTransaction } from '../db-model';
 import {
   applyDataHostChanges,
   countAllDataHost,
@@ -23,7 +23,7 @@ import {
   updateDataHost,
 } from './methods';
 
-export class DataHostModel extends Model {
+export class DataHostModel extends DBModel {
   /**
    * Start a new transaction
    *

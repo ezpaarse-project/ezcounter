@@ -1,4 +1,4 @@
-import { z } from '.';
+import { z } from './lib/zod';
 
 /**
  * Validation for information on registry

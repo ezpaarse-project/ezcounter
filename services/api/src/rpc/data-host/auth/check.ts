@@ -1,7 +1,7 @@
 import {
-  type DataHostAuthCheckOptions,
-  DataHostAuthCheckResult,
-} from '@ezcounter/dto/data-host';
+  type AuthCheckOptions,
+  AuthCheckResponse,
+} from '@ezcounter/dto/rpc/auth-check';
 
 import { appLogger } from '~/lib/logger';
 import { createRPCClient } from '~/lib/rabbitmq';
@@ -25,11 +25,11 @@ const client = createRPCClient({
  * @returns The check result
  */
 export async function checkDataHostAuth(
-  options: DataHostAuthCheckOptions
-): Promise<DataHostAuthCheckResult> {
+  options: AuthCheckOptions
+): Promise<AuthCheckResponse> {
   try {
     const message = await client.send({ routingKey: QUEUE_NAME }, options);
-    return DataHostAuthCheckResult.parse(message.body);
+    return AuthCheckResponse.parse(message.body);
   } catch (error) {
     logger.error({
       err: error,

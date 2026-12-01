@@ -5,18 +5,21 @@ import type {
   HarvestHooks,
   HarvestReportOptions,
 } from '@ezcounter/dto/harvest';
+import type { DataHostReport } from '@ezcounter/dto/models/datahost-report';
 import type {
   HarvestJobData,
   HarvestRequestContent,
   HarvestRequestData,
 } from '@ezcounter/dto/queues';
 
-import type { DataHostWithSupportedData } from '~/models/data-host/dto';
-import { fetchSupportedReportsOfDataHost } from '~/models/data-host/supported-reports';
 import { limitReportOptionsWithSupported } from '~/models/harvest/limits';
 import { splitPeriodByMonths } from '~/models/harvest/period';
+import { RegistryModel } from '~/models/registry';
 
-import { resolveRequestContextPerHostname } from './context';
+import {
+  type HarvestRequestContext,
+  resolveRequestContextPerHostname,
+} from './context';
 
 /**
  * Transform a HarvestRequest into a HarvestJob ready to be sent to harvesters
@@ -72,48 +75,48 @@ const createJobFromRequest = (
 /**
  * Transform a HarvestRequest into HarvestJobData ready to be queued
  *
- * @param content - The harvest request content
- * @param dataHost - The data host to use with supported data
+ * @param ctx - The request context
+ * @param ctx.content - The content of the request
+ * @param ctx.dataHost - The Host related to request
+ * @param ctx.release - The Release related to request
+ * @param reports - Reports supported by Release
  *
  * @returns The jobs matching request
  */
-function prepareHarvestJobsFromHarvestRequestContent(
-  content: HarvestRequestContent,
-  dataHost: DataHostWithSupportedData
-): (HarvestJobData & { hooks?: HarvestHooks })[] {
-  const [{ supportedReports, ...release }] = dataHost.supportedReleases;
+const prepareHarvestJobsFromHarvestRequestContent = (
+  { content, dataHost, release }: HarvestRequestContext,
+  reports: DataHostReport[]
+): (HarvestJobData & { hooks?: HarvestHooks })[] =>
+  content.download.reports.flatMap(({ splitPeriodBy, ...reportOpts }) => {
+    const reportData = reports.find(
+      ({ reportId }) => reportId === reportOpts.id
+    );
 
-  return content.download.reports
-    .flatMap(({ splitPeriodBy, ...reportOpts }) => {
-      const supported = supportedReports.find(({ id }) => id === reportOpts.id);
+    const report = limitReportOptionsWithSupported(reportOpts, reportData);
 
-      const report = limitReportOptionsWithSupported(reportOpts, supported);
+    // If report is not supported -> Skip report
+    if (!report) {
+      return [];
+    }
 
-      // If report is not supported -> Skip report
-      if (!report) {
-        return null;
-      }
-
-      const parts = splitPeriodByMonths(report.period, splitPeriodBy ?? 0);
-      return parts.map((period) =>
-        createJobFromRequest(
-          content,
-          { ...report, period },
-          {
-            baseURL: release.baseURL || '',
-            params: {
-              ...dataHost.params,
-              ...release.params,
-              ...supported?.params,
-            },
-            paramsSeparator: release?.paramsSeparator,
-            periodFormat: release?.periodFormat,
-          }
-        )
-      );
-    })
-    .filter((job) => job != null);
-}
+    const parts = splitPeriodByMonths(report.period, splitPeriodBy ?? 0);
+    return parts.map((period) =>
+      createJobFromRequest(
+        content,
+        { ...report, period },
+        {
+          baseURL: release.baseURL || '',
+          params: {
+            ...dataHost.params,
+            ...release.params,
+            ...reportData?.params,
+          },
+          paramsSeparator: release?.paramsSeparator,
+          periodFormat: release?.periodFormat,
+        }
+      )
+    );
+  });
 
 /**
  * Transform many HarvestRequests into HarvestJobData ready to be queued
@@ -128,40 +131,40 @@ export async function prepareHarvestJobsFromHarvestRequest(
   request: HarvestRequestData,
   fetchDelay = 0
 ): Promise<(HarvestJobData & { hooks?: HarvestHooks })[]> {
+  const registry = new RegistryModel();
+
   const contextsPerHostname = await resolveRequestContextPerHostname(request);
-  const jobs: HarvestJobData[] = [];
-  await Promise.all(
-    [...contextsPerHostname].map(async ([hostname, contexts]) => {
+
+  const jobsPerHostname = await Promise.all(
+    [...contextsPerHostname].flatMap(async ([hostname, contexts]) => {
+      const jobs: HarvestJobData[] = [];
       if (!hostname) {
-        return;
+        return jobs;
       }
 
-      for (const { content, dataHost, release } of contexts) {
-        try {
-          // oxlint-disable-next-line no-await-in-loop - We want to fetch report list one at the time per data host
-          const supportedReports = await fetchSupportedReportsOfDataHost(
-            dataHost,
-            content.download.dataHost.auth,
-            release.release
-          );
+      // We want to fetch report list one at the time per data host
+      for (const ctx of contexts) {
+        // oxlint-disable-next-line no-await-in-loop
+        const reports = await registry.fetchSupportedReports(
+          ctx.dataHost,
+          ctx.release,
+          ctx.content.download.dataHost.auth
+        );
 
-          if (fetchDelay > 0) {
-            // oxlint-disable-next-line no-await-in-loop
-            await setTimeout(fetchDelay);
-          }
-
-          jobs.push(
-            ...prepareHarvestJobsFromHarvestRequestContent(content, {
-              ...dataHost,
-              supportedReleases: [{ ...release, supportedReports }],
-            })
-          );
-        } catch {
-          // TODO: Do something
+        if (fetchDelay > 0) {
+          // oxlint-disable-next-line no-await-in-loop
+          await setTimeout(fetchDelay);
         }
+
+        jobs.push(
+          // oxlint-disable-next-line no-await-in-loop
+          ...prepareHarvestJobsFromHarvestRequestContent(ctx, reports)
+        );
       }
+
+      return jobs;
     })
   );
 
-  return jobs;
+  return jobsPerHostname.flat();
 }

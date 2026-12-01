@@ -1,5 +1,5 @@
-import { z } from '../../..';
 import { HarvestError, HarvestException } from '../../../harvest';
+import { z } from '../../../lib/zod';
 
 /**
  * Validation for the event about the harvest of a COUNTER report

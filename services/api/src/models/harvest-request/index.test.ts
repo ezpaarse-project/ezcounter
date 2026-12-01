@@ -1,19 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import type { DataHost } from '@ezcounter/dto/models/datahost';
+import type { DataHostRelease } from '@ezcounter/dto/models/datahost-release';
+import type { DataHostReport } from '@ezcounter/dto/models/datahost-report';
 import type { HarvestRequestContent } from '@ezcounter/dto/queues';
-
-import type {
-  DataHostSupportedRelease,
-  DataHostSupportedReport,
-  DataHostWithSupportedData,
-} from '~/models/data-host/dto';
-import { fetchSupportedReportsOfDataHost } from '~/models/data-host/supported-reports';
 
 import { prepareHarvestJobsFromHarvestRequest } from '.';
 import { limitReportOptionsWithSupported } from '../harvest/limits';
+// oxlint-disable-next-line vitest/no-mocks-import
+import { mockedRegistryModel } from '../registry/__mocks__';
 import { resolveRequestContextPerHostname } from './context';
 
-vi.mock(import('~/models/data-host/supported-reports'));
+vi.mock(import('~/models/registry'));
 vi.mock(import('./context'));
 vi.mock(import('~/models/harvest/limits'));
 
@@ -21,8 +19,8 @@ describe('prepare harvest jobs per request', () => {
   // oxlint-disable-next-line consistent-function-scoping
   const getContext = (): {
     content: HarvestRequestContent;
-    dataHost: DataHostWithSupportedData;
-    release: DataHostSupportedRelease;
+    dataHost: DataHost;
+    release: DataHostRelease;
   } => ({
     content: {
       download: {
@@ -44,39 +42,49 @@ describe('prepare harvest jobs per request', () => {
       },
     },
     dataHost: {
+      _appliedChanges: [],
+      _availableReleaseIds: ['5.1'],
       createdAt: new Date(),
       id: 'my-counter-datahost',
+      name: 'COUNTER Data Host',
       params: {},
-      supportedReleases: [],
+      sourceURL: null,
       updatedAt: null,
     },
     release: {
+      _appliedChanges: [],
+      availableSince: null,
       baseURL: 'https://my-counter.datahost.com/r51',
+      compliant: true,
       createdAt: new Date(),
       dataHostId: 'my-counter-datahost',
       params: {},
       paramsSeparator: '|',
       periodFormat: 'yyyy-MM-dd',
-      release: '5.1',
+      releaseId: '5.1',
+      requiredAuth: {},
+      supported: true,
       updatedAt: null,
     },
   });
 
   // oxlint-disable-next-line consistent-function-scoping
-  const getSupportedReport = (): DataHostSupportedReport => ({
+  const getReport = (): DataHostReport => ({
+    _appliedChanges: [],
     createdAt: new Date(),
     dataHostId: '',
-    firstMonthAvailable: '',
-    id: 'ir',
-    lastMonthAvailable: '',
+    firstMonthAvailable: null,
+    lastMonthAvailable: null,
     params: {},
-    release: '5.1',
+    releaseId: '5.1',
+    reportId: 'ir',
     supported: true,
     updatedAt: null,
   });
 
   it('should return array of jobs', async () => {
-    expect.hasAssertions();
+    expect.assertions(1);
+
     const context = getContext();
 
     vi.mocked(limitReportOptionsWithSupported).mockImplementationOnce(
@@ -84,6 +92,9 @@ describe('prepare harvest jobs per request', () => {
     );
     vi.mocked(resolveRequestContextPerHostname).mockResolvedValueOnce(
       new Map([['my-counter-datahost', [context]]])
+    );
+    vi.mocked(mockedRegistryModel.fetchSupportedReports).mockResolvedValueOnce(
+      []
     );
 
     const promise = prepareHarvestJobsFromHarvestRequest([context.content]);
@@ -92,7 +103,8 @@ describe('prepare harvest jobs per request', () => {
   });
 
   it('should fetch supported reports', async () => {
-    expect.hasAssertions();
+    expect.assertions(1);
+
     const context = getContext();
 
     vi.mocked(limitReportOptionsWithSupported).mockImplementationOnce(
@@ -101,21 +113,25 @@ describe('prepare harvest jobs per request', () => {
     vi.mocked(resolveRequestContextPerHostname).mockResolvedValueOnce(
       new Map([['my-counter-datahost', [context]]])
     );
+    vi.mocked(mockedRegistryModel.fetchSupportedReports).mockResolvedValueOnce(
+      []
+    );
 
     await prepareHarvestJobsFromHarvestRequest([context.content]);
 
-    expect(fetchSupportedReportsOfDataHost).toHaveBeenCalledOnce();
+    expect(mockedRegistryModel.fetchSupportedReports).toHaveBeenCalledOnce();
   });
 
   it('should merge params', async () => {
-    expect.hasAssertions();
+    expect.assertions(5);
+
     const context = getContext();
     context.content.download.reports[0].params = {
       param0: 'from request',
       platform: 'test',
     };
 
-    const report = getSupportedReport();
+    const report = getReport();
     report.params = {
       param0: 'from report',
       param1: 'from report',
@@ -140,7 +156,9 @@ describe('prepare harvest jobs per request', () => {
     vi.mocked(resolveRequestContextPerHostname).mockResolvedValueOnce(
       new Map([['my-counter-datahost', [context]]])
     );
-    vi.mocked(fetchSupportedReportsOfDataHost).mockResolvedValueOnce([report]);
+    vi.mocked(mockedRegistryModel.fetchSupportedReports).mockResolvedValueOnce([
+      report,
+    ]);
 
     const result = await prepareHarvestJobsFromHarvestRequest([
       context.content,
@@ -167,9 +185,10 @@ describe('prepare harvest jobs per request', () => {
   });
 
   it('should give ID to jobs', async () => {
-    expect.hasAssertions();
+    expect.assertions(1);
+
     const context = getContext();
-    const report = getSupportedReport();
+    const report = getReport();
 
     vi.mocked(limitReportOptionsWithSupported).mockImplementationOnce(
       (input) => input
@@ -177,7 +196,9 @@ describe('prepare harvest jobs per request', () => {
     vi.mocked(resolveRequestContextPerHostname).mockResolvedValueOnce(
       new Map([['my-counter-datahost', [context]]])
     );
-    vi.mocked(fetchSupportedReportsOfDataHost).mockResolvedValueOnce([report]);
+    vi.mocked(mockedRegistryModel.fetchSupportedReports).mockResolvedValueOnce([
+      report,
+    ]);
 
     const promise = prepareHarvestJobsFromHarvestRequest([context.content]);
 
@@ -185,7 +206,8 @@ describe('prepare harvest jobs per request', () => {
   });
 
   it('should skip invalid hosts', async () => {
-    expect.hasAssertions();
+    expect.assertions(1);
+
     const context = getContext();
 
     vi.mocked(resolveRequestContextPerHostname).mockResolvedValueOnce(
@@ -198,10 +220,12 @@ describe('prepare harvest jobs per request', () => {
   });
 
   it('should split periods', async () => {
-    expect.hasAssertions();
+    expect.assertions(1);
+
     const context = getContext();
     context.content.download.reports[0].splitPeriodBy = 6;
-    const report = getSupportedReport();
+
+    const report = getReport();
 
     vi.mocked(limitReportOptionsWithSupported).mockImplementationOnce(
       (input) => input
@@ -209,7 +233,9 @@ describe('prepare harvest jobs per request', () => {
     vi.mocked(resolveRequestContextPerHostname).mockResolvedValueOnce(
       new Map([['my-counter-datahost', [context]]])
     );
-    vi.mocked(fetchSupportedReportsOfDataHost).mockResolvedValueOnce([report]);
+    vi.mocked(mockedRegistryModel.fetchSupportedReports).mockResolvedValueOnce([
+      report,
+    ]);
 
     const promise = prepareHarvestJobsFromHarvestRequest([context.content]);
 
@@ -217,10 +243,12 @@ describe('prepare harvest jobs per request', () => {
   });
 
   it('should limit reports', async () => {
-    expect.hasAssertions();
+    expect.assertions(1);
+
     const context = getContext();
     context.content.download.reports[0].splitPeriodBy = 6;
-    const report = getSupportedReport();
+
+    const report = getReport();
 
     vi.mocked(limitReportOptionsWithSupported).mockImplementationOnce(
       (input) => input
@@ -228,7 +256,9 @@ describe('prepare harvest jobs per request', () => {
     vi.mocked(resolveRequestContextPerHostname).mockResolvedValueOnce(
       new Map([['my-counter-datahost', [context]]])
     );
-    vi.mocked(fetchSupportedReportsOfDataHost).mockResolvedValueOnce([report]);
+    vi.mocked(mockedRegistryModel.fetchSupportedReports).mockResolvedValueOnce([
+      report,
+    ]);
 
     await prepareHarvestJobsFromHarvestRequest([context.content]);
 

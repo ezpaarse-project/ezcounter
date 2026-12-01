@@ -1,4 +1,4 @@
-import { z } from '../..';
+import { z } from '../../lib/zod';
 
 /**
  * Validation for the data used to dispatch harvest jobs

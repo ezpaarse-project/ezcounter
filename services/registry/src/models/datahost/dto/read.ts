@@ -1,14 +1,13 @@
 import type { Prisma } from '@ezcounter/database';
-import { z } from '@ezcounter/dto';
-import {
-  HarvestAdditionalParams,
-  HarvestCatchAllParams,
-  HarvestDownloadOptions,
-} from '@ezcounter/dto/harvest';
+import { HarvestCatchAllParams } from '@ezcounter/dto/harvest';
+import { z } from '@ezcounter/dto/lib/zod';
+import { DataHost } from '@ezcounter/dto/models/datahost';
 
 import { DiffEntry, prepareDiffFor } from '~/models/diff/dto';
 
 const diff = prepareDiffFor<DataHost>();
+
+export { DataHost } from '@ezcounter/dto/models/datahost';
 
 /**
  * Prisma Query to get Data Host before case
@@ -32,41 +31,6 @@ export const queryDataHostRaw = {
  * Type for a Data Host before cast
  */
 export type DataHostRaw = Prisma.DataHostGetPayload<typeof queryDataHostRaw>;
-
-/**
- * Validation for a Data Host from source
- */
-export const DataHost = z.object({
-  _appliedChanges: z
-    .array(z.string())
-    .describe('IDs of changes applied when serving object'),
-
-  _availableReleaseIds: z
-    .array(HarvestDownloadOptions.shape.release)
-    .describe('IDs of COUNTER releases available'),
-
-  createdAt: z.coerce.date().describe('Creation date'),
-
-  id: z.string().describe('ID of the host'),
-
-  name: z.string().describe('Name of the host'),
-
-  params: HarvestAdditionalParams.describe(
-    'Additional params to use when requesting host'
-  ),
-
-  sourceURL: z
-    .url()
-    .nullable()
-    .describe('URL to redirect user to host in source, `null` if local'),
-
-  updatedAt: z.coerce.date().nullable().describe('Last update date'),
-});
-
-/**
- * Type for a registered Data Host
- */
-export type DataHost = z.infer<typeof DataHost>;
 
 /**
  * Validation for a change on a Data Host

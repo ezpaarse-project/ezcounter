@@ -8,9 +8,9 @@ import {
 } from 'fastify-type-provider-zod';
 import { StatusCodes } from 'http-status-codes';
 
-import { modulePlugin } from './module-plugin';
+import { modulePlugin } from './module.plugin';
 import { registerModules } from './modules';
-import { openapiPlugin } from './openapi-plugin';
+import { openapiPlugin } from './openapi.plugin';
 import { HTTPError } from './shared/errors';
 import { buildResponse } from './shared/responses';
 

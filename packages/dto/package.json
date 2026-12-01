@@ -15,7 +15,7 @@
   },
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
+    ".": "./src/lib/zod.ts",
     "./*": "./src/*.ts"
   },
   "scripts": {

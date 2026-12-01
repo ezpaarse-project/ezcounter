@@ -1,57 +1,20 @@
+import type { DataHost } from '@ezcounter/dto/models/datahost';
+import type { DataHostRelease } from '@ezcounter/dto/models/datahost-release';
 import type {
   HarvestRequestContent,
   HarvestRequestData,
 } from '@ezcounter/dto/queues';
 
-import type {
-  DataHostSupportedRelease,
-  DataHostWithSupportedData,
-} from '~/models/data-host/dto';
-import { DataHostModel } from '~/models/data-host';
+import { RegistryModel } from '~/models/registry';
 
 /**
  * Type for the context of a harvest request
  */
-type HarvestRequestContext = {
+export type HarvestRequestContext = {
   content: HarvestRequestContent;
-  dataHost: DataHostWithSupportedData;
-  release: DataHostSupportedRelease;
+  dataHost: DataHost;
+  release: DataHostRelease;
 };
-
-/**
- * Get the data hosts with supported data of a request
- *
- * @param request - The request to get the data hosts of
- * @param tx - The DB transaction
- *
- * @returns The data hosts with supported data of the request
- */
-async function getDataHostsOfRequest(
-  request: HarvestRequestData
-): Promise<Map<string, DataHostWithSupportedData>> {
-  const results = await DataHostModel.$transaction((dataHosts) =>
-    Promise.all(
-      request.map(async (content) => {
-        try {
-          const dataHost = await dataHosts.findOneWithSupportedData(
-            content.download.dataHost.id
-          );
-          return dataHost;
-        } catch {
-          // TODO: Do something
-          return null;
-        }
-      })
-    )
-  );
-
-  return new Map(
-    results
-      // oxlint-disable-next-line unicorn/prefer-native-coercion-functions - Type guard
-      .filter((value): value is DataHostWithSupportedData => Boolean(value))
-      .map((dataHost) => [dataHost.id, dataHost])
-  );
-}
 
 /**
  * Resolve the request contexts per hostname
@@ -66,30 +29,28 @@ async function getDataHostsOfRequest(
 export async function resolveRequestContextPerHostname(
   request: HarvestRequestData
 ): Promise<Map<string | undefined, HarvestRequestContext[]>> {
-  const dataHosts = await getDataHostsOfRequest(request);
+  const registry = new RegistryModel();
 
-  const resolved = request
-    .map((content): HarvestRequestContext | null => {
-      const dataHost = dataHosts.get(content.download.dataHost.id);
-      const release = dataHost?.supportedReleases.find(
-        (item) => item.release === content.download.release
-      );
-
-      if (!dataHost || !release) {
-        return null;
-      }
+  const resolved = await Promise.allSettled(
+    request.map(async (content): Promise<HarvestRequestContext> => {
+      const {
+        download: { dataHost, release },
+      } = content;
 
       return {
         content,
-        dataHost,
-        release,
+        dataHost: await registry.findOneHost(dataHost.id),
+        release: await registry.findOneRelease(dataHost.id, release),
       };
     })
-    // oxlint-disable-next-line unicorn/prefer-native-coercion-functions - Type guard
-    .filter((value): value is HarvestRequestContext => Boolean(value));
+  );
+
+  const items = resolved
+    .filter((result) => result.status === 'fulfilled')
+    .map(({ value }) => value);
 
   return Map.groupBy(
-    resolved,
+    items,
     ({ release }) => URL.parse(release?.baseURL ?? '')?.hostname
   );
 }

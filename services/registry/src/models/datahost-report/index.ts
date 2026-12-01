@@ -11,7 +11,7 @@ import type {
   DataHostReportID,
   UpdateDataHostReport,
 } from './dto';
-import { Model, createModelTransaction } from '../model';
+import { DBModel, createModelTransaction } from '../db-model';
 import {
   applyDataHostReportChanges,
   countAllDataHostReport,
@@ -24,7 +24,7 @@ import {
   updateDataHostReport,
 } from './methods';
 
-export class DataHostReportModel extends Model {
+export class DataHostReportModel extends DBModel {
   /**
    * Start a new transaction
    *

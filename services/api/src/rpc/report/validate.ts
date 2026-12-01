@@ -4,7 +4,7 @@ import {
   type ReportValidationOptions,
   ReportValidationResult,
 } from '@ezcounter/dto/report';
-import { ReportValidationResponse } from '@ezcounter/dto/rpc';
+import { ReportValidationResponse } from '@ezcounter/dto/rpc/report/validate';
 
 import { appLogger } from '~/lib/logger';
 import { createRPCClient } from '~/lib/rabbitmq';
