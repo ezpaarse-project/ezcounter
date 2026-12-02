@@ -1,6 +1,6 @@
 # region Common
 
-FROM node:26.12.1-alpine3.24 AS base
+FROM node:26.14.0-alpine3.24 AS base
 
 LABEL maintainer="ezTEAM <ezteam@couperin.org>"
 LABEL org.opencontainers.image.source="https://github.com/ezpaarse-project/ezcounter"
