@@ -15,11 +15,11 @@
   "type": "module",
   "main": "dist/app.mjs",
   "scripts": {
-    "dev": "tsx watch --inspect=0.0.0.0 src/app.ts",
     "fmt": "oxfmt",
     "lint": "oxlint",
     "check": "tsc --noEmit --skipLibCheck",
     "test": "vitest run",
+    "dev": "tsx watch --inspect=0.0.0.0 src/app.ts",
     "build": "tsdown",
     "start": "node --enable-source-maps dist/app.mjs"
   },
@@ -38,6 +38,7 @@
     "@ezcounter/toolbox": "workspace:*",
     "@fastify/cors": "^11.3.0",
     "@fastify/helmet": "^13.1.1",
+    "@fastify/http-proxy": "^11.7.1",
     "@fastify/multipart": "^10.1.1",
     "@fastify/swagger": "^9.8.1",
     "@types/node": "catalog:",

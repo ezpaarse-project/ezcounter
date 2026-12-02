@@ -30,6 +30,10 @@ const envDefinition: EnvOfConfig<typeof defaultConfig> = {
        */
       allowedProxies: defineString('ALLOWED_PROXIES'),
     },
+    /**
+     * Public URL to access HTTP server - will be guessed if left empty
+     */
+    publicURL: defineString('HTTP_PUBLIC_URL'),
   },
   /** Heartbeat configuration */
   heartbeat: {
@@ -80,6 +84,17 @@ const envDefinition: EnvOfConfig<typeof defaultConfig> = {
   },
   /** Remote data hosts configuration */
   dataHost: {
+    /** Registry configuration */
+    registry: {
+      /**
+       * The base url of the registry
+       */
+      baseURL: defineString('DATAHOST_REGISTRY_BASE_URL'),
+      /**
+       * The API Key to use when fetching registry
+       */
+      apiKey: defineString('DATAHOST_REGISTRY_API_KEY'),
+    },
     /** Supported data configuration */
     supported: {
       /**

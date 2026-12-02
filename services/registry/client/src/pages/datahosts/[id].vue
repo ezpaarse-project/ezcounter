@@ -5,13 +5,12 @@
   import { useI18n } from 'vue-i18n';
   import { useRoute } from 'vue-router';
 
-  import { $fetch } from '~/client/lib/api';
-
   import DataHostAvailableReleasesGrid from '@/components/datahost/AvailableReleasesGrid.vue';
   import DataHostCard from '@/components/datahost/Card.vue';
   import DataHostFormDeleteDialog from '@/components/datahost/FormDeleteDialog.vue';
   import DataHostFormUpsertDialog from '@/components/datahost/FormUpsertDialog.vue';
   import QueryError from '@/components/QueryError.vue';
+  import { $fetch } from '@/lib/api';
 
   const { t } = useI18n();
   const { params } = useRoute();

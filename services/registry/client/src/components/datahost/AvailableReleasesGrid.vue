@@ -6,14 +6,13 @@
 
   import type { DataHost } from '~/models/datahost/dto';
 
-  import { $fetch } from '~/client/lib/api';
-  import { SUPPORTED_RELEASES } from '~/client/lib/consts';
-
   import DataHostReleaseAvailableReportsTable from '@/components/datahost-release/AvailableReportsTable.vue';
   import DataHostReleaseCard from '@/components/datahost-release/Card.vue';
   import DataHostReleaseFormDeleteDialog from '@/components/datahost-release/FormDeleteDialog.vue';
   import DataHostReleaseFormUpsertDialog from '@/components/datahost-release/FormUpsertDialog.vue';
   import QueryError from '@/components/QueryError.vue';
+  import { $fetch } from '@/lib/api';
+  import { SUPPORTED_RELEASES } from '@/lib/consts';
 
   const AVAILABLE_RELEASES = new Set(SUPPORTED_RELEASES);
 

@@ -2,14 +2,15 @@
   "$schema": "https://v2-9-15.turborepo.dev/schema.json",
   "extends": ["//"],
   "tasks": {
-    "build:server": {
-      "outputs": ["dist/**", "!dist/client/**", "!dist/server/**"]
-    },
     "build:client": {
-      "outputs": ["dist/client/**", "dist/server/**"]
+      "outputs": ["client/dist/**"]
+    },
+    "build:server": {
+      "dependsOn": ["build:client"],
+      "outputs": ["dist/**"]
     },
     "build": {
-      "dependsOn": ["build:client", "build:server"]
+      "dependsOn": ["build:server"]
     },
     "check:server": {},
     "check:client": {},

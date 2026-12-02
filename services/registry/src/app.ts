@@ -3,7 +3,7 @@ import { initHTTPServer } from '~/lib/http';
 import { appLogger } from '~/lib/logger';
 
 import { startCrons } from '~/crons';
-import { routes } from '~/routes';
+import { router } from '~/routes';
 
 async function start(): Promise<void> {
   appLogger.info({
@@ -16,7 +16,7 @@ async function start(): Promise<void> {
 
   try {
     // Initialize core services (if fails, service is unhealthy)
-    await initHTTPServer(routes);
+    await initHTTPServer(router);
 
     // Initialize other services (if fails, service is degraded)
     startCrons();

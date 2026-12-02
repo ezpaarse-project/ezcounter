@@ -15,11 +15,11 @@
   "type": "module",
   "main": "dist/app.mjs",
   "scripts": {
-    "dev": "tsx watch --inspect=0.0.0.0 src/app.ts",
     "fmt": "oxfmt",
     "lint": "oxlint",
     "check": "tsc --noEmit --skipLibCheck",
     "test": "vitest run",
+    "dev": "tsx watch --inspect=0.0.0.0 src/app.ts",
     "build": "tsdown",
     "start": "node --enable-source-maps dist/app.mjs"
   },

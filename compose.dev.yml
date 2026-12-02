@@ -73,10 +73,10 @@ services:
     build:
       target: builder
     working_dir: /usr/dev/services/registry
-    command: pnpm run dev
+    command: pnpm run dev:server
     ports:
-      - 8082:8080
-      - 9232:9229 # Debugger port
+      - 8083:8080
+      - 9233:9229 # Debugger port
     develop:
       watch:
         - action: sync

@@ -54,7 +54,7 @@
     "apiKey": "",
     "nodes": [
       {
-        "url": "https://host.docker.internal:9200/",
+        "url": "http://host.docker.internal:9200/",
         "tls": {
           "rejectUnauthorized": false
         }

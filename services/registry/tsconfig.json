@@ -1,12 +1,11 @@
 {
   "include": ["**/*.ts"],
-  "exclude": ["src/client/**/*"],
+  "exclude": ["./client/**/*"],
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "types": ["node"],
     "paths": {
-      "~/*": ["./src/*"],
-      "@/*": ["./src/client/*"]
+      "~/*": ["./src/*"]
     }
   }
 }

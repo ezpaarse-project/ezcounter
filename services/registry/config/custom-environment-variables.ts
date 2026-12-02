@@ -68,13 +68,16 @@ const envDefinition: EnvOfConfig<typeof defaultConfig> = {
      *
      * Will act as a local-only if left empty
      */
-    baseURL: defineString('REGISTRY_SOURCE_URL'),
-
+    baseURL: defineString('SOURCE_URL'),
+    /**
+     * API Key used to sync, needed with ezCOUNTER API and registry instance
+     */
+    apiKey: defineString('SOURCE_API_KEY'),
     /**
      * Retry configuration
      */
-    retry: defineNumber('REGISTRY_SOURCE_RETRY'),
-    retryDelay: defineDuration('REGISTRY_SOURCE_RETRY_DELAY', [
+    retry: defineNumber('SOURCE_RETRY'),
+    retryDelay: defineDuration('SOURCE_RETRY_DELAY', [
       'minutes',
       'seconds',
       'milliseconds',
@@ -82,7 +85,7 @@ const envDefinition: EnvOfConfig<typeof defaultConfig> = {
     /**
      * Timeout of the request
      */
-    timeout: defineDuration('REGISTRY_SOURCE_TIMEOUT', [
+    timeout: defineDuration('SOURCE_TIMEOUT', [
       'minutes',
       'seconds',
       'milliseconds',
@@ -90,7 +93,7 @@ const envDefinition: EnvOfConfig<typeof defaultConfig> = {
     /**
      * Cron expression describing how often sync should run
      */
-    syncSchedule: defineString('REGISTRY_SOURCE_SYNC_SCHEDULE'),
+    syncSchedule: defineString('SOURCE_SYNC_SCHEDULE'),
   },
 };
 

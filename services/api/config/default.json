@@ -20,7 +20,11 @@
        * Proxies allowed
        */
       "allowedProxies": "*"
-    }
+    },
+    /**
+     * Public URL to access HTTP server - will be guessed if left empty
+     */
+    "publicURL": ""
   },
   /** Heartbeat configuration */
   "heartbeat": {

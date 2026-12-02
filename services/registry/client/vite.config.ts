@@ -1,7 +1,6 @@
 // oxlint-disable-next-line import/no-nodejs-modules
 import { resolve } from 'node:path';
 
-import fastify from '@fastify/vite/plugin';
 import i18n from '@intlify/unplugin-vue-i18n/vite';
 import vue from '@vitejs/plugin-vue';
 import { playwright } from '@vitest/browser-playwright';
@@ -12,22 +11,21 @@ import router from 'vue-router/vite';
 
 // Vite is only used for the client
 export default defineConfig({
+  base: './',
+
   build: {
-    emptyOutDir: true,
-    outDir: resolve(import.meta.dirname, '../../dist'),
+    outDir: 'dist/',
   },
 
   plugins: [
-    fastify({ spa: true }),
-
     router({
       dts: '.vite/routes.d.ts',
       root: import.meta.dirname,
-      routesFolder: ['pages/'],
+      routesFolder: ['src/pages/'],
     }),
 
     i18n({
-      include: resolve(import.meta.dirname, 'locales/**'),
+      include: resolve(import.meta.dirname, 'src/locales/**'),
     }),
 
     fonts({
@@ -53,6 +51,12 @@ export default defineConfig({
   },
 
   root: import.meta.dirname,
+
+  server: {
+    proxy: {
+      '/api': 'http://localhost:8083/',
+    },
+  },
 
   test: {
     browser: {

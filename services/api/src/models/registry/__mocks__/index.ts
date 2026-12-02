@@ -13,6 +13,7 @@ export const RegistryModel = vi.fn<typeof original.RegistryModel>(
       super({});
     }
 
+    findInfo = mockedRegistryModel.findInfo;
     findOneHost = mockedRegistryModel.findOneHost;
     findOneRelease = mockedRegistryModel.findOneRelease;
     findAllReports = mockedRegistryModel.findAllReports;

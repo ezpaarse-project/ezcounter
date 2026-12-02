@@ -203,6 +203,7 @@ RUN npm install -g pm2@^7.1.0
 COPY --from=api-builder /usr/build/api/out ./api
 COPY --from=enricher-builder /usr/build/enricher/out ./enricher
 COPY --from=harvester-builder /usr/build/harvester/out ./harvester
+COPY --from=registry-builder /usr/build/registry/out ./registry
 
 COPY ./services/ecosystem.config.js .
 

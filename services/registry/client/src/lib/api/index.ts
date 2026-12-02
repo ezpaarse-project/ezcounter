@@ -26,7 +26,7 @@ export async function $fetch<
 ): Promise<APIRouteResponse<Route, Method>> {
   const opts = merge<APIFetchOptions<Method>, APIFetchOptions<Method>>(
     {
-      baseURL: '/api/v1',
+      baseURL: './api/v1',
     },
     options
   );

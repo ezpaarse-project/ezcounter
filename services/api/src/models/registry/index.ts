@@ -4,6 +4,7 @@ import { z } from '@ezcounter/dto';
 import { DataHost } from '@ezcounter/dto/models/datahost';
 import { DataHostRelease } from '@ezcounter/dto/models/datahost-release';
 import { DataHostReport } from '@ezcounter/dto/models/datahost-report';
+import { RegistryInfo } from '@ezcounter/dto/registry';
 
 import { appConfig } from '~/lib/config';
 import { appLogger } from '~/lib/logger';
@@ -26,6 +27,27 @@ export class RegistryModel extends RemoteModel {
         'X-API-Key': config.apiKey,
       },
     });
+  }
+
+  /**
+   * Find info about registry
+   *
+   * @returns The info
+   */
+  async findInfo(): Promise<RegistryInfo> {
+    try {
+      const { content } = await this.$fetch<{
+        content: { ezcRegistry: unknown };
+      }>('/api/v1/');
+
+      return RegistryInfo.parse(content.ezcRegistry);
+    } catch (error) {
+      logger.warn({
+        err: error,
+        msg: 'Unable to find info about registry',
+      });
+      throw error;
+    }
   }
 
   /**

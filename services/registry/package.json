@@ -15,20 +15,20 @@
   "type": "module",
   "main": "dist/app.mjs",
   "scripts": {
-    "dev": "tsx watch --inspect=0.0.0.0 src/app.ts --dev",
     "fmt": "oxfmt",
     "lint": "oxlint",
     "check:client": "vue-tsc --noEmit --skipLibCheck",
     "check:server": "tsc --noEmit --skipLibCheck",
-    "test:client": "vitest -c src/client/vite.config.ts run ",
+    "test:client": "vitest -c client/vite.config.ts run",
     "test:server": "vitest run",
-    "build:client": "vite -c src/client/vite.config.ts build",
+    "dev:client": "vite -c client/vite.config.ts dev",
+    "dev:server": "tsx watch --inspect=0.0.0.0 src/app.ts --dev",
+    "build:client": "vite -c client/vite.config.ts build",
     "build:server": "tsdown",
     "start": "node --enable-source-maps dist/app.mjs"
   },
   "dependencies": {
     "@fastify/swagger-ui": "^6.1.1",
-    "@fastify/vite": "^10.0.0",
     "pino": "catalog:"
   },
   "devDependencies": {
@@ -39,7 +39,7 @@
     "@ezcounter/toolbox": "workspace:*",
     "@fastify/cors": "^11.3.0",
     "@fastify/helmet": "^13.1.1",
-    "@fastify/static": "^10.1.10",
+    "@fastify/static": "^11.0.0",
     "@fastify/swagger": "^9.8.1",
     "@fontsource/roboto": "^5.3.0",
     "@intlify/unplugin-vue-i18n": "^11.2.8",

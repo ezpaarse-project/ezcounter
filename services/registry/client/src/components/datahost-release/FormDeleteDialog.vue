@@ -5,8 +5,7 @@
 
   import type { DataHostRelease } from '~/models/datahost-release/dto';
 
-  import { useDeleteDataHostRelease } from '~/client/composables/queries/datahosts-releases';
-
+  import { useDeleteDataHostRelease } from '@/composables/queries/datahosts-releases';
   import { useToastsStore } from '@/stores/toasts';
 
   const emit = defineEmits<{

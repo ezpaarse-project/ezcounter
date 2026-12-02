@@ -11,8 +11,6 @@ import fastifyFactory, {
 import { appConfig } from '~/lib/config';
 import { appLogger } from '~/lib/logger';
 
-import { initClient } from '~/client';
-
 import { loggerPlugin } from './logger.plugin';
 
 // oxlint-disable-next-line no-magic-numbers - One day as seconds
@@ -134,8 +132,6 @@ export async function initHTTPServer(
   const start = process.uptime();
 
   const fastify = await createServer(routes);
-
-  await initClient(fastify);
 
   // Start server and wait for it to be ready
   const address = await fastify.listen({ host: '::', port: config.port });

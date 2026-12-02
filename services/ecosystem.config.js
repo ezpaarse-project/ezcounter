@@ -11,6 +11,8 @@ const env = (key, defValue) =>
 
 const nodeEnv = {
   NODE_ENV: process.env['NODE_ENV'],
+  NODE_EXTRA_CA_CERTS:
+    process.env['NODE_EXTRA_CA_CERTS'] || env('HTTP_TLS_CERT_PATH'),
   TZ: process.env['TZ'],
 };
 
@@ -66,6 +68,31 @@ const rabbitmqEnv = {
 module.exports = {
   apps: [
     {
+      cwd: './registry',
+      env: {
+        ...nodeEnv,
+        ...logEnv,
+        ...dbEnv,
+
+        ALLOWED_ORIGINS: env('ALLOWED_ORIGINS', '*'),
+        ALLOWED_PROXIES: env('ALLOWED_PROXIES', '*'),
+
+        HTTP_PORT: Number(env('REGISTRY_HTTP_PORT', 8280)),
+        HTTP_PUBLIC_URL: env('HTTP_PUBLIC_URL'),
+        HTTP_TLS_CERT_PATH: env('HTTP_TLS_CERT_PATH'),
+        HTTP_TLS_KEY_PATH: env('HTTP_TLS_KEY_PATH'),
+
+        SOURCE_API_KEY: env('SOURCE_API_KEY'),
+        SOURCE_RETRY: env('SOURCE_RETRY', 3),
+        SOURCE_SYNC_SCHEDULE: env('SOURCE_SYNC_SCHEDULE', '0 0 * * *'),
+        SOURCE_URL: env('SOURCE_URL'),
+      },
+      instances: 1,
+      merge_logs: false,
+      name: 'registry',
+      script: './app.mjs',
+    },
+    {
       cwd: './api',
       env: {
         ...nodeEnv,
@@ -76,17 +103,23 @@ module.exports = {
 
         ALLOWED_ORIGINS: env('ALLOWED_ORIGINS', '*'),
         ALLOWED_PROXIES: env('ALLOWED_PROXIES', '*'),
+
+        // Match registry service
+        DATAHOST_REGISTRY_API_KEY: env('SOURCE_API_KEY'),
+        // Match registry service
+        DATAHOST_REGISTRY_BASE_URL: `http://localhost:${Number(env('REGISTRY_HTTP_PORT', 8280))}`,
         DATAHOST_SUPPORTED_REFRESH_JOB_DELAY: Number(
           env('DATAHOST_SUPPORTED_REFRESH_JOB_DELAY', 500)
         ),
+
         HOOKS_BANNED_HOSTS: env('HOOKS_BANNED_HOSTS', JSON.stringify([])),
 
         HTTP_PORT: Number(env('API_HTTP_PORT', 8080)),
-        HTTP_TLS_CERT_PATH: env('HTTP_TLS_CERT_PATH', ''),
-        HTTP_TLS_KEY_PATH: env('HTTP_TLS_KEY_PATH', ''),
+        HTTP_PUBLIC_URL: env('HTTP_PUBLIC_URL'),
+        HTTP_TLS_CERT_PATH: env('HTTP_TLS_CERT_PATH'),
+        HTTP_TLS_KEY_PATH: env('HTTP_TLS_KEY_PATH'),
       },
-      increment_var: 'HTTP_PORT',
-      instances: env('APIS_CONCURRENCE', 1),
+      instances: 1,
       merge_logs: false,
       name: 'api',
       script: './app.mjs',

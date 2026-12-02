@@ -34,7 +34,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
       return buildResponse(reply, {
         description: 'COUNTER Registry for ezCOUNTER',
         ezcRegistry: {
-          baseURL: new URL('api', url).href,
+          baseURL: new URL('api/v1/', url).href,
           hosts: await new DataHostModel().countAll(null),
           publicURL: url.href,
           version: appVersion,

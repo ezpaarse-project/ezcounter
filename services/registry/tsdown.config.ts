@@ -6,8 +6,17 @@ import { nodeConfigPlugin } from '@ezcounter/rolldown/config';
 export default defineConfig([
   // App
   {
-    clean: false,
-    copy: [{ from: 'src/public', to: 'public' }],
+    copy: [
+      {
+        from: 'src/routes/public/',
+        to: 'dist/',
+      },
+      {
+        from: 'client/dist/',
+        rename: 'client',
+        to: 'dist/',
+      },
+    ],
     entry: 'src/app.ts',
     format: 'esm',
     minify: true,
@@ -17,7 +26,6 @@ export default defineConfig([
   },
   // Config - env can be compiled and default is JSON5
   {
-    clean: false,
     entry: ['config/custom-environment-variables.ts', 'config/default.json'],
     format: 'esm',
     outDir: 'dist/config/',
