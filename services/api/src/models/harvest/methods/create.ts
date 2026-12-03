@@ -1,47 +1,42 @@
-import type { Prisma } from '@ezcounter/database';
-import type { HarvestJobData } from '@ezcounter/dto/queues';
-import { EnrichSource } from '@ezcounter/dto/enrich';
+import { Prisma } from '@ezcounter/database';
+import { createBufferedAsyncFunction } from '@ezcounter/toolbox/utils';
 
 import { appLogger } from '~/lib/logger';
-import { dbClient } from '~/lib/prisma';
 
-import type { HarvestHooks } from '../dto';
+import type { CreateHarvestJob } from '../dto';
 
 const logger = appLogger.child({ model: 'harvest', scope: 'models' });
 
 /**
- * Create many Harvest Jobs from data that will be passed in queues
+ * Create many Harvest Jobs
  *
  * @param items - The harvest jobs to create
  * @param requestId - The ID of the request
- * @param tx - The DB client (can be a transaction)
+ * @param client - The DB client (can be a transaction)
  */
 export async function createManyHarvestJob(
-  items: (HarvestJobData & { hooks?: HarvestHooks })[],
-  requestId: string,
-  tx: Prisma.TransactionClient = dbClient
+  items: CreateHarvestJob[],
+  client: Prisma.TransactionClient
 ): Promise<void> {
-  await tx.harvestJob.createMany({
-    data: items.map((item): Prisma.HarvestJobCreateManyInput => {
-      const enrichSources =
-        item.enrich?.sources ?? Object.values(EnrichSource.enum);
-      return {
-        dataHostId: item.download.cacheKey,
-        enrich: { status: enrichSources.length === 0 ? 'skipped' : 'pending' },
-        enrichSources,
-        forceDownload: item.download.forceDownload,
-        hooks: item.hooks,
-        id: item.id,
-        index: item.insert.index,
-        params: item.download.report.params,
-        period: item.download.report.period,
-        release: item.download.release,
-        reportId: item.download.report.id,
-        requestId,
-        status: 'pending',
-      };
-    }),
-  });
+  const buffer = createBufferedAsyncFunction<Prisma.HarvestJobCreateManyInput>(
+    (buf) =>
+      client.harvestJob.createMany({
+        data: buf.map((item) => ({
+          ...item,
+          error: item.error ?? Prisma.DbNull,
+        })),
+      }),
+    100
+  );
+
+  await buffer.push(
+    ...items.map((item) => ({
+      ...item,
+      error: item.error ?? Prisma.DbNull,
+    }))
+  );
+
+  await buffer.flush();
 
   logger.trace({
     action: 'Created',

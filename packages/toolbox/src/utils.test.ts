@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import {
+  createBufferedAsyncFunction,
+  createBufferedFunction,
   createDebouncedFunction,
   createThrottledFunction,
   keysOf,
@@ -223,6 +225,68 @@ describe('create a debounced', () => {
     // Waiting for last call to resolve
     await vi.runAllTimersAsync();
     expect(promise1).not.toBe(promise2);
+  });
+});
+
+describe('buffer function calls', () => {
+  const spy = vi
+    .fn<(values: number[]) => number>()
+    .mockImplementation((values: number[]) => values[0]);
+
+  it('should call original function', () => {
+    expect.assertions(1);
+
+    const buffered = createBufferedFunction(spy, 5);
+
+    buffered.push(1, 2, 3, 4, 5, 6, 7);
+
+    expect(spy).toHaveBeenCalledExactlyOnceWith([1, 2, 3, 4, 5]);
+  });
+
+  it('should call original function on flush', () => {
+    expect.assertions(3);
+
+    const buffered = createBufferedFunction(spy, 10);
+
+    buffered.push(1, 2);
+
+    expect(spy).not.toHaveBeenCalled();
+
+    const results = buffered.flush();
+
+    expect(spy).toHaveBeenCalledOnce();
+    expect(results).toStrictEqual([1]);
+  });
+});
+
+describe('buffer async function calls', () => {
+  const spy = vi
+    .fn<(values: number[]) => Promise<number>>()
+    .mockImplementation((values: number[]) => Promise.resolve(values[0]));
+
+  it('should call original function', async () => {
+    expect.assertions(1);
+
+    const buffered = createBufferedAsyncFunction(spy, 5);
+
+    await buffered.push(1, 2, 3, 4, 5, 6, 7);
+
+    expect(spy).toHaveBeenCalledExactlyOnceWith([1, 2, 3, 4, 5]);
+  });
+
+  it('should call original function on flush', async () => {
+    expect.assertions(3);
+
+    const buffered = createBufferedAsyncFunction(spy, 10);
+
+    await buffered.push(1, 2);
+
+    expect(spy).not.toHaveBeenCalled();
+
+    const results = await buffered.flush();
+
+    expect(spy).toHaveBeenCalledOnce();
+    expect(results).toStrictEqual([1]);
   });
 });
 

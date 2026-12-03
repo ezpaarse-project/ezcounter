@@ -29,10 +29,7 @@ type HarvestQueueInfo = {
   error?: HarvestError;
 };
 
-type HarvestJobInfo = {
-  id: string;
-  error?: HarvestError;
-};
+type HarvestJobInfo = { id: string } | { id: string; error: HarvestError };
 
 type HarvestDispatchInfo = {
   error?: HarvestError;
@@ -214,7 +211,7 @@ export async function queueHarvestJobs(
 
       if (event.error) {
         return queued.map((info) => ({
-          error: info.error ?? event.error,
+          error: 'error' in info ? event.error : undefined,
           id: info.id,
         }));
       }

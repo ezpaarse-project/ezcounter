@@ -1,4 +1,5 @@
 import { type HarvestJob, Prisma } from '@ezcounter/database';
+import { createBufferedAsyncFunction } from '@ezcounter/toolbox/utils';
 
 import { appLogger } from '~/lib/logger';
 
@@ -267,20 +268,31 @@ export async function failManyHarvestJob(
   items: FailHarvestJob[],
   client: Prisma.TransactionClient
 ): Promise<void> {
-  const jobs = await client.$transaction(
-    items.map((item) =>
-      client.harvestJob.update({
-        data: { error: item.error, status: 'error' },
-        where: { id: item.id },
-      })
-    )
+  const buffer = createBufferedAsyncFunction<Prisma.HarvestJobUpdateArgs>(
+    async (buf) => {
+      const jobs = await client.$transaction(
+        buf.map((query) => client.harvestJob.update(query))
+      );
+
+      void Promise.all(jobs.map((job) => triggerHarvestHooks(job)));
+
+      return jobs;
+    },
+    100
   );
+
+  await buffer.push(
+    ...items.map((item) => ({
+      data: { error: item.error, status: 'error' as const },
+      where: { id: item.id },
+    }))
+  );
+
+  await buffer.flush();
 
   logger.trace({
     action: 'Updated',
     count: items.length,
     msg: 'Updated multiple harvests',
   });
-
-  void Promise.all(jobs.map((job) => triggerHarvestHooks(job)));
 }

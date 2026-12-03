@@ -88,6 +88,78 @@ export function createDebouncedFunction<Args extends unknown[], Return>(
 }
 
 /**
+ * Execute function by buffering
+ *
+ * @param fnc - The function
+ * @param size - The size of the buffer
+ *
+ * @returns The result of the function calls
+ */
+export function createBufferedFunction<Input, Return = unknown>(
+  fnc: (data: Input[]) => Return,
+  size: number
+): { flush: () => Return[]; push: (...data: Input[]) => void } {
+  let buf: Input[] = [];
+  const results: Return[] = [];
+
+  return {
+    flush: (): Return[] => {
+      results.push(fnc([...buf]));
+      buf = [];
+
+      return results;
+    },
+    push: (...data: Input[]): void => {
+      for (const item of data) {
+        buf.push(item);
+        if (buf.length >= size) {
+          fnc([...buf]);
+          buf = [];
+        }
+      }
+    },
+  };
+}
+
+/**
+ * Execute async function by buffering
+ *
+ * @param fnc - The function
+ * @param size - The size of the buffer
+ *
+ * @returns The result of the function calls
+ */
+export function createBufferedAsyncFunction<Input, Return = unknown>(
+  fnc: (data: Input[]) => Promise<Return>,
+  size: number
+): {
+  flush: () => Promise<Return[]>;
+  push: (...data: Input[]) => Promise<void>;
+} {
+  let buf: Input[] = [];
+  const results: Return[] = [];
+
+  return {
+    flush: async (): Promise<Return[]> => {
+      results.push(await fnc([...buf]));
+      buf = [];
+
+      return results;
+    },
+    push: async (...data: Input[]): Promise<void> => {
+      for (const item of data) {
+        buf.push(item);
+        if (buf.length >= size) {
+          // oxlint-disable-next-line no-await-in-loop
+          results.push(await fnc([...buf]));
+          buf = [];
+        }
+      }
+    },
+  };
+}
+
+/**
  * Wait for generator completion, adding a delay between each iteration
  *
  * @param process - The generator to wait for

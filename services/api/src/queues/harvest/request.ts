@@ -34,6 +34,8 @@ export async function onHarvestRequest(
   data: HarvestRequestData,
   meta: MessageMeta
 ): Promise<void> {
+  const harvestJobs = new HarvestJobModel();
+
   try {
     // Create harvest jobs from request
     const jobs = await prepareHarvestJobsFromHarvestRequest(
@@ -41,19 +43,11 @@ export async function onHarvestRequest(
       supportedConfig.fetchDelay
     );
 
-    await HarvestJobModel.$transaction(async (harvestJobs) => {
-      await harvestJobs.createMany(jobs, meta.messageId || '');
+    await harvestJobs.createManyFromQueue(jobs, meta.messageId || '');
 
-      const queued = await queueHarvestJobs(jobs);
+    const queued = await queueHarvestJobs(jobs);
 
-      // Mark as failed jobs that weren't queued
-      await harvestJobs.failMany(
-        queued
-          .map(({ id, error }) => (error ? { error, id } : null))
-          // oxlint-disable-next-line no-implicit-coercion - Type guard fails with Boolean
-          .filter((job) => !!job)
-      );
-    });
+    await harvestJobs.failMany(queued.filter((info) => 'error' in info));
   } catch (error) {
     logger.error({
       err: error,

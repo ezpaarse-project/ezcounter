@@ -95,7 +95,7 @@ describe('process Harvest Request', () => {
         messageId: 'test-request',
       } as MessageMeta);
 
-      expect(mockedHarvestJobModel.createMany).toHaveBeenCalledOnce();
+      expect(mockedHarvestJobModel.createManyFromQueue).toHaveBeenCalledOnce();
     });
 
     it('should queue jobs', async () => {

@@ -15,6 +15,7 @@ export const HarvestJobModel = vi.fn<typeof original.HarvestJobModel>(
     );
 
     createMany = mockedHarvestJobModel.createMany;
+    createManyFromQueue = mockedHarvestJobModel.createManyFromQueue;
     findAll = mockedHarvestJobModel.findAll;
     countAll = mockedHarvestJobModel.countAll;
     findManyById = mockedHarvestJobModel.findManyById;
