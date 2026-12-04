@@ -52,7 +52,7 @@ export class EzUnpaywallRemote implements IEzUnpaywallRemote {
     dois: string[]
   ): Promise<EzUnpaywallDocument[]> {
     try {
-      const response = await this.$fetch('/', {
+      const response = await this.$fetch('/graphql', {
         body: {
           query: `query GetByDOI($dois: [ID!]!) {
             unpaywall(dois: $dois) {

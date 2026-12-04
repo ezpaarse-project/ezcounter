@@ -77,7 +77,7 @@ module.exports = {
         ALLOWED_ORIGINS: env('ALLOWED_ORIGINS', '*'),
         ALLOWED_PROXIES: env('ALLOWED_PROXIES', '*'),
 
-        HTTP_PORT: Number(env('REGISTRY_HTTP_PORT', 8280)),
+        HTTP_PORT: Number(env('REGISTRY_HTTP_PORT', 8380)),
         HTTP_PUBLIC_URL: env('HTTP_PUBLIC_URL'),
         HTTP_TLS_CERT_PATH: env('HTTP_TLS_CERT_PATH'),
         HTTP_TLS_KEY_PATH: env('HTTP_TLS_KEY_PATH'),
@@ -104,8 +104,7 @@ module.exports = {
         ALLOWED_ORIGINS: env('ALLOWED_ORIGINS', '*'),
         ALLOWED_PROXIES: env('ALLOWED_PROXIES', '*'),
 
-        // Match registry service
-        DATAHOST_REGISTRY_API_KEY: env('SOURCE_API_KEY'),
+        // DATAHOST_REGISTRY_API_KEY: env('SOURCE_API_KEY'),
         // Match registry service
         DATAHOST_REGISTRY_BASE_URL: `http://localhost:${Number(env('REGISTRY_HTTP_PORT', 8280))}`,
         DATAHOST_SUPPORTED_REFRESH_JOB_DELAY: Number(
@@ -137,7 +136,7 @@ module.exports = {
         EZUNPAYWALL_API_KEY: env('EZUNPAYWALL_API_KEY'),
         EZUNPAYWALL_BASE_URL: env(
           'EZUNPAYWALL_BASE_URL',
-          'https://unpaywall.inist.fr/api/graphql/'
+          'https://unpaywall.inist.fr/api/'
         ),
         EZUNPAYWALL_RETRY: Number(env('EZUNPAYWALL_RETRY', 3)),
         EZUNPAYWALL_RETRY_DELAY_MILLISECONDS: Number(
@@ -180,9 +179,6 @@ module.exports = {
         OPENALEX_BASE_URL: env(
           'OPENALEX_BASE_URL',
           'https://api.openalex.org/'
-        ),
-        OPENALEX_IS_CNRS_GATEWAY: Boolean(
-          env('OPENALEX_IS_CNRS_GATEWAY', false)
         ),
         OPENALEX_RETRY: Number(env('OPENALEX_RETRY', 3)),
         OPENALEX_RETRY_DELAY_MILLISECONDS: Number(

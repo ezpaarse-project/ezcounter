@@ -36,7 +36,7 @@ RUN --mount=type=cache,id=turbo,target=/turbo \
 FROM builder AS database-builder
 WORKDIR /usr/dev
 
-RUN pnpm deploy --filter @ezreeport/database --prod /usr/build/database
+RUN pnpm deploy --filter @ezcounter/database --prod /usr/build/database
 # ---
 # Final image to run migrations
 FROM base AS migrate
