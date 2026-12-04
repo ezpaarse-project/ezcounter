@@ -17,11 +17,8 @@ services:
 
   rabbitmq:
     container_name: ezcounter_rabbitmq
-    image: rabbitmq:4.3.1-alpine
+    image: rabbitmq:4.4.1-alpine
     restart: unless-stopped
-    volumes:
-      # ezCOUNTER needs specific plugins to be enabled
-      - ./config/rabbitmq/enabled_plugins.erl:/etc/rabbitmq/enabled_plugins:ro
     healthcheck:
       test: ['CMD-SHELL', 'rabbitmq-diagnostics -q ping']
       interval: 1s

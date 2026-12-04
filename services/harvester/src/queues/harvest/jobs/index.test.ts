@@ -43,17 +43,19 @@ describe('harvest Process', () => {
     deliveryTag: 0,
     exchange: '',
     messageCount: 0,
+    rawBody: Buffer.from([]),
     redelivered: false,
     routingKey: '',
   });
 
-  it('should ensure temporary queue', async () => {
+  it('should ensure temporary quorum queue', async () => {
     expect.hasAssertions();
     const process = processHarvestQueue('foobar');
 
     await process.next();
 
     expect(mockedChannel.queueDeclare).toHaveBeenCalledWith({
+      arguments: { 'x-queue-type': 'quorum' },
       durable: true,
       queue: 'foobar',
     });
@@ -122,11 +124,14 @@ describe('harvest Process', () => {
     const newJob = { ...job, try: 1 };
     newJob.download.forceDownload = true;
 
+    // Delay should use config (default in tests)
+    const delay = appConfig.download.processingBackoff.minutes * 60 * 1000;
+
     expect(mockedChannel.basicPublish).toHaveBeenCalledWith(
       {
         headers: {
-          // X-Delay should be in milliseconds and use config (default in tests)
-          'x-delay': appConfig.download.processingBackoff.minutes * 60 * 1000,
+          // Expect some difference as operations are async
+          'x-opt-delivery-time': expect.closeTo(Date.now() + delay, 10),
         },
         routingKey: 'foobar',
       },

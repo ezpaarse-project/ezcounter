@@ -23,7 +23,7 @@
   "dependencies": {},
   "devDependencies": {
     "@ezcounter/dto": "workspace:*",
-    "rabbitmq-client": "^5.0.8",
+    "rabbitmq-client": "^5.2.0",
     "typescript": "catalog:dev"
   },
   "peerDependencies": {

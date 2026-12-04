@@ -69,6 +69,8 @@ export const ensureDataHostQueues = async (
         const queue = getDataHostQueueName(host);
         try {
           const { consumerCount, messageCount } = await channel.queueDeclare({
+            // Quorum queue is needed to delay messages - useful when requeue
+            arguments: { 'x-queue-type': 'quorum' },
             durable: true,
             queue,
           });

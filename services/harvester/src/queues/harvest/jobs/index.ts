@@ -68,29 +68,25 @@ type RequeueData = {
 };
 
 /**
- * Requeue harvest job with some delay
+ * Pause a RabbitMQ queue
  *
- * @param channel - The rabbitmq channel
- * @param data - How to requeue job
+ * @param queueName - The queue to pause
+ * @param duration - The duration to pause the queue
  */
-async function requeueJob(
-  channel: rabbitmq.Channel,
-  data: RequeueData
+async function pauseQueue(
+  queueName: string,
+  duration: Duration & { milliseconds?: number }
 ): Promise<void> {
-  const pause = data.pause
-    ? Math.max(1, data.pause.milliseconds || milliseconds(data.pause))
+  const pause = duration
+    ? Math.max(1, duration.milliseconds || milliseconds(duration))
     : 0;
-
-  const delay = data.delay
-    ? Math.max(1, data.delay.milliseconds || milliseconds(data.delay))
-    : undefined;
 
   // Pause whole queue if needed
   if (pause > 0) {
     logger.info({
       msg: 'Pausing queue',
       pause,
-      queue: data.queueName,
+      queue: queueName,
     });
     // We're having one dispatch for each data host, and don't ack dispatch until all jobs are completed,
     // We're using `prefetch=1` on both connections to ensure that only one job per data host is processed
@@ -100,15 +96,49 @@ async function requeueJob(
     // As if data host is busy every request to it will fail, we want to block the whole queue here
     await setTimeoutAsync(pause);
   }
+}
+
+/**
+ * Calculate delivery time from a delay
+ *
+ * @param duration - The duration of the delay
+ *
+ * @returns The UNIX timestamp when message should be delivered
+ */
+const calcDeliveryFromDelay = (
+  duration: Duration & { milliseconds?: number }
+): number =>
+  Date.now() + Math.max(1, duration.milliseconds || milliseconds(duration));
+
+/**
+ * Requeue harvest job with some delay
+ *
+ * @param channel - The rabbitmq channel
+ * @param data - How to requeue job
+ */
+async function requeueJob(
+  channel: rabbitmq.Channel,
+  data: RequeueData
+): Promise<void> {
+  if (data.pause) {
+    await pauseQueue(data.queueName, data.pause);
+  }
+
+  const deliveryTime = data.delay
+    ? calcDeliveryFromDelay(data.delay)
+    : undefined;
 
   try {
     await channel.basicPublish(
-      { headers: { 'x-delay': delay }, routingKey: data.queueName },
+      {
+        headers: { 'x-opt-delivery-time': deliveryTime },
+        routingKey: data.queueName,
+      },
       data.job
     );
 
     logger.info({
-      delay,
+      deliveryTime,
       id: data.job.id,
       msg: 'Harvest job requeued',
       queue: data.queueName,
@@ -159,7 +189,9 @@ async function processHarvestMessage(
   // We need to requeue report and we have enough tries left
   if ((result.processing || result.unavailable) && data.try < config.maxTries) {
     data.download.forceDownload = true;
+
     markJobAsDelayed(data, queueName);
+
     // Requeue job
     await requeueJob(channel, {
       // Data host is currently processing report - we'll retry later
@@ -234,7 +266,12 @@ async function deleteHarvestQueue(
  */
 export async function* processHarvestQueue(queue: string): AsyncGenerator {
   const channel = await rabbitClient.acquire();
-  await channel.queueDeclare({ durable: true, queue });
+  await channel.queueDeclare({
+    // Quorum queue is needed to delay messages - useful when requeue
+    arguments: { 'x-queue-type': 'quorum' },
+    durable: true,
+    queue,
+  });
 
   logger.info({
     msg: 'Processing harvest queue',

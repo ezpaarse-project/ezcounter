@@ -27,6 +27,23 @@ describe('create queues', () => {
     expect(mockedChannel.queueDeclare).toHaveBeenCalledTimes(2);
   });
 
+  it('should create quorum queues', async () => {
+    expect.hasAssertions();
+    mockedChannel.queueDeclare.mockResolvedValueOnce({
+      consumerCount: 0,
+      messageCount: 0,
+      queue: 'foobar',
+    });
+
+    await ensureDataHostQueues(mockedChannel, hosts);
+
+    expect(mockedChannel.queueDeclare).toHaveBeenCalledWith(
+      expect.objectContaining({
+        arguments: expect.objectContaining({ 'x-queue-type': 'quorum' }),
+      })
+    );
+  });
+
   it('should return Map', async () => {
     expect.hasAssertions();
     mockedChannel.queueDeclare.mockResolvedValueOnce({
