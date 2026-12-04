@@ -19,6 +19,7 @@ export const SyncActivityModel = vi.fn<typeof original.SyncActivityModel>(
     findAll = mockedSyncActivityModel.findAll;
     countAll = mockedSyncActivityModel.countAll;
     findOne = mockedSyncActivityModel.findOne;
+    findActive = mockedSyncActivityModel.findActive;
     update = mockedSyncActivityModel.update;
     addDiffToHostActive = mockedSyncActivityModel.addDiffToHostActive;
     delete = mockedSyncActivityModel.delete;

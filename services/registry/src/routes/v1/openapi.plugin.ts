@@ -29,6 +29,7 @@ const OPENAPI_INFOS = {
 const OPENAPI_TAGS = [
   { description: 'Health management', name: 'health' },
   { description: 'Data host management', name: 'datahost' },
+  { description: 'Sync management', name: 'sync' },
   { description: 'Config management', name: 'config' },
 ];
 

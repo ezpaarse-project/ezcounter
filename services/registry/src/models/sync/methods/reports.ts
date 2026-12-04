@@ -1,9 +1,10 @@
 import { omit } from 'es-toolkit';
 
-import type { DataHostReport, Prisma } from '@ezcounter/database';
+import type { Prisma } from '@ezcounter/database';
 
 import { dbClient } from '~/lib/prisma';
 
+import type { DataHostReportRaw } from '~/models/datahost-report/dto';
 import type { DiffEntry } from '~/models/diff/dto';
 import {
   createDataHostReport,
@@ -13,33 +14,49 @@ import {
   unsupportDataHostReport,
   updateDataHostReport,
 } from '~/models/datahost-report/methods';
-import { areHashEqual, objectDiff } from '~/models/diff/methods';
+import { objectDiff } from '~/models/diff/methods';
 import { addDiffToSyncHostAction } from '~/models/sync-activity/methods';
 
 import type { DataHostReleaseSync, DataHostReportSync } from '../dto';
 
+const READONLY_KEYS = [
+  'createdAt',
+  'updatedAt',
+  'changes',
+] as const satisfies (keyof DataHostReportRaw)[];
+type Target = Omit<DataHostReportRaw, (typeof READONLY_KEYS)[number]>;
+
 /**
- * Shorthand to resolve diff between 2 version of a report
+ * Shorthand to resolve diff between two hosts
  *
- * @param rep1 The first report
- * @param rep2 The second report
+ * @param source The first host
+ * @param target The second host
+ *
+ * @returns AThe diff
+ */
+const safeDiff = (
+  source: DataHostReportRaw,
+  target: DataHostReportRaw
+): DiffEntry[] =>
+  objectDiff(omit(source, READONLY_KEYS), omit(target, READONLY_KEYS));
+
+/**
+ * Shorthand to resolve diff between source and update data
+ *
+ * @param source The source
+ * @param input The update data (without relations)
  *
  * @returns The diff
  */
-const resolveDiff = (
-  rep1: Record<string, unknown>,
-  rep2: Record<string, unknown>
+const updateDiff = (
+  source: DataHostReportRaw | null,
+  input: DataHostReportSync
 ): DiffEntry[] =>
-  objectDiff(
-    {
-      [`availableReleases.${rep1.release}.availableReports.${rep1.reportId}`]:
-        omit(rep1, ['createdAt', 'updatedAt', 'changes']),
-    },
-    {
-      [`availableReleases.${rep2.release}.availableReports.${rep2.reportId}`]:
-        omit(rep2, ['createdAt', 'updatedAt', 'changes']),
-    }
-  );
+  objectDiff(omit(source ?? ({} as Record<string, unknown>), READONLY_KEYS), {
+    // Fill default values
+    params: {},
+    ...input,
+  } satisfies Target);
 
 /**
  * Create or update report for host from source data
@@ -52,7 +69,7 @@ const resolveDiff = (
 const upsertHostReport = (
   syncId: string,
   report: DataHostReportSync
-): Promise<DataHostReport> =>
+): Promise<DataHostReportRaw> =>
   dbClient.$transaction(async (tx) => {
     const reportId = {
       dataHostId: report.dataHostId,
@@ -62,12 +79,15 @@ const upsertHostReport = (
 
     // Create if doesn't exists
     const exists = await doesDataHostReportExists(reportId, tx);
+    // Stripping relations
+    const input = report;
+
     if (!exists) {
-      const created = await createDataHostReport(report, tx);
+      const created = await createDataHostReport(input, tx);
       await addDiffToSyncHostAction(
         {
-          dataHostId: report.dataHostId,
-          diff: resolveDiff({}, created),
+          dataHostId: created.dataHostId,
+          diff: updateDiff(null, input),
           syncId,
         },
         tx
@@ -78,16 +98,17 @@ const upsertHostReport = (
 
     // Skip if nothing changed
     const data = await findOneDataHostReport(reportId, tx);
-    if (areHashEqual(data, report)) {
+    const diff = updateDiff(data, input);
+    if (diff.length <= 0) {
       return data;
     }
 
     // Apply changes
-    const updated = await updateDataHostReport(report, tx);
+    const updated = await updateDataHostReport(input, tx);
     await addDiffToSyncHostAction(
       {
         dataHostId: report.dataHostId,
-        diff: resolveDiff(data, updated),
+        diff,
         syncId,
       },
       tx
@@ -107,7 +128,7 @@ const upsertHostReport = (
  */
 async function deleteDataHostReport(
   syncId: string,
-  report: DataHostReport,
+  report: DataHostReportRaw,
   tx: Prisma.TransactionClient
 ): Promise<void> {
   const updated = await unsupportDataHostReport(
@@ -122,7 +143,7 @@ async function deleteDataHostReport(
   await addDiffToSyncHostAction(
     {
       dataHostId: report.dataHostId,
-      diff: resolveDiff(report, updated),
+      diff: safeDiff(report, updated),
       syncId,
     },
     tx

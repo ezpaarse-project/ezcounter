@@ -35,7 +35,7 @@ export const SyncActivity = z.object({
     .enum(['pending', 'processing', 'error', 'done'])
     .describe('Status of the sync'),
 
-  took: z.int().min(0).describe('Time sync took'),
+  took: z.int().min(0).nullable().describe('Time sync took'),
 
   updatedAt: z.coerce.date().nullable().describe('Last update date'),
 });

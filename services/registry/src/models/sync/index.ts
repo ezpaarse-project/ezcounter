@@ -7,6 +7,44 @@ import { createSyncRemote } from '~/models/sync/source';
 
 import { syncHosts } from './methods';
 
+/**
+ * Execute host sync
+ *
+ * @param sync - The sync to execute
+ * @param handler - Remote to use when syncing
+ *
+ * @returns The activity of the sync once sync is done
+ */
+async function execute(
+  sync: SyncActivity,
+  handler: ISyncRemote
+): Promise<SyncActivity> {
+  let syncError: SyncError | null = null;
+
+  try {
+    await syncHosts(handler, sync.id);
+  } catch (error) {
+    let err = new Error('Something wrong happened', { cause: error });
+    if (error instanceof Error) {
+      err = error;
+    }
+
+    syncError = {
+      cause: z.json().validate(err.cause) ? err.cause : undefined,
+      code: err.name,
+      message: err.message,
+    };
+  }
+
+  const activities = new SyncActivityModel();
+  return activities.update({
+    error: syncError,
+    id: sync.id,
+    status: syncError ? 'error' : 'done',
+    took: Date.now() - (sync.startedAt?.getTime() ?? 0),
+  });
+}
+
 export class SyncModel {
   /**
    * The remote to sync data from
@@ -23,46 +61,35 @@ export class SyncModel {
   }
 
   /**
-   * Execute host sync
+   * Start a sync
    *
-   * @returns The activity of the sync or null if nothing was done
+   * @returns Sync started and job
    */
-  async syncHosts(): Promise<SyncActivity | null> {
+  async start(): Promise<{ job: Promise<SyncActivity>; sync: SyncActivity }> {
     const handler = await this.remote;
     if (!handler) {
-      return null;
+      const error = new Error('No remote configured');
+      error.name = 'NoRemote';
+      throw error;
     }
 
-    const startedAt = new Date();
-    let syncError: SyncError | null = null;
-
     const activities = new SyncActivityModel();
+
+    if (await activities.findActive()) {
+      const error = new Error('A sync is already in progress');
+      error.name = 'SyncLock';
+      throw error;
+    }
+
     const sync = await activities.create({
       sourceUrl: handler.publicURL.href,
-      startedAt,
+      startedAt: new Date(),
       status: 'processing',
     });
 
-    try {
-      await syncHosts(handler, sync.id);
-    } catch (error) {
-      let err = new Error('Something wrong happened', { cause: error });
-      if (error instanceof Error) {
-        err = error;
-      }
-
-      syncError = {
-        cause: z.json().validate(err.cause) ? err.cause : undefined,
-        code: err.name,
-        message: err.message,
-      };
-    }
-
-    return activities.update({
-      error: syncError,
-      id: sync.id,
-      status: syncError ? 'error' : 'done',
-      took: Date.now() - startedAt.getTime(),
-    });
+    return {
+      job: execute(sync, handler),
+      sync,
+    };
   }
 }

@@ -7,6 +7,7 @@ import { dbClient } from '~/lib/prisma';
 import {
   countAllSyncActivity,
   doesSyncActivityExists,
+  findActiveSyncActivity,
   findAllSyncActivity,
   findOneSyncActivity,
 } from './read';
@@ -144,5 +145,63 @@ describe('find one sync activity', () => {
     const promise = findOneSyncActivity('sync-id', dbClient);
 
     await expect(promise).resolves.toMatchObject(activity);
+  });
+});
+
+describe('find one active sync activity', () => {
+  const activity: RegistrySyncActivity = {
+    createdAt: new Date(),
+    error: null,
+    id: 'sync-id',
+    sourceUrl: '',
+    startedAt: null,
+    status: 'pending',
+    took: null,
+    updatedAt: null,
+  };
+
+  it('should query DB', async () => {
+    expect.hasAssertions();
+    vi.mocked(dbClient.registrySyncActivity.findFirst).mockResolvedValueOnce(
+      activity
+    );
+
+    await findActiveSyncActivity(dbClient);
+
+    expect(
+      dbClient.registrySyncActivity.findFirst
+    ).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        include: {
+          hostActions: {
+            include: {
+              dataHost: true,
+            },
+          },
+        },
+      })
+    );
+  });
+
+  it('should return activity', async () => {
+    expect.hasAssertions();
+    vi.mocked(dbClient.registrySyncActivity.findFirst).mockResolvedValueOnce(
+      activity
+    );
+
+    const promise = findActiveSyncActivity(dbClient);
+
+    await expect(promise).resolves.toMatchObject(activity);
+  });
+
+  it('should return null if not found', async () => {
+    expect.hasAssertions();
+    vi.mocked(dbClient.registrySyncActivity.findFirst).mockResolvedValueOnce(
+      null
+    );
+
+    const promise = findActiveSyncActivity(dbClient);
+
+    await expect(promise).resolves.toBeNull();
   });
 });

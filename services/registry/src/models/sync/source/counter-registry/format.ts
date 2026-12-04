@@ -87,7 +87,7 @@ function isReleaseSupported(release: string): release is '5' | '5.1' {
  * @returns If ezCOUNTER-compliant
  */
 const isServiceCompliant = (service: CounterService): boolean =>
-  service.last_audit.audit_status === 'Currently valid audit';
+  service.last_audit?.audit_status === 'Currently valid audit';
 
 /**
  * Format a COUNTER Registry "platform".reports to a ezCOUNTER "DataHostReport"

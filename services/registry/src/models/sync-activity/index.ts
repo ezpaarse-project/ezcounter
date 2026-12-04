@@ -20,6 +20,7 @@ import {
   createSyncHostAction,
   deleteSyncActivity,
   doesSyncActivityExists,
+  findActiveSyncActivity,
   findAllSyncActivity,
   findOneSyncActivity,
   updateSyncActivity,
@@ -115,6 +116,20 @@ export class SyncActivityModel extends DBModel {
    */
   async findOne(id: SyncActivityID): Promise<SyncActivityWithActions> {
     const activity = await findOneSyncActivity(id, this.db);
+
+    return SyncActivityWithActions.parse(activity);
+  }
+
+  /**
+   * Get the first active sync activity
+   *
+   * @returns The activity or null if not found
+   */
+  async findActive(): Promise<SyncActivityWithActions | null> {
+    const activity = await findActiveSyncActivity(this.db);
+    if (!activity) {
+      return null;
+    }
 
     return SyncActivityWithActions.parse(activity);
   }

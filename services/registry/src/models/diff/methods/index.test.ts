@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { applyDiff, areHashEqual, flatten, objectDiff, unflatten } from '.';
+import { applyDiff, flatten, objectDiff, unflatten } from '.';
 
 describe('flatten object', () => {
   it('should return object with all nested key with dots', () => {
@@ -75,26 +75,6 @@ describe('unflatten object', () => {
     const result = unflatten(flatten(input));
 
     expect(result).toStrictEqual(input);
-  });
-});
-
-describe('compare hash', () => {
-  it('should return true for equal objects', () => {
-    expect.assertions(1);
-
-    const obj1 = { first: 1, second: { third: 2 } };
-    const obj2 = { first: 1, second: { third: 2 } };
-
-    expect(areHashEqual(obj1, obj2)).toBe(true);
-  });
-
-  it('should return false for non-equal objects', () => {
-    expect.assertions(1);
-
-    const obj1 = { first: 1, second: { third: 2 } };
-    const obj2 = { first: 1, second: { third: 3 } };
-
-    expect(areHashEqual(obj1, obj2)).toBe(false);
   });
 });
 

@@ -18,30 +18,48 @@ export const syncHostsCron = CronJob.from({
     logger.debug({ msg: 'Starting sync' });
 
     const sync = new SyncModel();
-    const result = await sync.syncHosts();
 
-    if (!result) {
-      logger.debug({
-        err: 'Remote is not configured',
-        msg: 'Unable to sync data hosts',
-      });
-      return;
-    }
-    if (result.status === 'error') {
-      logger.warn({
-        err: result.error?.message,
-        msg: 'Unable to sync data hosts',
+    try {
+      const { job: promise } = await sync.start();
+      // Wait until sync is complete
+      const result = await promise;
+
+      if (result.status === 'error') {
+        logger.warn({
+          err: result.error?.message,
+          msg: 'Unable to sync data hosts',
+          sourceUrl: result.sourceUrl,
+          took: result.took,
+        });
+        return;
+      }
+
+      logger.info({
+        msg: 'Synced data hosts',
         sourceUrl: result.sourceUrl,
         took: result.took,
       });
-      return;
-    }
+    } catch (error) {
+      if (error instanceof Error) {
+        switch (error.name) {
+          case 'NoRemote':
+            logger.warn({
+              err: error.message,
+              msg: 'Unable to sync data hosts, disabling cron',
+            });
+            await syncHostsCron.stop();
+            break;
 
-    logger.info({
-      msg: 'Synced data hosts',
-      sourceUrl: result.sourceUrl,
-      took: result.took,
-    });
+          default:
+            logger.error({
+              err: error.message,
+              msg: 'Unable to sync data hosts',
+            });
+            break;
+        }
+      }
+    }
   },
+  runOnInit: false,
   start: false,
 });

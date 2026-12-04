@@ -1,9 +1,10 @@
 import { omit } from 'es-toolkit';
 
-import type { DataHostRelease, Prisma } from '@ezcounter/database';
+import type { Prisma } from '@ezcounter/database';
 
 import { dbClient } from '~/lib/prisma';
 
+import type { DataHostReleaseRaw } from '~/models/datahost-release/dto';
 import type { DiffEntry } from '~/models/diff/dto';
 import {
   createDataHostRelease,
@@ -13,40 +14,56 @@ import {
   unsupportDataHostRelease,
   updateDataHostRelease,
 } from '~/models/datahost-release/methods';
-import { areHashEqual, objectDiff } from '~/models/diff/methods';
+import { objectDiff } from '~/models/diff/methods';
 import { addDiffToSyncHostAction } from '~/models/sync-activity/methods';
 
 import type { DataHostReleaseSync, DataHostSync } from '../dto';
 import { syncHostReports } from './reports';
 
+const READONLY_KEYS = [
+  'createdAt',
+  'updatedAt',
+  'changes',
+] as const satisfies (keyof DataHostReleaseRaw)[];
+type Target = Omit<DataHostReleaseRaw, (typeof READONLY_KEYS)[number]>;
+
 /**
- * Shorthand to resolve diff between 2 version of a release
+ * Shorthand to resolve diff between two releases
  *
- * @param rel1 The first release
- * @param rel2 The second release
+ * @param source The first release
+ * @param target The second release
+ *
+ * @returns AThe diff
+ */
+const safeDiff = (
+  source: DataHostReleaseRaw,
+  target: DataHostReleaseRaw
+): DiffEntry[] =>
+  objectDiff(omit(source, READONLY_KEYS), omit(target, READONLY_KEYS));
+
+/**
+ * Shorthand to resolve diff between source and update data
+ *
+ * @param source The source
+ * @param input The update data (without relations)
  *
  * @returns The diff
  */
-const resolveDiff = (
-  rel1: Record<string, unknown>,
-  rel2: Record<string, unknown>
+const updateDiff = (
+  source: DataHostReleaseRaw | null,
+  input: Omit<DataHostReleaseSync, 'availableReports'>
 ): DiffEntry[] =>
-  objectDiff(
-    {
-      [`availableReleases.${rel1.release}`]: omit(rel1, [
-        'createdAt',
-        'updatedAt',
-        'changes',
-      ]),
-    },
-    {
-      [`availableReleases.${rel2.release}`]: omit(rel2, [
-        'createdAt',
-        'updatedAt',
-        'changes',
-      ]),
-    }
-  );
+  objectDiff(omit(source ?? ({} as Record<string, unknown>), READONLY_KEYS), {
+    // Fill default values
+    availableSince: null,
+    compliant: false,
+    params: {},
+    paramsSeparator: '|',
+    periodFormat: 'yyyy-MM-dd',
+    requiredAuth: {},
+    supported: true,
+    ...input,
+  } satisfies Target);
 
 /**
  * Create or update release for host from source data
@@ -59,7 +76,7 @@ const resolveDiff = (
 const upsertHostRelease = (
   syncId: string,
   release: DataHostReleaseSync
-): Promise<DataHostRelease> =>
+): Promise<DataHostReleaseRaw> =>
   dbClient.$transaction(async (tx) => {
     const releaseId = {
       dataHostId: release.dataHostId,
@@ -68,12 +85,15 @@ const upsertHostRelease = (
 
     // Create if doesn't exists
     const exists = await doesDataHostReleaseExists(releaseId, tx);
+    // Stripping relations
+    const input = omit(release, ['availableReports']);
+
     if (!exists) {
-      const created = await createDataHostRelease(release, tx);
+      const created = await createDataHostRelease(input, tx);
       await addDiffToSyncHostAction(
         {
           dataHostId: release.dataHostId,
-          diff: resolveDiff({}, created),
+          diff: updateDiff(null, input),
           syncId,
         },
         tx
@@ -84,16 +104,17 @@ const upsertHostRelease = (
 
     // Skip if nothing changed
     const data = await findOneDataHostRelease(releaseId, tx);
-    if (areHashEqual(data, release)) {
+    const diff = updateDiff(data, input);
+    if (diff.length <= 0) {
       return data;
     }
 
     // Apply changes
-    const updated = await updateDataHostRelease(release, tx);
+    const updated = await updateDataHostRelease(input, tx);
     await addDiffToSyncHostAction(
       {
         dataHostId: release.dataHostId,
-        diff: resolveDiff(data, updated),
+        diff,
         syncId,
       },
       tx
@@ -113,7 +134,7 @@ const upsertHostRelease = (
  */
 async function deleteDataHostRelease(
   syncId: string,
-  release: DataHostRelease,
+  release: DataHostReleaseRaw,
   tx: Prisma.TransactionClient
 ): Promise<void> {
   const updated = await unsupportDataHostRelease(
@@ -127,7 +148,7 @@ async function deleteDataHostRelease(
   await addDiffToSyncHostAction(
     {
       dataHostId: release.dataHostId,
-      diff: resolveDiff(release, updated),
+      diff: safeDiff(release, updated),
       syncId,
     },
     tx

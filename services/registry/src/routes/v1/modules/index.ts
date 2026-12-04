@@ -10,5 +10,6 @@ export async function registerModules(fastify: FastifyInstance): Promise<void> {
     fastify.registerModule('/', import('./root')),
     fastify.registerModule('/config', import('./config')),
     fastify.registerModule('/datahosts', import('./datahosts')),
+    fastify.registerModule('/sync', import('./sync')),
   ]);
 }

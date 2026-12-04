@@ -1,9 +1,10 @@
 import { omit } from 'es-toolkit/object';
 
-import type { DataHost, Prisma } from '@ezcounter/database';
+import type { Prisma } from '@ezcounter/database';
 
 import { dbClient } from '~/lib/prisma';
 
+import type { DataHostRaw } from '~/models/datahost/dto';
 import type { DiffEntry } from '~/models/diff/dto';
 import type { ISyncRemote } from '~/models/sync/source/types';
 import {
@@ -14,28 +15,50 @@ import {
   unlinkDataHost,
   updateDataHost,
 } from '~/models/datahost/methods';
-import { areHashEqual, objectDiff } from '~/models/diff/methods';
+import { objectDiff } from '~/models/diff/methods';
 import { createSyncHostAction } from '~/models/sync-activity/methods';
 
 import type { DataHostSync } from '../dto';
 import { syncHostReleases } from './releases';
 
+const READONLY_KEYS = [
+  'createdAt',
+  'updatedAt',
+  'changes',
+  'availableReleases',
+] as const satisfies (keyof DataHostRaw)[];
+type Target = Omit<DataHostRaw, (typeof READONLY_KEYS)[number]>;
+
 /**
- * Shorthand to resolve diff between 2 version of a host
+ * Shorthand to resolve diff between two hosts
  *
- * @param host1 The first host
- * @param host2 The second host
+ * @param source The first host
+ * @param target The second host
+ *
+ * @returns AThe diff
+ */
+const safeDiff = (source: DataHostRaw, target: DataHostRaw): DiffEntry[] =>
+  objectDiff(omit(source, READONLY_KEYS), omit(target, READONLY_KEYS));
+
+/**
+ * Shorthand to resolve diff between source and update data
+ *
+ * @param source The source
+ * @param input The update data (without relations)
  *
  * @returns The diff
  */
-const resolveDiff = (
-  host1: Record<string, unknown>,
-  host2: Record<string, unknown>
+const updateDiff = (
+  source: DataHostRaw | null,
+  input: Omit<DataHostSync, 'availableReleases'>
 ): DiffEntry[] =>
-  objectDiff(
-    omit(host1, ['createdAt', 'updatedAt', 'changes']),
-    omit(host2, ['createdAt', 'updatedAt', 'changes'])
-  );
+  objectDiff(omit(source ?? ({} as Record<string, unknown>), READONLY_KEYS), {
+    // Fill default values
+    params: {},
+    sourceURL: null,
+    ...input,
+  } satisfies Target);
+
 /**
  * Create or update host from source data
  *
@@ -44,16 +67,19 @@ const resolveDiff = (
  *
  * @returns Promise resolving when host is synced
  */
-const upsertHost = (syncId: string, host: DataHostSync): Promise<DataHost> =>
+const upsertHost = (syncId: string, host: DataHostSync): Promise<DataHostRaw> =>
   dbClient.$transaction(async (tx) => {
     // Create if doesn't exists
     const exists = await doesDataHostExists(host.id, tx);
+    // Stripping relations
+    const input = omit(host, ['availableReleases']);
+
     if (!exists) {
-      const created = await createDataHost(host, tx);
+      const created = await createDataHost(input, tx);
       await createSyncHostAction(
         {
           dataHostId: created.id,
-          diff: resolveDiff({}, host),
+          diff: updateDiff(null, input),
           syncId,
           type: 'created',
         },
@@ -64,17 +90,18 @@ const upsertHost = (syncId: string, host: DataHostSync): Promise<DataHost> =>
     }
 
     // Skip if nothing changed
-    const data = await findOneDataHost(host.id, tx);
-    if (areHashEqual(data, host)) {
+    const data = await findOneDataHost(input.id, tx);
+    const diff = updateDiff(data, input);
+    if (diff.length <= 0) {
       return data;
     }
 
     // Apply changes
-    const updated = await updateDataHost(host, tx);
+    const updated = await updateDataHost(input, tx);
     await createSyncHostAction(
       {
         dataHostId: data.id,
-        diff: resolveDiff(data, updated),
+        diff,
         syncId,
         type: 'updated',
       },
@@ -95,7 +122,7 @@ const upsertHost = (syncId: string, host: DataHostSync): Promise<DataHost> =>
  */
 async function deleteDataHost(
   syncId: string,
-  host: DataHost,
+  host: DataHostRaw,
   tx: Prisma.TransactionClient
 ): Promise<void> {
   const updated = await unlinkDataHost(host.id, tx);
@@ -103,7 +130,7 @@ async function deleteDataHost(
   await createSyncHostAction(
     {
       dataHostId: host.id,
-      diff: resolveDiff(host, updated),
+      diff: safeDiff(host, updated),
       syncId,
       type: 'unlinked',
     },

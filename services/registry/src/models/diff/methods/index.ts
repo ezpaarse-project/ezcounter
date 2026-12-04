@@ -1,5 +1,5 @@
 import { flattenObject } from 'es-toolkit/object';
-import { diff, isEqual } from 'ohash/utils';
+import { diff } from 'ohash/utils';
 
 import type { DiffEntry } from '../dto';
 
@@ -53,31 +53,18 @@ export function unflatten(
 }
 
 /**
- * Wrapper around ohash to check if two object's hash are equal
- *
- * @param obj1 First object
- * @param obj2 Second object
- *
- * @returns `true` if equal and `false` if not
- */
-export const areHashEqual = (
-  obj1: Record<string, unknown>,
-  obj2: Record<string, unknown>
-): boolean => isEqual(obj1, obj2);
-
-/**
  *  Wrapper around ohash to calculate the differences between two objects and returns a list of differences
  *
- * @param obj1 The first object to compare
- * @param obj2 The second object to compare
+ * @param source The first object to compare
+ * @param target The second object to compare
  *
  * @returns An array with the differences between the two objects.
  */
 export const objectDiff = (
-  obj1: Record<string, unknown>,
-  obj2: Record<string, unknown>
+  source: Record<string, unknown>,
+  target: Record<string, unknown>
 ): DiffEntry[] =>
-  diff(obj1, obj2).map((entry) => {
+  diff(source, target).map((entry) => {
     switch (entry.type) {
       case 'removed':
         return {

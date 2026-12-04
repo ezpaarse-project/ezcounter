@@ -3,12 +3,12 @@ import type { Prisma, RegistrySyncActivity } from '@ezcounter/database';
 import type { PaginationParams } from '~/lib/prisma';
 
 /**
- * Get all data hosts with pagination options
+ * Get all sync activities with pagination options
  *
  * @param query - Filters and pagination to apply (if any)
  * @param tx - The DB client (can be a transaction)
  *
- * @returns The hosts
+ * @returns The activities
  */
 export const findAllSyncActivity = (
   query: PaginationParams,
@@ -21,12 +21,12 @@ export const findAllSyncActivity = (
   });
 
 /**
- * Count all data hosts available
+ * Count all sync activities available
  *
  * @param query - Filters to apply (if any)
  * @param tx - The DB client (can be a transaction)
  *
- * @returns The count of data hosts matching filters
+ * @returns The count of sync activities matching filters
  */
 export async function countAllSyncActivity(
   query: null,
@@ -40,12 +40,12 @@ export async function countAllSyncActivity(
 }
 
 /**
- * Check for the existence of a data host
+ * Check for the existence of a sync activity
  *
- * @param id - The id of the host
+ * @param id - The id of the activity
  * @param tx - The DB client (can be a transaction)
  *
- * @returns If the host exists
+ * @returns If the activity exists
  */
 export async function doesSyncActivityExists(
   id: string,
@@ -60,13 +60,13 @@ export async function doesSyncActivityExists(
 }
 
 /**
- * Get one data host
+ * Get one sync activity
  *
- * @param id - The id of the host
+ * @param id - The id of the activity
  * @param tx - The DB client (can be a transaction)
  * @param includes - The relations to include
  *
- * @returns The host
+ * @returns The activity
  */
 export const findOneSyncActivity = (
   id: string,
@@ -85,4 +85,27 @@ export const findOneSyncActivity = (
       },
     },
     where: { id },
+  });
+
+/**
+ * Get the first active sync activity
+ *
+ * @param tx - The DB client (can be a transaction)
+ *
+ * @returns The activity or null if not found
+ */
+export const findActiveSyncActivity = (
+  tx: Prisma.TransactionClient
+): Promise<Prisma.RegistrySyncActivityGetPayload<{
+  include: { hostActions: { include: { dataHost: true } } };
+}> | null> =>
+  tx.registrySyncActivity.findFirst({
+    include: {
+      hostActions: {
+        include: {
+          dataHost: true,
+        },
+      },
+    },
+    where: { status: { in: ['pending', 'processing'] } },
   });
