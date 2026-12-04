@@ -1,8 +1,5 @@
 import type { PaginationParams } from '~/lib/prisma';
 
-import type { DataHostID } from '~/models/datahost/dto';
-import type { DiffEntry } from '~/models/diff/dto';
-
 import { DBModel, createModelTransaction } from '../db-model';
 import {
   type CreateSyncActivity,
@@ -14,7 +11,6 @@ import {
   type UpdateSyncActivity,
 } from './dto';
 import {
-  addDiffToSyncHostAction,
   countAllSyncActivity,
   createSyncActivity,
   createSyncHostAction,
@@ -147,16 +143,6 @@ export class SyncActivityModel extends DBModel {
     const activity = await updateSyncActivity(input, this.db);
 
     return SyncActivity.parse(activity);
-  }
-
-  async addDiffToHostActive(input: {
-    syncId: string;
-    dataHostId: DataHostID;
-    diff: DiffEntry[];
-  }): Promise<SyncHostAction> {
-    const activity = await addDiffToSyncHostAction(input, this.db);
-
-    return SyncHostAction.parse(activity);
   }
 
   // DELETE

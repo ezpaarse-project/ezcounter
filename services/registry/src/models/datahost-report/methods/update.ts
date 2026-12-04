@@ -1,11 +1,15 @@
 import type { Prisma } from '@ezcounter/database';
 
+import { appLogger } from '~/lib/logger';
+
 import {
   type DataHostReportID,
   type DataHostReportRaw,
   type UpdateDataHostReport,
   queryDataHostReportRaw,
 } from '../dto';
+
+const logger = appLogger.child({ model: 'datahost-report', scope: 'models' });
 
 /**
  * Update a report supported by a data host
@@ -15,11 +19,11 @@ import {
  *
  * @returns The updated report
  */
-export const updateDataHostReport = (
+export async function updateDataHostReport(
   data: Partial<UpdateDataHostReport> & DataHostReportID,
   tx: Prisma.TransactionClient
-): Promise<DataHostReportRaw> =>
-  tx.dataHostReport.update({
+): Promise<DataHostReportRaw> {
+  const report = await tx.dataHostReport.update({
     ...queryDataHostReportRaw,
     data,
     where: {
@@ -31,6 +35,19 @@ export const updateDataHostReport = (
     },
   });
 
+  logger.trace({
+    action: 'updated',
+    id: {
+      dataHostId: report.dataHostId,
+      releaseId: report.releaseId,
+      reportId: report.reportId,
+    },
+    msg: 'Updated data host report',
+  });
+
+  return report;
+}
+
 /**
  * Mark a report as unsupported by the data host
  *
@@ -39,11 +56,11 @@ export const updateDataHostReport = (
  *
  * @returns The updated report
  */
-export const unsupportDataHostReport = (
+export async function unsupportDataHostReport(
   id: DataHostReportID,
   tx: Prisma.TransactionClient
-): Promise<DataHostReportRaw> =>
-  tx.dataHostReport.update({
+): Promise<DataHostReportRaw> {
+  const report = await tx.dataHostReport.update({
     ...queryDataHostReportRaw,
     data: {
       supported: false,
@@ -56,3 +73,12 @@ export const unsupportDataHostReport = (
       },
     },
   });
+
+  logger.trace({
+    action: 'updated',
+    id,
+    msg: 'Updated data host report, is now unsupported',
+  });
+
+  return report;
+}

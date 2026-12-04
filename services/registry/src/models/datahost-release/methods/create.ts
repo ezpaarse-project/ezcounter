@@ -1,10 +1,14 @@
 import type { Prisma } from '@ezcounter/database';
 
+import { appLogger } from '~/lib/logger';
+
 import type {
   CreateDataHostRelease,
   CreateDataHostReleaseChange,
   DataHostReleaseRaw,
 } from '../dto';
+
+const logger = appLogger.child({ model: 'datahost-release', scope: 'models' });
 
 /**
  * Create release supported by data host
@@ -14,11 +18,11 @@ import type {
  *
  * @returns The created release
  */
-export const createDataHostRelease = (
+export async function createDataHostRelease(
   data: CreateDataHostRelease,
   tx: Prisma.TransactionClient
-): Promise<DataHostReleaseRaw> =>
-  tx.dataHostRelease.create({
+): Promise<DataHostReleaseRaw> {
+  const release = await tx.dataHostRelease.create({
     data,
     include: {
       changes: {
@@ -26,6 +30,18 @@ export const createDataHostRelease = (
       },
     },
   });
+
+  logger.trace({
+    action: 'created',
+    id: {
+      dataHostId: release.dataHostId,
+      releaseId: release.releaseId,
+    },
+    msg: 'Created data host release',
+  });
+
+  return release;
+}
 
 /**
  * Create a change on a release supported by data host

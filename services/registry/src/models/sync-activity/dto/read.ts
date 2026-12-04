@@ -51,7 +51,10 @@ export type SyncActivity = z.infer<typeof SyncActivity>;
 export const SyncHostAction = z.object({
   createdAt: z.coerce.date().describe('Creation date'),
 
-  dataHost: DataHost.describe('Data Host affected'),
+  dataHost: DataHost.omit({
+    _appliedChanges: true,
+    _availableReleaseIds: true,
+  }).describe('Data Host affected'),
 
   dataHostId: z.string().describe('ID of the host'),
 
@@ -76,7 +79,7 @@ export const SyncActivityWithActions = z.object({
   ...SyncActivity.shape,
 
   hostActions: z
-    .array(SyncActivity)
+    .array(SyncHostAction)
     .describe('Actions done by sync on data hosts'),
 });
 

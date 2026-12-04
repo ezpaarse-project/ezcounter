@@ -39,7 +39,7 @@ export async function createManyHarvestJob(
   await buffer.flush();
 
   logger.trace({
-    action: 'Created',
+    action: 'created',
     count: items.length,
     msg: 'Created multiple harvests',
   });

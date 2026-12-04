@@ -24,6 +24,37 @@ const server = await createTestServer(async (fastify) => {
   await fastify.register(routes, { prefix: '/sync' });
 });
 
+describe('get /sync', () => {
+  it('should return array of registered data hosts', async () => {
+    expect.hasAssertions();
+    vi.mocked(mockedSyncActivityModel.findAll).mockResolvedValueOnce([]);
+    vi.mocked(mockedSyncActivityModel.countAll).mockResolvedValueOnce(0);
+
+    const response = await server.inject({
+      method: 'GET',
+      query: {
+        count: '25',
+        page: '3',
+        sort: 'id',
+      },
+      url: '/sync',
+    });
+
+    const { content } = deserializeSuccessResponse<SyncActivity[]>(response);
+
+    expect(response).toHaveProperty('statusCode', 200);
+    expect(mockedSyncActivityModel.findAll).toHaveBeenCalledExactlyOnceWith({
+      orderBy: { id: 'asc' },
+      skip: 50,
+      take: 25,
+    });
+    expect(mockedSyncActivityModel.countAll).toHaveBeenCalledExactlyOnceWith(
+      null
+    );
+    expect(content).toBeInstanceOf(Array);
+  });
+});
+
 describe('get /sync/_now', () => {
   const activity: SyncActivityWithActions = {
     createdAt: new Date(),
@@ -106,28 +137,8 @@ describe('post /sync/_now', () => {
     expect(content).toMatchObject({
       ...activity,
       createdAt: activity.createdAt.toISOString(),
-    });
-  });
-
-  it('should return active sync if possible', async () => {
-    expect.assertions(2);
-
-    vi.mocked(mockedSyncModel.start).mockResolvedValueOnce({
-      job: Promise.resolve(activity),
-      sync: activity,
-    });
-
-    const response = await server.inject({
-      method: 'POST',
-      url: '/sync/_now',
-    });
-
-    const { content } = deserializeSuccessResponse<SyncActivity>(response);
-
-    expect(response).toHaveProperty('statusCode', 200);
-    expect(content).toMatchObject({
-      ...activity,
-      createdAt: activity.createdAt.toISOString(),
+      startedAt: activity.startedAt?.toISOString(),
+      updatedAt: activity.updatedAt?.toISOString(),
     });
   });
 

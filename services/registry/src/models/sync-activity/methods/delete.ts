@@ -1,6 +1,10 @@
 import type { Prisma } from '@ezcounter/database';
 
+import { appLogger } from '~/lib/logger';
+
 import { doesSyncActivityExists } from './read';
+
+const logger = appLogger.child({ model: 'sync-activity', scope: 'models' });
 
 /**
  * Delete registered data host
@@ -23,6 +27,12 @@ export const deleteSyncActivity = (
       where: {
         id,
       },
+    });
+
+    logger.trace({
+      action: 'deleted',
+      id,
+      msg: 'Deleted sync activity',
     });
 
     return true;

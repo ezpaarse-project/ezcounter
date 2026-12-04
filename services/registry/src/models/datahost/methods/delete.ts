@@ -1,6 +1,10 @@
 import type { Prisma } from '@ezcounter/database';
 
+import { appLogger } from '~/lib/logger';
+
 import { doesDataHostExists } from './read';
+
+const logger = appLogger.child({ model: 'datahost', scope: 'models' });
 
 /**
  * Delete registered data host
@@ -21,6 +25,12 @@ export const deleteDataHost = (
 
     await tx.dataHost.delete({
       where: { id },
+    });
+
+    logger.trace({
+      action: 'deleted',
+      id,
+      msg: 'Deleted data host',
     });
 
     return true;

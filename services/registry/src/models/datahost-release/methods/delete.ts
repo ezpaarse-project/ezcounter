@@ -1,7 +1,11 @@
 import type { Prisma } from '@ezcounter/database';
 
+import { appLogger } from '~/lib/logger';
+
 import type { DataHostReleaseID } from '../dto';
 import { doesDataHostReleaseExists } from './read';
+
+const logger = appLogger.child({ model: 'datahost-release', scope: 'models' });
 
 /**
  * Delete registered release supported by data host
@@ -27,6 +31,12 @@ export const deleteDataHostRelease = (
           releaseId: id.releaseId,
         },
       },
+    });
+
+    logger.trace({
+      action: 'deleted',
+      id,
+      msg: 'Deleted data host release',
     });
 
     return true;

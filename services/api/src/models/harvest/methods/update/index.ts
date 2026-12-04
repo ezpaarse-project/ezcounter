@@ -248,7 +248,7 @@ export async function updateOneHarvestJob(
   });
 
   logger.trace({
-    action: 'Updated',
+    action: 'updated',
     id: target.id,
     msg: 'Updated harvest',
   });
@@ -291,7 +291,7 @@ export async function failManyHarvestJob(
   await buffer.flush();
 
   logger.trace({
-    action: 'Updated',
+    action: 'updated',
     count: items.length,
     msg: 'Updated multiple harvests',
   });

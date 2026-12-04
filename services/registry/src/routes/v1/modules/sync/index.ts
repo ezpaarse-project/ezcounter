@@ -1,6 +1,8 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { StatusCodes } from 'http-status-codes';
 
+import { z } from '@ezcounter/dto';
+
 import { SyncModel } from '~/models/sync';
 import { SyncActivityModel } from '~/models/sync-activity';
 import {
@@ -9,7 +11,9 @@ import {
 } from '~/models/sync-activity/dto';
 
 import { HTTPError } from '~/routes/v1/shared/errors';
+import { PaginationQuery } from '~/routes/v1/shared/query';
 import {
+  PaginationMeta,
   buildResponse,
   describeErrors,
   describeSuccess,
@@ -17,6 +21,42 @@ import {
 
 // Routes of the module
 export const routes: FastifyPluginAsyncZod = async (fastify) => {
+  fastify.route({
+    handler: async (request, reply) => {
+      const { count, order, page, sort } = request.query;
+
+      const [hosts, total] = await SyncActivityModel.$transaction(
+        (activities) =>
+          Promise.all([
+            activities.findAll({
+              orderBy: { [sort || 'createdAt']: order },
+              skip: count * (page - 1),
+              take: count > 0 ? count : undefined,
+            }),
+            activities.countAll(null),
+          ])
+      );
+
+      return buildResponse(reply, hosts, { count: hosts.length, page, total });
+    },
+    method: 'GET',
+    schema: {
+      querystring: z.object({
+        ...PaginationQuery.shape,
+      }),
+      response: {
+        ...describeErrors([StatusCodes.INTERNAL_SERVER_ERROR]),
+        [StatusCodes.OK]: describeSuccess(
+          z.array(SyncActivity),
+          PaginationMeta
+        ),
+      },
+      summary: 'Get sync activities',
+      tags: ['sync'],
+    },
+    url: '/',
+  });
+
   fastify.route({
     handler: async (request, reply) => {
       const active = await new SyncActivityModel().findActive();
@@ -75,5 +115,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
 
 // Router of the module (routes + sub-modules)
 export const router: FastifyPluginAsyncZod = async (fastify) => {
+  await fastify.registerModule('/:id', import('./_id'));
+
   await routes(fastify, {});
 };

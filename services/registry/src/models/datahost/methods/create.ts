@@ -1,11 +1,15 @@
 import type { Prisma } from '@ezcounter/database';
 
+import { appLogger } from '~/lib/logger';
+
 import {
   type CreateDataHost,
   type CreateDataHostChange,
   type DataHostRaw,
   queryDataHostRaw,
 } from '../dto';
+
+const logger = appLogger.child({ model: 'datahost', scope: 'models' });
 
 /**
  * Create data host
@@ -15,14 +19,23 @@ import {
  *
  * @returns The created data host
  */
-export const createDataHost = (
+export async function createDataHost(
   data: CreateDataHost,
   tx: Prisma.TransactionClient
-): Promise<DataHostRaw> =>
-  tx.dataHost.create({
+): Promise<DataHostRaw> {
+  const host = await tx.dataHost.create({
     ...queryDataHostRaw,
     data,
   });
+
+  logger.trace({
+    action: 'created',
+    id: host.id,
+    msg: 'Created data host',
+  });
+
+  return host;
+}
 
 /**
  * Create a change on a data host

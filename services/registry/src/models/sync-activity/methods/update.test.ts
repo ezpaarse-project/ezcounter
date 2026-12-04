@@ -6,7 +6,7 @@ import { dbClient } from '~/lib/prisma';
 
 import { updateSyncActivity } from './update';
 
-describe('update report of Data Host', () => {
+describe('update sync activity', () => {
   const activity: RegistrySyncActivity = {
     createdAt: new Date(),
     error: null,

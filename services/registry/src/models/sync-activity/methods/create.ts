@@ -4,7 +4,11 @@ import {
   type RegistrySyncHostAction,
 } from '@ezcounter/database';
 
+import { appLogger } from '~/lib/logger';
+
 import type { CreateSyncActivity, CreateSyncHostAction } from '../dto';
+
+const logger = appLogger.child({ model: 'sync-activity', scope: 'models' });
 
 /**
  * Create sync activity
@@ -14,16 +18,25 @@ import type { CreateSyncActivity, CreateSyncHostAction } from '../dto';
  *
  * @returns The created sync activity
  */
-export const createSyncActivity = (
+export async function createSyncActivity(
   data: CreateSyncActivity,
   tx: Prisma.TransactionClient
-): Promise<RegistrySyncActivity> =>
-  tx.registrySyncActivity.create({
+): Promise<RegistrySyncActivity> {
+  const activity = await tx.registrySyncActivity.create({
     data: {
       ...data,
       error: data.error ?? Prisma.DbNull,
     },
   });
+
+  logger.trace({
+    action: 'created',
+    id: activity.id,
+    msg: 'Created sync activity',
+  });
+
+  return activity;
+}
 
 /**
  * Create action of sync about host

@@ -1,6 +1,10 @@
 import type { DataHostRelease, Prisma } from '@ezcounter/database';
 
+import { appLogger } from '~/lib/logger';
+
 import type { DataHostReleaseID, DataHostReleaseRaw } from '../dto';
+
+const logger = appLogger.child({ model: 'datahost-release', scope: 'models' });
 
 /**
  * Update a release supported by a data host
@@ -10,11 +14,11 @@ import type { DataHostReleaseID, DataHostReleaseRaw } from '../dto';
  *
  * @returns The updated release
  */
-export const updateDataHostRelease = (
+export async function updateDataHostRelease(
   data: Partial<DataHostRelease> & DataHostReleaseID,
   tx: Prisma.TransactionClient
-): Promise<DataHostReleaseRaw> =>
-  tx.dataHostRelease.update({
+): Promise<DataHostReleaseRaw> {
+  const release = await tx.dataHostRelease.update({
     data: {
       ...data,
       params: data.params == null ? undefined : data.params,
@@ -33,6 +37,18 @@ export const updateDataHostRelease = (
     },
   });
 
+  logger.trace({
+    action: 'updated',
+    id: {
+      dataHostId: release.dataHostId,
+      releaseId: release.releaseId,
+    },
+    msg: 'Updated data host release',
+  });
+
+  return release;
+}
+
 /**
  * Mark a release as unsupported by the data host
  *
@@ -41,11 +57,11 @@ export const updateDataHostRelease = (
  *
  * @returns The updated release
  */
-export const unsupportDataHostRelease = (
+export async function unsupportDataHostRelease(
   id: DataHostReleaseID,
   tx: Prisma.TransactionClient
-): Promise<DataHostReleaseRaw> =>
-  tx.dataHostRelease.update({
+): Promise<DataHostReleaseRaw> {
+  const release = await tx.dataHostRelease.update({
     data: {
       supported: false,
     },
@@ -61,3 +77,12 @@ export const unsupportDataHostRelease = (
       },
     },
   });
+
+  logger.trace({
+    action: 'updated',
+    id,
+    msg: 'Updated data host release, is now unsupported',
+  });
+
+  return release;
+}

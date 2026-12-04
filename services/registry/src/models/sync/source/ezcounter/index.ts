@@ -57,24 +57,35 @@ export class EzCounterRemote extends RemoteModel implements ISyncRemote {
     let page = 1;
     const count = 100;
 
-    while (true) {
-      // oxlint-disable-next-line no-await-in-loop
-      const data = await this.$fetch<
-        SuccessResponseV1<unknown[], PaginationMetaV1>
-      >(route, {
-        query: {
-          count,
-          page,
-        },
+    try {
+      while (true) {
+        // oxlint-disable-next-line no-await-in-loop
+        const data = await this.$fetch<
+          SuccessResponseV1<unknown[], PaginationMetaV1>
+        >(route, {
+          query: {
+            count,
+            page,
+          },
+        });
+
+        yield* data.content;
+
+        if (data.meta.count < count) {
+          break;
+        }
+
+        page += 1;
+      }
+    } catch (error) {
+      logger.error({
+        err: error,
+        msg: 'Unable to fetch ezCOUNTER',
+        page,
+        route,
       });
 
-      yield* data.content;
-
-      if (data.meta.count < count) {
-        break;
-      }
-
-      page += 1;
+      throw error;
     }
   }
 

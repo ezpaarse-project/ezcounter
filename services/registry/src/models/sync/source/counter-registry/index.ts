@@ -29,6 +29,8 @@ type CounterRegistryRemoteConfig = {
 export class CounterRegistryRemote extends RemoteModel implements ISyncRemote {
   public publicURL: URL;
 
+  private timeout: number;
+
   constructor(config: CounterRegistryRemoteConfig) {
     const publicURL = new URL(config.baseURL);
 
@@ -40,6 +42,7 @@ export class CounterRegistryRemote extends RemoteModel implements ISyncRemote {
     });
 
     this.publicURL = publicURL;
+    this.timeout = config.timeout;
   }
 
   /**
@@ -48,26 +51,49 @@ export class CounterRegistryRemote extends RemoteModel implements ISyncRemote {
    * @yields A parsed platform
    */
   private async *fetchAllPlatforms(): AsyncGenerator<CounterPlatform> {
-    const response = await this.$fetch('/v1/platform', {
-      query: { format: 'json' },
-      responseType: 'stream',
+    let haveData = false;
+    const controller = new AbortController();
+    // Manual timeout to avoid issues with ofetch cancelling while we're processing data
+    AbortSignal.timeout(this.timeout).addEventListener('abort', () => {
+      if (!haveData) {
+        controller.abort('Cannot get data from remote in timeout');
+      }
     });
 
-    const stream = chain([response, jsonStreamArray.withParser()]);
+    try {
+      const response = await this.$fetch('/v1/platform', {
+        query: { format: 'json' },
+        responseType: 'stream',
+        signal: controller.signal,
+        timeout: 0,
+      });
 
-    for await (const { key: index, value: item } of stream) {
-      const { data, error } = CounterPlatform.safeParse(item);
-      if (!data) {
-        logger.warn({
-          err: error,
-          msg: 'Unable to parse platform from official registry',
-          platformIndex: index,
-        });
-        // oxlint-disable-next-line no-continue
-        continue;
+      const stream = chain([response, jsonStreamArray.withParser()]);
+
+      for await (const { key: index, value: item } of stream) {
+        // Host sent data, prevent timeout
+        haveData = true;
+
+        const { data, error } = CounterPlatform.safeParse(item);
+        if (!data) {
+          logger.warn({
+            err: error,
+            msg: 'Unable to parse platform from official registry',
+            platformIndex: index,
+          });
+          // oxlint-disable-next-line no-continue
+          continue;
+        }
+
+        yield data;
       }
+    } catch (error) {
+      logger.error({
+        err: error,
+        msg: 'Unable to get platforms from official registry',
+      });
 
-      yield data;
+      throw error;
     }
   }
 
@@ -79,19 +105,29 @@ export class CounterRegistryRemote extends RemoteModel implements ISyncRemote {
    * @returns The parsed service
    */
   private async fetchService(url: string): Promise<CounterService | null> {
-    const item = await this.$fetch(url);
+    try {
+      const item = await this.$fetch(url);
 
-    const { data, error } = CounterService.safeParse(item);
-    if (!data) {
-      logger.warn({
+      const { data, error } = CounterService.safeParse(item);
+      if (!data) {
+        logger.warn({
+          err: error,
+          msg: 'Unable to parse service from official registry',
+          url,
+        });
+        return null;
+      }
+
+      return data;
+    } catch (error) {
+      logger.error({
         err: error,
-        msg: 'Unable to parse service from official registry',
+        msg: 'Unable to get service from official registry',
         url,
       });
-      return null;
-    }
 
-    return data;
+      throw error;
+    }
   }
 
   /**
