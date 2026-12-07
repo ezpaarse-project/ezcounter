@@ -49,6 +49,7 @@ export * from '../.prisma/client';
  * @returns The DB client
  */
 export function setupDB(logger: Logger, config: DatabaseConfig): PrismaClient {
+  // TODO: Support cluster - cf. elastic config
   const url = new URL(config.url);
   url.username = config.username;
   url.password = config.password;

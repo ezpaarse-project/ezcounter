@@ -44,6 +44,7 @@ export function setupRabbitMQ(
   logger: Logger,
   config: RabbitMqConfig
 ): Connection {
+  // TODO: Support cluster - cf. elastic config
   const url = new URL(config.url);
   url.username = config.username;
   url.password = config.password;

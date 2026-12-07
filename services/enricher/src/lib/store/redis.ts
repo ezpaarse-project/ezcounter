@@ -60,14 +60,15 @@ async function testConnection(
  * @returns Redis connection
  */
 function createRedisClient(namespace: string): RedisClientType {
+  // TODO: Support cluster - cf. elastic config
   const client = createClient({
-    password: config.password,
+    password: config.password || undefined,
     url: config.url,
-    username: config.username,
+    username: config.username || undefined,
   });
 
   client.on('error', (error) => {
-    logger.error({ err: error, msg: 'Redis client error', namespace });
+    logger.error({ config, err: error, msg: 'Redis client error', namespace });
   });
 
   void testConnection(client, namespace);
