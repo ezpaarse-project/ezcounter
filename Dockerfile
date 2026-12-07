@@ -63,9 +63,7 @@ RUN pnpm deploy --filter ezcounter-api --prod /usr/build/api
 WORKDIR /usr/build/api
 
 # Prepare for final stage
-RUN mkdir ./out && \
-    cp -r ./node_modules ./package.json ./dist ./out && \
-    mv ./out/dist/config ./out/config
+RUN cp -r ./node_modules ./package.json ./dist
 
 # ---
 # Final image to run API service
@@ -75,7 +73,7 @@ ENV NODE_ENV=production
 WORKDIR /usr/build/api
 
 # Grab dependencies and bundled files
-COPY --from=api-builder /usr/build/api/out .
+COPY --from=api-builder /usr/build/api/dist .
 
 HEALTHCHECK --interval=1m --timeout=10s --retries=5 --start-period=20s \
   CMD wget -Y off --no-verbose --tries=1 --spider http://localhost:8080/health/probes/liveness || exit 1
@@ -98,9 +96,7 @@ RUN pnpm deploy --filter ezcounter-enricher --prod /usr/build/enricher
 WORKDIR /usr/build/enricher
 
 # Prepare for final stage
-RUN mkdir ./out && \
-    cp -r ./node_modules ./package.json ./dist ./out && \
-    mv ./out/dist/config ./out/config
+RUN cp -r ./node_modules ./package.json ./dist
 
 # ---
 # Final image to run Enricher service
@@ -110,7 +106,7 @@ ENV NODE_ENV=production \
     NODE_USE_ENV_PROXY=1
 WORKDIR /usr/build/enricher
 
-COPY --from=enricher-builder /usr/build/enricher/out .
+COPY --from=enricher-builder /usr/build/enricher/dist .
 
 HEALTHCHECK --interval=1m --timeout=10s --retries=5 --start-period=20s \
   CMD wget -Y off --no-verbose --tries=1 --spider http://localhost:8080/health/probes/liveness || exit 1
@@ -133,9 +129,7 @@ RUN pnpm deploy --filter ezcounter-harvester --prod /usr/build/harvester
 WORKDIR /usr/build/harvester
 
 # Prepare for final stage
-RUN mkdir ./out && \
-    cp -r ./node_modules ./package.json ./dist ./out && \
-    mv ./out/dist/config ./out/config
+RUN cp -r ./node_modules ./package.json ./dist
 
 # ---
 # Final image to run Harvester service
@@ -145,7 +139,7 @@ ENV NODE_ENV=production \
     NODE_USE_ENV_PROXY=1
 WORKDIR /usr/build/harvester
 
-COPY --from=harvester-builder /usr/build/harvester/out .
+COPY --from=harvester-builder /usr/build/harvester/dist .
 
 HEALTHCHECK --interval=1m --timeout=10s --retries=5 --start-period=20s \
   CMD wget -Y off --no-verbose --tries=1 --spider http://localhost:8080/health/probes/liveness || exit 1
@@ -168,9 +162,7 @@ RUN pnpm deploy --filter ezcounter-registry --prod /usr/build/registry
 WORKDIR /usr/build/registry
 
 # Prepare for final stage
-RUN mkdir ./out && \
-    cp -r ./node_modules ./package.json ./dist ./out && \
-    mv ./out/dist/config ./out/config
+RUN cp -r ./node_modules ./package.json ./dist
 
 # ---
 # Final image to run Registry service
@@ -180,7 +172,7 @@ ENV NODE_ENV=production \
     NODE_USE_ENV_PROXY=1
 WORKDIR /usr/build/registry
 
-COPY --from=registry-builder /usr/build/registry/out .
+COPY --from=registry-builder /usr/build/registry/dist .
 
 HEALTHCHECK --interval=1m --timeout=10s --retries=5 --start-period=20s \
   CMD wget -Y off --no-verbose --tries=1 --spider http://localhost:8080/health/probes/liveness || exit 1
@@ -200,10 +192,10 @@ WORKDIR /usr/build
 
 RUN npm install -g pm2@^7.1.0
 
-COPY --from=api-builder /usr/build/api/out ./api
-COPY --from=enricher-builder /usr/build/enricher/out ./enricher
-COPY --from=harvester-builder /usr/build/harvester/out ./harvester
-COPY --from=registry-builder /usr/build/registry/out ./registry
+COPY --from=api-builder /usr/build/api/dist ./api
+COPY --from=enricher-builder /usr/build/enricher/dist ./enricher
+COPY --from=harvester-builder /usr/build/harvester/dist ./harvester
+COPY --from=registry-builder /usr/build/registry/dist ./registry
 
 COPY ./services/ecosystem.config.js .
 
