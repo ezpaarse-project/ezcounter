@@ -76,7 +76,7 @@ WORKDIR /usr/build/api
 COPY --from=api-builder /usr/build/api/dist .
 
 HEALTHCHECK --interval=1m --timeout=10s --retries=5 --start-period=20s \
-  CMD wget -Y off --no-verbose --tries=1 --spider http://localhost:8080/health/probes/liveness || exit 1
+  CMD wget -Y off --no-verbose --tries=1 --spider http://localhost:8080/api/health/probes/liveness || exit 1
 
 CMD [ "node", "--enable-source-maps", "dist/app.mjs" ]
 
@@ -175,7 +175,7 @@ WORKDIR /usr/build/registry
 COPY --from=registry-builder /usr/build/registry/dist .
 
 HEALTHCHECK --interval=1m --timeout=10s --retries=5 --start-period=20s \
-  CMD wget -Y off --no-verbose --tries=1 --spider http://localhost:8080/health/probes/liveness || exit 1
+  CMD wget -Y off --no-verbose --tries=1 --spider http://localhost:8080/api/health/probes/liveness || exit 1
 
 CMD [ "node", "--enable-source-maps", "dist/app.mjs" ]
 
