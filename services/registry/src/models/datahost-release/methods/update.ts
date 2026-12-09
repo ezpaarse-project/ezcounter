@@ -22,7 +22,6 @@ export async function updateDataHostRelease(
     data: {
       ...data,
       params: data.params == null ? undefined : data.params,
-      requiredAuth: data.requiredAuth == null ? undefined : data.requiredAuth,
     },
     include: {
       changes: {

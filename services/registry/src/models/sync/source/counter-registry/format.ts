@@ -87,7 +87,9 @@ function isReleaseSupported(release: string): release is '5' | '5.1' {
  * @returns If ezCOUNTER-compliant
  */
 const isServiceCompliant = (service: CounterService): boolean =>
-  service.last_audit?.audit_status === 'Currently valid audit';
+  ['Currently valid audit', 'Audit expired'].includes(
+    service.last_audit?.audit_status ?? ''
+  );
 
 /**
  * Format a COUNTER Registry "platform".reports to a ezCOUNTER "DataHostReport"
@@ -151,14 +153,24 @@ export function formatServiceToRelease(
     dataHostId: platform.id,
     params,
     releaseId: service.counter_release,
-    requiredAuth: {
-      api_key: service.api_key_required,
-      customer_id: true,
-      requestor_id: service.requestor_id_required,
-    },
     supported: true,
   };
 }
+
+/**
+ * Format required auth from multiple COUNTER Registry "sushi-service"
+ *
+ * @param services The services
+ *
+ * @returns The data needed to properly auth
+ */
+export const formatRequiredAuth = (
+  services: CounterService[]
+): DataHostSync['requiredAuth'] => ({
+  api_key: services.every((service) => service.api_key_required),
+  customer_id: true,
+  requestor_id: services.every((service) => service.requestor_id_required),
+});
 
 /**
  * Format a COUNTER Registry "platform" to a ezCOUNTER "DataHost"
@@ -173,10 +185,13 @@ export const formatPlatformToHost = (
   availableReleases: DataHostReleaseSync[] = []
 ): DataHostSync => ({
   availableReleases,
+  enabled: availableReleases.length > 0,
   id: platform.id,
   name: platform.abbrev
     ? `${platform.name} (${platform.abbrev})`
     : platform.name,
+  // Required Auth will be resolved later
+  requiredAuth: {},
   // Source URL will be resolved later
   sourceURL: '',
 });

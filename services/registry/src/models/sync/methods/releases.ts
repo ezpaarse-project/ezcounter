@@ -60,7 +60,6 @@ const updateDiff = (
     params: {},
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM-dd',
-    requiredAuth: {},
     supported: true,
     ...input,
   } satisfies Target);

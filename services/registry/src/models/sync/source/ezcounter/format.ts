@@ -45,7 +45,6 @@ export const formatRelease = (
   paramsSeparator: release.paramsSeparator,
   periodFormat: release.periodFormat,
   releaseId: release.releaseId,
-  requiredAuth: release.requiredAuth,
   supported: release.supported,
 });
 
@@ -62,9 +61,11 @@ export const formatHost = (
   availableReleases: DataHostReleaseSync[] = []
 ): DataHostSync => ({
   availableReleases,
+  enabled: host.enabled,
   id: host.id,
   name: host.name,
   params: host.params,
+  requiredAuth: host.requiredAuth,
   // Source URL will be resolved later
   sourceURL: '',
 });

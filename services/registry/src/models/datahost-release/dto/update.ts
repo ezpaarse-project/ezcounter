@@ -19,7 +19,6 @@ export const UpdateDataHostRelease = DataHostRelease
     params: true,
     paramsSeparator: true,
     periodFormat: true,
-    requiredAuth: true,
     supported: true,
   });
 

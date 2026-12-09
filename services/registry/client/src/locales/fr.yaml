@@ -1,5 +1,5 @@
 app:
-  name: ezCOUNTER Registre
+  name: ezCOUNTER Référentiel
   loading: Chargement...
 
   rules:
@@ -41,6 +41,17 @@ datahosts:
     fields:
       name:
         label: Nom
+      enabled:
+        label: Le moissonnage est possible
+      requiredAuth:
+        label: Paramètres d'authentification requis
+        fields:
+          customer_id:
+            label: Le Customer ID est requis
+          requestor_id:
+            label: Le Requestor ID est requis
+          api_key:
+            label: La clé d'API est requise
       params:
         label: Paramètres avancés
         description: Si les requêtes vers le point d'accès nécessitent des paramètres supplémentaires dans la querystring, saisissez-les ci-dessous.
@@ -92,7 +103,21 @@ datahosts:
           label: Déréférencer
 
   card:
-    # fields:
+    fields:
+      enabled:
+        label: Moissonnage actif
+        states:
+          true: Oui
+          false: Non
+      requiredAuth:
+        label: Paramètres d'authentification
+        fields:
+          customer_id:
+            label: Le Customer ID est requis
+          requestor_id:
+            label: Le Requestor ID est requis
+          api_key:
+            label: La clé d'API est requise
     actions:
       update:
         label: Mettre à jour les informations du point d'accès
@@ -113,15 +138,6 @@ datahost-releases:
       compliant:
         label: Version conforme COUNTER
         description: Ceci signifie que ce point d'accès a été audité et que les moissons réussissent généralement
-      requiredAuth:
-        label: Paramètres d'authentification requis
-        fields:
-          customer_id:
-            label: Le Customer ID est requis
-          requestor_id:
-            label: Le Requestor ID est requis
-          api_key:
-            label: La clé d'API est requise
       availableSince:
         label: Premier mois disponible
         description: Les demandes de moissonnage précédant ce mois seront effectués via la précédente version de COUNTER. Si aucune autre version est disponible la requête sera rejetée.
@@ -195,15 +211,6 @@ datahost-releases:
         states:
           true: Conforme
           false: Non conforme
-      requiredAuth:
-        label: Paramètres d'authentification
-        fields:
-          customer_id:
-            label: Le Customer ID est requis
-          requestor_id:
-            label: Le Requestor ID est requis
-          api_key:
-            label: La clé d'API est requise
       periodFormat:
         label: Format de période
       paramsSeparator:

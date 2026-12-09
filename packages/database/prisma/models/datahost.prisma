@@ -4,11 +4,15 @@ model DataHost {
   id String @id @default(cuid(2))
 
   /// Name of the host
-  name      String
+  name         String
   /// URL to redirect user to host in source, `null` if local
-  sourceURL String?
+  sourceURL    String?
+  /// Is harvesting host is allowed
+  enabled      Boolean @default(true)
+  /// Auth parameters required to harvest properly
+  requiredAuth Json    @default("{ \"api_key\": false, \"customer_id\": false, \"requestor_id\": false }")
   /// Additional params of the host
-  params    Json    @default("{}")
+  params       Json    @default("{}")
 
   /// When the data host was created (or seen for the first time)
   createdAt DateTime  @default(now())
@@ -21,9 +25,8 @@ model DataHost {
   changes           DataHostChange[]
   /// The jobs that harvested data host
   harvestJobs       HarvestJob[]
-
   // Actions done by sync
-  actions RegistrySyncHostAction[]
+  actions           RegistrySyncHostAction[]
 }
 
 /// Modification to apply to source data host

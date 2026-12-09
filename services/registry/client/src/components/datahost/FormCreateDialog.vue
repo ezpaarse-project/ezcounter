@@ -25,8 +25,13 @@
   }>();
 
   const initHost = (): CreateDataHost => ({
+    enabled: true,
     name: '',
     params: {},
+    requiredAuth: {
+      // Customer ID is required per spec, but allow edition
+      customer_id: true,
+    },
   });
 
   const initReleases = (): CreateDataHostRelease[] =>
@@ -34,10 +39,6 @@
       baseURL: '',
       dataHostId: '',
       releaseId: release,
-      requiredAuth: {
-        // Customer ID is required per spec, but allow edition
-        customer_id: true,
-      },
       supported: index === 0,
     }));
 

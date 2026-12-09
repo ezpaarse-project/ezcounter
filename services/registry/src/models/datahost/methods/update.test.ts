@@ -9,9 +9,14 @@ import { unlinkDataHost, updateDataHost } from './update';
 describe('update Data Host', () => {
   const dataHost: DataHost = {
     createdAt: new Date(),
+    enabled: true,
     id: 'id',
     name: '',
     params: {},
+    requiredAuth: {
+      customer_id: true,
+      requestor_id: true,
+    },
     sourceURL: null,
     updatedAt: null,
   };
@@ -52,9 +57,14 @@ describe('update Data Host', () => {
 describe('make Data Host local', () => {
   const dataHost: DataHost = {
     createdAt: new Date(),
+    enabled: true,
     id: 'new-id',
     name: '',
     params: {},
+    requiredAuth: {
+      customer_id: true,
+      requestor_id: true,
+    },
     sourceURL: 'https://example-counter.localhost/id',
     updatedAt: null,
   };

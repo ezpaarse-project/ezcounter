@@ -6,7 +6,6 @@
     mdiCheckDecagram,
     mdiCheckDecagramOutline,
     mdiCursorText,
-    mdiLock,
     mdiTools,
   } from '@mdi/js';
   import { formatDate } from 'date-fns';
@@ -33,9 +32,6 @@
   const release = defineModel<CreateDataHostRelease | UpdateDataHostRelease>({
     required: true,
   });
-
-  // Internal ref for required auth params
-  const requiredAuth = ref({ ...release.value.requiredAuth });
 
   /**
    * Validation rules
@@ -77,15 +73,6 @@
    */
   const periodExample = computed(() =>
     formatDate(new Date(), release.value.periodFormat ?? 'yyyy-MM-dd')
-  );
-
-  // Sync required auth params
-  watch(
-    requiredAuth,
-    (val) => {
-      release.value.requiredAuth = val;
-    },
-    { deep: true }
   );
 </script>
 
@@ -135,55 +122,6 @@
             color="primary"
             persistent-hint
           />
-        </v-col>
-
-        <v-col cols="12">
-          <FormSection
-            :title="t('datahost-releases.form.fields.requiredAuth.label')"
-            :icon="mdiLock"
-            :model-value="true"
-          >
-            <v-row>
-              <v-col cols="12" sm="6">
-                <v-checkbox
-                  v-model="requiredAuth.customer_id"
-                  :label="
-                    t(
-                      'datahost-releases.form.fields.requiredAuth.fields.customer_id.label'
-                    )
-                  "
-                  density="compact"
-                  hide-details
-                />
-              </v-col>
-
-              <v-col cols="12" sm="6">
-                <v-checkbox
-                  v-model="requiredAuth.requestor_id"
-                  :label="
-                    t(
-                      'datahost-releases.form.fields.requiredAuth.fields.requestor_id.label'
-                    )
-                  "
-                  density="compact"
-                  hide-details
-                />
-              </v-col>
-
-              <v-col cols="12" sm="6">
-                <v-checkbox
-                  v-model="requiredAuth.api_key"
-                  :label="
-                    t(
-                      'datahost-releases.form.fields.requiredAuth.fields.api_key.label'
-                    )
-                  "
-                  density="compact"
-                  hide-details
-                />
-              </v-col>
-            </v-row>
-          </FormSection>
         </v-col>
 
         <v-col cols="12" sm="6">

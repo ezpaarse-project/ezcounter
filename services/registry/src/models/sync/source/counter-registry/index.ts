@@ -3,7 +3,7 @@ import { chainUnchecked as chain } from 'stream-chain';
 import { appLogger } from '~/lib/logger';
 import { jsonStreamArray } from '~/lib/stream/json';
 
-import type { DataHostSync } from '~/models/sync/dto';
+import type { DataHostReleaseSync, DataHostSync } from '~/models/sync/dto';
 import { RemoteModel } from '~/models/remote-model';
 
 import type { ISyncRemote } from '../types';
@@ -11,6 +11,7 @@ import { CounterPlatform, CounterService } from './dto';
 import {
   formatPlatformToHost,
   formatReport,
+  formatRequiredAuth,
   formatServiceToRelease,
 } from './format';
 
@@ -137,36 +138,47 @@ export class CounterRegistryRemote extends RemoteModel implements ISyncRemote {
    */
   async *fetchHostSyncData(): AsyncGenerator<DataHostSync> {
     for await (const platform of this.fetchAllPlatforms()) {
+      // Format reports
       const reports = platform.reports
         .map((report) => formatReport(report, platform.id))
         // oxlint-disable-next-line no-implicit-coercion
         .filter((report) => !!report);
 
-      const releases = await Promise.all(
+      const services: CounterService[] = [];
+      const releases: DataHostReleaseSync[] = [];
+
+      // Resolve COUNTER services and DataHost releases
+      await Promise.all(
         platform.sushi_services.map(async (link) => {
+          // Get services from platform
           const service = await this.fetchService(link.url);
           if (!service) {
-            return null;
+            return;
           }
 
-          return formatServiceToRelease(
+          // Format release
+          const release = formatServiceToRelease(
             service,
             platform,
             reports.filter(
-              ({ releaseId: release }) => release === link.counter_release
+              ({ releaseId }) => releaseId === service.counter_release
             )
           );
+
+          if (!release) {
+            return;
+          }
+
+          services.push(service);
+          releases.push(release);
         })
       );
 
-      yield {
-        ...formatPlatformToHost(
-          platform,
-          // oxlint-disable-next-line no-implicit-coercion - Type guard
-          releases.filter((release) => !!release)
-        ),
-        sourceURL: new URL(`/platform/${platform.id}`, this.publicURL).href,
-      };
+      // Format host
+      const host = formatPlatformToHost(platform, releases);
+      host.sourceURL = new URL(`/platform/${platform.id}`, this.publicURL).href;
+      host.requiredAuth = formatRequiredAuth(services);
+      yield host;
     }
   }
 }

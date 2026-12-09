@@ -47,6 +47,7 @@ export async function resolveContextPerHostname(
 
   const items = resolved
     .filter((result) => result.status === 'fulfilled')
+    .filter(({ value }) => value.dataHost.enabled)
     .map(({ value }) => value);
 
   return Map.groupBy(

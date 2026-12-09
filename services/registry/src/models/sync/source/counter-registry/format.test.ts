@@ -8,6 +8,7 @@ import type {
 import {
   formatPlatformToHost,
   formatReport,
+  formatRequiredAuth,
   formatServiceToRelease,
 } from './format';
 
@@ -49,13 +50,58 @@ describe('format registry platform', () => {
   });
 });
 
+describe('format service required auth', () => {
+  const services: CounterService[] = [
+    {
+      api_key_required: true,
+      counter_release: '5.1',
+      last_audit: { audit_status: 'Currently valid audit' },
+      platform_attr_required: false,
+      platform_specific_info: '',
+      requestor_id_required: true,
+      url: 'https://api.taylorandfrancis.com/v2/counterreports/r51',
+    },
+    {
+      api_key_required: false,
+      counter_release: '5',
+      last_audit: { audit_status: 'Audit expired' },
+      platform_attr_required: true,
+      platform_specific_info: '',
+      requestor_id_required: true,
+      url: 'https://api.taylorandfrancis.com/v2/counterreports/r51',
+    },
+  ];
+
+  it('should mark mandatory per spec as required', () => {
+    expect.assertions(1);
+
+    const requiredAuth = formatRequiredAuth(services);
+
+    expect(requiredAuth).toHaveProperty('customer_id', true);
+  });
+
+  it('should mark fields present in every release as required', () => {
+    expect.assertions(1);
+
+    const requiredAuth = formatRequiredAuth(services);
+
+    expect(requiredAuth).toHaveProperty('requestor_id', true);
+  });
+
+  it('should mark fields absent in at least one release as not required', () => {
+    expect.assertions(1);
+
+    const requiredAuth = formatRequiredAuth(services);
+
+    expect(requiredAuth).toHaveProperty('api_key', false);
+  });
+});
+
 describe('format registry service', () => {
   const service: CounterService = {
     api_key_required: false,
     counter_release: '5.1',
-    last_audit: {
-      audit_status: 'Currently valid audit',
-    },
+    last_audit: { audit_status: 'Currently valid audit' },
     platform_attr_required: false,
     platform_specific_info: '',
     requestor_id_required: true,
@@ -63,7 +109,7 @@ describe('format registry service', () => {
   };
 
   it('should match source', () => {
-    expect.assertions(5);
+    expect.assertions(3);
 
     const release = formatServiceToRelease(service, platform);
 
@@ -73,8 +119,6 @@ describe('format registry service', () => {
       'baseURL',
       'https://api.taylorandfrancis.com/v2/counterreports/r51'
     );
-    expect(release).toHaveProperty('requiredAuth.api_key', false);
-    expect(release).toHaveProperty('requiredAuth.requestor_id', true);
   });
 
   it('should mark release as supported', () => {
@@ -175,20 +219,18 @@ describe('format registry service', () => {
       expect(release).toHaveProperty('compliant', true);
     });
 
-    it('should be NOT compliant if audit is expired', () => {
+    it('should be compliant if audit is expired', () => {
       expect.assertions(1);
 
       const release = formatServiceToRelease(
         {
           ...service,
-          last_audit: {
-            audit_status: 'Audit expired',
-          },
+          last_audit: { audit_status: 'Audit expired' },
         },
         platform
       );
 
-      expect(release).toHaveProperty('compliant', false);
+      expect(release).toHaveProperty('compliant', true);
     });
 
     it('should be NOT compliant if audit is in progress', () => {
@@ -197,9 +239,7 @@ describe('format registry service', () => {
       const release = formatServiceToRelease(
         {
           ...service,
-          last_audit: {
-            audit_status: 'Audit in progress',
-          },
+          last_audit: { audit_status: 'Audit in progress' },
         },
         platform
       );
@@ -213,9 +253,7 @@ describe('format registry service', () => {
       const release = formatServiceToRelease(
         {
           ...service,
-          last_audit: {
-            audit_status: 'Audit failed',
-          },
+          last_audit: { audit_status: 'Audit failed' },
         },
         platform
       );

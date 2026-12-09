@@ -14,14 +14,12 @@ describe('apply changes on a report', () => {
     compliant: false,
     createdAt: new Date(),
     dataHostId: 'id',
-    params: {},
+    params: {
+      foo: 'bar',
+    },
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
     releaseId: '5.1',
-    requiredAuth: {
-      customer_id: true,
-      requestor_id: true,
-    },
     supported: true,
     updatedAt: null,
   };
@@ -37,13 +35,13 @@ describe('apply changes on a report', () => {
         type: 'changed',
       },
       {
-        key: 'requiredAuth.api_key',
-        newValue: { key: 'requiredAuth.api_key', value: true },
+        key: 'params.test',
+        newValue: { key: 'params.test', value: true },
         type: 'added',
       },
       {
-        key: 'requiredAuth.requestor_id',
-        oldValue: { key: 'requiredAuth.requestor_id', value: true },
+        key: 'params.foo',
+        oldValue: { key: 'params.foo', value: 'bar' },
         type: 'removed',
       },
     ],
@@ -69,14 +67,14 @@ describe('apply changes on a report', () => {
     expect(output).toHaveProperty('supported', false);
   });
 
-  it('should update the requiredAuth property', () => {
+  it('should update the params property', () => {
     expect.assertions(2);
 
     const input = { ...report, changes: [change] };
     const output = applyDataHostReleaseChanges(input);
 
-    expect(output).toHaveProperty('requiredAuth.api_key', true);
-    expect(output).not.toHaveProperty('requiredAuth.requestor_id');
+    expect(output).toHaveProperty('params.test', true);
+    expect(output).not.toHaveProperty('params.foo');
   });
 
   it('should add the ids of changes', () => {

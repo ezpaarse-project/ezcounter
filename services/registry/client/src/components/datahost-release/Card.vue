@@ -41,10 +41,6 @@
       value: 'compliant',
     },
     {
-      label: t('datahost-releases.card.fields.requiredAuth.label'),
-      value: 'requiredAuth',
-    },
-    {
       label: t('datahost-releases.card.fields.periodFormat.label'),
       value: 'periodFormat',
     },
@@ -115,18 +111,6 @@
             :icon="mdiCheckDecagram"
             color="green"
           />
-        </template>
-
-        <template #[`value.requiredAuth`]="{ value }">
-          <template v-for="(isRequired, key) in value">
-            <div v-if="isRequired === true" :key="key">
-              {{
-                t(
-                  `datahost-releases.card.fields.requiredAuth.fields.${key}.label`
-                )
-              }}
-            </div>
-          </template>
         </template>
 
         <template #[`value.periodFormat`]="{ value }">

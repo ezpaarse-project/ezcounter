@@ -9,9 +9,14 @@ import { createDataHost, createDataHostChange } from './create';
 describe('create Data Host', () => {
   const dataHost: DataHost = {
     createdAt: new Date(),
+    enabled: true,
     id: 'id',
     name: '',
     params: {},
+    requiredAuth: {
+      customer_id: true,
+      requestor_id: true,
+    },
     sourceURL: null,
     updatedAt: null,
   };

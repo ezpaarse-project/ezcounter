@@ -59,18 +59,6 @@ export const DataHostReleaseDiffEntry = z.union([
     diff.describe('paramsSeparator', DataHostRelease.shape['paramsSeparator']),
     diff.describe('periodFormat', DataHostRelease.shape['periodFormat']),
     diff.describe('supported', DataHostRelease.shape['supported']),
-    diff.describe(
-      'requiredAuth.api_key',
-      DataHostRelease.shape['requiredAuth'].shape['api_key']
-    ),
-    diff.describe(
-      'requiredAuth.customer_id',
-      DataHostRelease.shape['requiredAuth'].shape['customer_id']
-    ),
-    diff.describe(
-      'requiredAuth.requestor_id',
-      DataHostRelease.shape['requiredAuth'].shape['requestor_id']
-    ),
   ]),
   diff.describeNested('params', HarvestCatchAllParams),
 ]);

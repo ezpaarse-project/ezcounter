@@ -15,6 +15,8 @@ export const DataHost = z.object({
 
   createdAt: z.coerce.date().describe('Creation date'),
 
+  enabled: z.boolean().describe('Is harvesting host is allowed'),
+
   id: z.string().describe('ID of the host'),
 
   name: z.string().describe('Name of the host'),
@@ -22,6 +24,14 @@ export const DataHost = z.object({
   params: HarvestAdditionalParams.describe(
     'Additional params to use when requesting host'
   ),
+
+  requiredAuth: z
+    .object({
+      api_key: z.boolean().optional(),
+      customer_id: z.boolean().optional(),
+      requestor_id: z.boolean().optional(),
+    })
+    .describe('Auth parameters required to harvest properly'),
 
   sourceURL: z
     .url()

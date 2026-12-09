@@ -6,11 +6,9 @@ model DataHostRelease {
   releaseId  String
 
   /// URL to access data host
-  baseURL      String
+  baseURL   String
   /// Whether the release is actually fully COUNTER compliant
-  compliant    Boolean @default(false)
-  /// Auth parameters required to harvest properly
-  requiredAuth Json    @default("{ \"api_key\": false, \"customer_id\": false, \"requestor_id\": false }")
+  compliant Boolean @default(false)
 
   /// Is the release supported
   supported       Boolean @default(true)

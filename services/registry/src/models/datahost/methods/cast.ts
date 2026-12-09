@@ -45,7 +45,8 @@ export function applyDataHostChanges(host: DataHostRaw): DataHost {
   target._availableReleaseIds = host.availableReleases
     .map((release) => applyDataHostReleaseChanges(release))
     .filter(({ supported }) => supported)
-    .map(({ releaseId }) => releaseId);
+    .map(({ releaseId }) => releaseId)
+    .toSorted();
 
   return target;
 }

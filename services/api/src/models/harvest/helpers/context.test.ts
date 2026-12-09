@@ -37,9 +37,11 @@ describe('resolve context of Harvest Request', () => {
     _appliedChanges: [],
     _availableReleaseIds: ['5.1'],
     createdAt: new Date(),
+    enabled: true,
     id: 'my-counter-datahost',
     name: 'COUNTER Data Host',
     params: {},
+    requiredAuth: {},
     sourceURL: null,
     updatedAt: null,
   });
@@ -56,7 +58,6 @@ describe('resolve context of Harvest Request', () => {
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM-dd',
     releaseId: '5.1',
-    requiredAuth: {},
     supported: true,
     updatedAt: null,
   });
@@ -65,6 +66,13 @@ describe('resolve context of Harvest Request', () => {
     expect.assertions(2);
 
     const request = getRequest();
+    const dataHost = getDataHost();
+    const release = getRelease();
+
+    vi.mocked(mockedRegistryModel.findOneHost).mockResolvedValueOnce(dataHost);
+    vi.mocked(mockedRegistryModel.findOneRelease).mockResolvedValueOnce(
+      release
+    );
 
     await resolveContextPerHostname([request]);
 
@@ -91,7 +99,7 @@ describe('resolve context of Harvest Request', () => {
     expect(result.size).toBe(0);
   });
 
-  it('should skip if release is unknown', async () => {
+  it('should skip if host is disabled', async () => {
     expect.assertions(1);
 
     const request = getRequest();
@@ -100,6 +108,24 @@ describe('resolve context of Harvest Request', () => {
     vi.mocked(mockedRegistryModel.findOneHost).mockResolvedValueOnce(dataHost);
     vi.mocked(mockedRegistryModel.findOneRelease).mockRejectedValueOnce(
       new Error('Release not found')
+    );
+
+    const result = await resolveContextPerHostname([request]);
+
+    expect(result.size).toBe(0);
+  });
+
+  it('should skip if release is unknown', async () => {
+    expect.assertions(1);
+
+    const request = getRequest();
+    const dataHost = getDataHost();
+    dataHost.enabled = false;
+    const release = getRelease();
+
+    vi.mocked(mockedRegistryModel.findOneHost).mockResolvedValueOnce(dataHost);
+    vi.mocked(mockedRegistryModel.findOneRelease).mockResolvedValueOnce(
+      release
     );
 
     const result = await resolveContextPerHostname([request]);

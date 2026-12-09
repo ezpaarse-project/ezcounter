@@ -26,9 +26,11 @@
   }>();
 
   const initHost = (host?: DataHost): CreateDataHost | UpdateDataHost => ({
+    enabled: host?.enabled ?? true,
     id: host?.id,
     name: host?.name ?? '',
     params: host?.params ?? {},
+    requiredAuth: host?.requiredAuth ?? {},
   });
 
   const { mutateAsync: createAsync, isLoading: isCreateLoading } =

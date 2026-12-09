@@ -60,25 +60,40 @@ describe('scroll through data hosts', () => {
     const mockHosts: DataHost[] = [
       {
         createdAt: new Date(),
+        enabled: true,
         id: '1',
         name: 'Host 1',
         params: {},
+        requiredAuth: {
+          customer_id: true,
+          requestor_id: true,
+        },
         sourceURL: null,
         updatedAt: null,
       },
       {
         createdAt: new Date(),
+        enabled: true,
         id: '2',
         name: 'Host 2',
         params: {},
+        requiredAuth: {
+          customer_id: true,
+          requestor_id: true,
+        },
         sourceURL: null,
         updatedAt: null,
       },
       {
         createdAt: new Date(),
+        enabled: true,
         id: '3',
         name: 'Host 3',
         params: {},
+        requiredAuth: {
+          customer_id: true,
+          requestor_id: true,
+        },
         sourceURL: null,
         updatedAt: null,
       },
@@ -219,9 +234,14 @@ describe('find one Data Host', () => {
     expect.assertions(1);
     vi.mocked(dbClient.dataHost.findUniqueOrThrow).mockResolvedValueOnce({
       createdAt: new Date(),
+      enabled: true,
       id: 'id',
       name: '',
       params: {},
+      requiredAuth: {
+        customer_id: true,
+        requestor_id: true,
+      },
       sourceURL: null,
       updatedAt: null,
     });

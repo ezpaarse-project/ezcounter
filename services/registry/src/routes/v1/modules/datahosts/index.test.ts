@@ -57,8 +57,13 @@ describe('post /datahosts', () => {
     _appliedChanges: [],
     _availableReleaseIds: [],
     createdAt: new Date(),
+    enabled: true,
     id: 'id',
     params: {},
+    requiredAuth: {
+      customer_id: true,
+      requestor_id: true,
+    },
     sourceURL: null,
     updatedAt: null,
     ...body,

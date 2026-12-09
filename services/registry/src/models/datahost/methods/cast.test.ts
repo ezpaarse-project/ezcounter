@@ -10,9 +10,14 @@ describe('apply changes on a report', () => {
     availableReleases: [],
     changes: [],
     createdAt: new Date(),
+    enabled: true,
     id: 'id',
     name: '',
     params: {},
+    requiredAuth: {
+      customer_id: true,
+      requestor_id: true,
+    },
     sourceURL: null,
     updatedAt: null,
   };

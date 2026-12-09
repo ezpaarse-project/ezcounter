@@ -1,5 +1,5 @@
 app:
-  name: ezCOUNTER Registry
+  name: ezCOUNTER Reference
   loading: Chargement...
 
   rules:
@@ -41,6 +41,17 @@ datahosts:
     fields:
       name:
         label: Name
+      enabled:
+        label: Harvest is possible
+      requiredAuth:
+        label: Required authentication parameters
+        fields:
+          customer_id:
+            label: Customer ID is required
+          requestor_id:
+            label: Requestor ID is required
+          api_key:
+            label: API Key is required
       params:
         label: Advanced params
         description: If requests to the data host requires additional parameters in the query string, enter them below.
@@ -92,7 +103,21 @@ datahosts:
           label: Unregister
 
   card:
-    # fields:
+    fields:
+      enabled:
+        label: Harvest enabled
+        states:
+          true: Yes
+          false: No
+      requiredAuth:
+        label: Authentication parameters
+        fields:
+          customer_id:
+            label: Customer ID is required
+          requestor_id:
+            label: Requestor ID is required
+          api_key:
+            label: API Key is required
     actions:
       update:
         label: Update the data host's informations
@@ -113,15 +138,6 @@ datahost-releases:
       compliant:
         label: Release is COUNTER compliant
         description: Meaning that this data host has been audited and harvests are generally successful
-      requiredAuth:
-        label: Required authentication parameters
-        fields:
-          customer_id:
-            label: Customer ID is required
-          requestor_id:
-            label: Requestor ID is required
-          api_key:
-            label: API Key is required
       availableSince:
         label: First available month
         description: Harvesting requests before this month will be made via the previous version of COUNTER. If no other version is available the request will be rejected.
@@ -195,15 +211,6 @@ datahost-releases:
         states:
           true: Compliant
           false: Not compliant
-      requiredAuth:
-        label: Authentication parameters
-        fields:
-          customer_id:
-            label: Customer ID is required
-          requestor_id:
-            label: Requestor ID is required
-          api_key:
-            label: API Key is required
       periodFormat:
         label: Period format
       paramsSeparator:

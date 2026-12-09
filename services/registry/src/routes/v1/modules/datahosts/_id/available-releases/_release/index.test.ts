@@ -42,7 +42,6 @@ describe('get /datahosts/:id/available-releases/:releaseId', () => {
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
     releaseId: '5',
-    requiredAuth: {},
     supported: true,
     updatedAt: null,
   };
@@ -104,7 +103,6 @@ describe('put /datahosts/:id/available-releases/:releaseId', () => {
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
     releaseId: '5',
-    requiredAuth: {},
     supported: true,
     updatedAt: null,
     ...body,

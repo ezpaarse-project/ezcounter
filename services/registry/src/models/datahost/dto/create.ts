@@ -15,8 +15,10 @@ export const CreateDataHost = DataHost
   })
   // Optional properties (have default in db schema)
   .partial({
+    enabled: true,
     id: true,
     params: true,
+    requiredAuth: true,
     sourceURL: true,
   });
 

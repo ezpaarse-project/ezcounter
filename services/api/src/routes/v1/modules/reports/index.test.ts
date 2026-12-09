@@ -132,9 +132,11 @@ describe('post /reports/_check-auth', () => {
       _appliedChanges: [],
       _availableReleaseIds: ['5'],
       createdAt: new Date(),
+      enabled: true,
       id: ':id',
       name: 'Data Host',
       params: {},
+      requiredAuth: {},
       sourceURL: null,
       updatedAt: null,
     });
@@ -150,7 +152,6 @@ describe('post /reports/_check-auth', () => {
       paramsSeparator: '|',
       periodFormat: 'yyyy-MM-dd',
       releaseId: '5',
-      requiredAuth: {},
       supported: true,
       updatedAt: null,
     });
@@ -183,6 +184,7 @@ describe('post /reports/_check-auth', () => {
       _appliedChanges: [],
       _availableReleaseIds: ['5'],
       createdAt: new Date(),
+      enabled: true,
       id: ':id',
       name: 'Data Host',
       params: {
@@ -190,6 +192,7 @@ describe('post /reports/_check-auth', () => {
         param1: 'from host',
         param2: 'from host',
       },
+      requiredAuth: {},
       sourceURL: null,
       updatedAt: null,
     });
@@ -205,7 +208,6 @@ describe('post /reports/_check-auth', () => {
       paramsSeparator: '|',
       periodFormat: 'yyyy-MM-dd',
       releaseId: '5',
-      requiredAuth: {},
       supported: true,
       updatedAt: null,
     });
@@ -258,7 +260,6 @@ describe('post /reports/_check-auth', () => {
       paramsSeparator: '|',
       periodFormat: 'yyyy-MM-dd',
       releaseId: '5',
-      requiredAuth: {},
       supported: true,
       updatedAt: null,
     });
@@ -289,9 +290,11 @@ describe('post /reports/_check-auth', () => {
       _appliedChanges: [],
       _availableReleaseIds: ['5'],
       createdAt: new Date(),
+      enabled: true,
       id: ':id',
       name: 'Data Host',
       params: {},
+      requiredAuth: {},
       sourceURL: null,
       updatedAt: null,
     });
@@ -349,6 +352,7 @@ describe('post /reports/_remote', () => {
       _appliedChanges: [],
       _availableReleaseIds: ['5'],
       createdAt: new Date(),
+      enabled: true,
       id: ':id',
       name: 'Data Host',
       params: {
@@ -356,6 +360,7 @@ describe('post /reports/_remote', () => {
         param1: 'from host',
         param2: 'from host',
       },
+      requiredAuth: {},
       sourceURL: null,
       updatedAt: null,
     });
@@ -371,7 +376,6 @@ describe('post /reports/_remote', () => {
       paramsSeparator: '|',
       periodFormat: 'yyyy-MM-dd',
       releaseId: '5',
-      requiredAuth: {},
       supported: true,
       updatedAt: null,
     });
@@ -405,6 +409,7 @@ describe('post /reports/_remote', () => {
       _appliedChanges: [],
       _availableReleaseIds: ['5'],
       createdAt: new Date(),
+      enabled: true,
       id: ':id',
       name: 'Data Host',
       params: {
@@ -412,6 +417,7 @@ describe('post /reports/_remote', () => {
         param1: 'from host',
         param2: 'from host',
       },
+      requiredAuth: {},
       sourceURL: null,
       updatedAt: null,
     });
@@ -427,7 +433,6 @@ describe('post /reports/_remote', () => {
       paramsSeparator: '|',
       periodFormat: 'yyyy-MM-dd',
       releaseId: '5',
-      requiredAuth: {},
       supported: true,
       updatedAt: null,
     });
@@ -475,7 +480,6 @@ describe('post /reports/_remote', () => {
       paramsSeparator: '|',
       periodFormat: 'yyyy-MM-dd',
       releaseId: '5',
-      requiredAuth: {},
       supported: true,
       updatedAt: null,
     });
@@ -508,9 +512,11 @@ describe('post /reports/_remote', () => {
       _appliedChanges: [],
       _availableReleaseIds: ['5'],
       createdAt: new Date(),
+      enabled: true,
       id: ':id',
       name: 'Data Host',
       params: {},
+      requiredAuth: {},
       sourceURL: null,
       updatedAt: null,
     });

@@ -54,7 +54,9 @@ const updateDiff = (
 ): DiffEntry[] =>
   objectDiff(omit(source ?? ({} as Record<string, unknown>), READONLY_KEYS), {
     // Fill default values
+    enabled: true,
     params: {},
+    requiredAuth: { api_key: false, customer_id: false, requestor_id: false },
     sourceURL: null,
     ...input,
   } satisfies Target);

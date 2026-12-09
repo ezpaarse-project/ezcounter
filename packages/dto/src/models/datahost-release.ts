@@ -38,14 +38,6 @@ export const DataHostRelease = z.object({
 
   releaseId: HarvestDownloadOptions.shape.release,
 
-  requiredAuth: z
-    .object({
-      api_key: z.boolean().optional(),
-      customer_id: z.boolean().optional(),
-      requestor_id: z.boolean().optional(),
-    })
-    .describe('Auth parameters required to harvest properly'),
-
   supported: z.boolean().describe('Is the release supported'),
 
   updatedAt: z.coerce.date().nullable().describe('Last update date'),

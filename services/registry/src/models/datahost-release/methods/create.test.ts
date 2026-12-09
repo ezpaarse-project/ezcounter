@@ -20,11 +20,6 @@ describe('create Release of Data Host', () => {
     paramsSeparator: '|',
     periodFormat: 'yyyy-MM',
     releaseId: '5.1',
-    requiredAuth: {
-      api_key: true,
-      customer_id: true,
-      requestor_id: true,
-    },
     supported: true,
     updatedAt: null,
   };
@@ -59,11 +54,6 @@ describe('create Release of Data Host', () => {
         paramsSeparator: '|',
         periodFormat: 'yyyy-MM',
         releaseId: '5.1',
-        requiredAuth: {
-          api_key: true,
-          customer_id: true,
-          requestor_id: true,
-        },
         supported: true,
       },
       dbClient
@@ -79,8 +69,8 @@ describe('create Release Change of Data Host', () => {
     dataHostId: 'id',
     diff: [
       {
-        key: 'requiredAuth.api_key',
-        newValue: { key: 'requiredAuth.api_key', value: true },
+        key: 'params.foobar',
+        newValue: { key: 'params.foobar', value: true },
         type: 'added',
       },
     ],
@@ -99,8 +89,8 @@ describe('create Release Change of Data Host', () => {
         dataHostId: 'id',
         diff: [
           {
-            key: 'requiredAuth.api_key',
-            newValue: { key: 'requiredAuth.api_key', value: true },
+            key: 'params.foobar',
+            newValue: { key: 'params.foobar', value: true },
             type: 'added',
           },
         ],
@@ -123,8 +113,8 @@ describe('create Release Change of Data Host', () => {
         dataHostId: 'id',
         diff: [
           {
-            key: 'requiredAuth.api_key',
-            newValue: { key: 'requiredAuth.api_key', value: true },
+            key: 'params.foobar',
+            newValue: { key: 'params.foobar', value: true },
             type: 'added',
           },
         ],

@@ -45,9 +45,9 @@ const routes: FastifyPluginAsyncZod = async (fastify) => {
       }
 
       return buildResponse(reply, {
-        description: 'COUNTER Registry for ezCOUNTER',
+        description: 'COUNTER Harvest service for ezMESURE',
         ezcRegistry: registryInfo ?? undefined,
-        name: 'ezCOUNTER Registry',
+        name: 'ezCOUNTER',
         version: appVersion,
       });
     },

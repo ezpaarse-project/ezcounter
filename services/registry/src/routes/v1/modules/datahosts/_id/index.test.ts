@@ -26,9 +26,14 @@ describe('get /datahosts/:id', () => {
     _appliedChanges: [],
     _availableReleaseIds: [],
     createdAt: new Date(),
+    enabled: true,
     id: 'id',
     name: 'name',
     params: {},
+    requiredAuth: {
+      customer_id: true,
+      requestor_id: true,
+    },
     sourceURL: null,
     updatedAt: null,
   };
@@ -80,8 +85,13 @@ describe('put /datahosts/:id', () => {
     _appliedChanges: [],
     _availableReleaseIds: [],
     createdAt: new Date(),
+    enabled: true,
     id: 'id',
     params: {},
+    requiredAuth: {
+      customer_id: true,
+      requestor_id: true,
+    },
     sourceURL: null,
     updatedAt: null,
     ...body,

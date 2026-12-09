@@ -57,6 +57,21 @@ export type DataHostChange = z.infer<typeof DataHostChange>;
  * Used to check if should apply change
  */
 export const DataHostDiffEntry = z.union([
-  z.discriminatedUnion('key', [diff.describe('name', DataHost.shape['name'])]),
+  z.discriminatedUnion('key', [
+    diff.describe('name', DataHost.shape['name']),
+    diff.describe('enabled', DataHost.shape['enabled']),
+    diff.describe(
+      'requiredAuth.api_key',
+      DataHost.shape['requiredAuth'].shape['api_key']
+    ),
+    diff.describe(
+      'requiredAuth.customer_id',
+      DataHost.shape['requiredAuth'].shape['customer_id']
+    ),
+    diff.describe(
+      'requiredAuth.requestor_id',
+      DataHost.shape['requiredAuth'].shape['requestor_id']
+    ),
+  ]),
   diff.describeNested('params', HarvestCatchAllParams),
 ]);

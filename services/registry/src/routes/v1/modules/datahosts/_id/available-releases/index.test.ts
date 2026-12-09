@@ -37,7 +37,6 @@ describe('get /data-hosts/:id/available-releases', () => {
       paramsSeparator: '|',
       periodFormat: 'yyyy-MM',
       releaseId: '5',
-      requiredAuth: {},
       supported: true,
       updatedAt: null,
     },
