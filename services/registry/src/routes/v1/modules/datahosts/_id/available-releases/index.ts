@@ -4,7 +4,10 @@ import { StatusCodes } from 'http-status-codes';
 import { z } from '@ezcounter/dto';
 
 import { DataHostReleaseModel } from '~/models/datahost-release';
-import { DataHostRelease } from '~/models/datahost-release/dto';
+import {
+  DataHostRelease,
+  DataHostReleaseFilters,
+} from '~/models/datahost-release/dto';
 
 import { assertDataHostRegistered } from '~/routes/v1/modules/datahosts/utils';
 import { PaginationQuery } from '~/routes/v1/shared/query';
@@ -27,17 +30,18 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.route({
     handler: async (request, reply) => {
       const { id } = request.params;
-      const { count, order, page, sort } = request.query;
+      const { count, order, page, sort, ...filters } = request.query;
 
       const [results, total] = await DataHostReleaseModel.$transaction(
         (releases) =>
           Promise.all([
             releases.findAll(id, {
+              ...filters,
               orderBy: { [sort || 'createdAt']: order },
               skip: count * (page - 1),
               take: count > 0 ? count : undefined,
             }),
-            releases.countAll(id, null),
+            releases.countAll(id, filters),
           ])
       );
 
@@ -55,6 +59,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
       params: ModuleParams,
       querystring: z.object({
         ...PaginationQuery.shape,
+        ...DataHostReleaseFilters.shape,
       }),
       response: {
         ...describeErrors([

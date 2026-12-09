@@ -8,6 +8,7 @@ import { objectDiff } from '~/models/diff/methods';
 import type {
   CreateDataHostRelease,
   DataHostRelease,
+  DataHostReleaseFilters,
   DataHostReleaseID,
   UpdateDataHostRelease,
 } from './dto';
@@ -99,7 +100,7 @@ export class DataHostReleaseModel extends DBModel {
    */
   async findAll(
     dataHostId: DataHostID,
-    query: PaginationParams = {}
+    query: PaginationParams & DataHostReleaseFilters = {}
   ): Promise<DataHostRelease[]> {
     const releases = await findAllDataHostRelease(dataHostId, query, this.db);
 
@@ -114,7 +115,10 @@ export class DataHostReleaseModel extends DBModel {
    *
    * @returns The count of releases matching filters
    */
-  async countAll(dataHostId: DataHostID, query: null): Promise<number> {
+  async countAll(
+    dataHostId: DataHostID,
+    query: DataHostReleaseFilters
+  ): Promise<number> {
     const count = await countAllDataHostRelease(dataHostId, query, this.db);
 
     return count;

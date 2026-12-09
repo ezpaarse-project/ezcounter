@@ -29,6 +29,33 @@ export type DataHostReleaseRaw = Prisma.DataHostReleaseGetPayload<
 >;
 
 /**
+ * Validation for filtering releases
+ */
+export const DataHostReleaseFilters = z
+  .object({
+    compliant: z.coerce.boolean().describe('Filter releases compliant'),
+
+    'createdAt[gte]': z.coerce.date().describe('Filter releases queued after'),
+    'createdAt[lte]': z.coerce.date().describe('Filter releases queued before'),
+
+    // oxlint-disable-next-line id-length
+    q: z.string().describe('Filter releases with query'),
+
+    supported: z.coerce.boolean().describe('Filter releases supported'),
+
+    'updatedAt[gte]': z.coerce.date().describe('Filter releases updated after'),
+    'updatedAt[lte]': z.coerce
+      .date()
+      .describe('Filter releases updated before'),
+  })
+  .partial();
+
+/**
+ * Type for filtering releases
+ */
+export type DataHostReleaseFilters = z.infer<typeof DataHostReleaseFilters>;
+
+/**
  * Validation for a change on a release
  */
 export const DataHostReleaseChange = z.object({

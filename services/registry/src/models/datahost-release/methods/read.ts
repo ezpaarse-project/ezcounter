@@ -1,10 +1,33 @@
-import type { Prisma } from '@ezcounter/database';
+import type { DataHostRelease, Prisma } from '@ezcounter/database';
+import { buildDateFilter, buildQueryFilter } from '@ezcounter/database/filters';
 
 import type { PaginationParams } from '~/lib/prisma';
 
 import type { DataHostID } from '~/models/datahost/dto';
 
-import type { DataHostReleaseID, DataHostReleaseRaw } from '../dto';
+import {
+  type DataHostReleaseFilters,
+  type DataHostReleaseID,
+  type DataHostReleaseRaw,
+  queryDataHostReleaseRaw,
+} from '../dto';
+
+/**
+ * Build the WHERE clause of a query using filters
+ *
+ * @param filters - The filters to apply
+ *
+ * @returns The WHERE clause
+ */
+const buildWhereClause = (
+  filters: DataHostReleaseFilters
+): Prisma.DataHostReleaseWhereInput => ({
+  OR: buildQueryFilter<DataHostRelease>(['baseURL'], filters),
+  compliant: filters.compliant,
+  createdAt: buildDateFilter<DataHostRelease>('createdAt', filters),
+  supported: filters.supported,
+  updatedAt: buildDateFilter<DataHostRelease>('updatedAt', filters),
+});
 
 /**
  * Get all releases supported by a data host with pagination options
@@ -17,19 +40,16 @@ import type { DataHostReleaseID, DataHostReleaseRaw } from '../dto';
  */
 export const findAllDataHostRelease = (
   dataHostId: DataHostID,
-  query: PaginationParams,
+  query: PaginationParams & DataHostReleaseFilters,
   tx: Prisma.TransactionClient
 ): Promise<DataHostReleaseRaw[]> =>
   tx.dataHostRelease.findMany({
-    include: {
-      changes: {
-        orderBy: { createdAt: 'asc' },
-      },
-    },
+    ...queryDataHostReleaseRaw,
     orderBy: query.orderBy,
     skip: query.skip,
     take: query.take,
     where: {
+      ...buildWhereClause(query),
       dataHostId,
     },
   });
@@ -45,12 +65,13 @@ export const findAllDataHostRelease = (
  */
 export async function countAllDataHostRelease(
   dataHostId: DataHostID,
-  query: null,
+  query: DataHostReleaseFilters,
   tx: Prisma.TransactionClient
 ): Promise<number> {
   const { releaseId: count } = await tx.dataHostRelease.count({
     select: { releaseId: true },
     where: {
+      ...buildWhereClause(query),
       dataHostId,
     },
   });
@@ -95,11 +116,7 @@ export const findOneDataHostRelease = (
   tx: Prisma.TransactionClient
 ): Promise<DataHostReleaseRaw> =>
   tx.dataHostRelease.findUniqueOrThrow({
-    include: {
-      changes: {
-        orderBy: { createdAt: 'asc' },
-      },
-    },
+    ...queryDataHostReleaseRaw,
     where: {
       dataHostId_releaseId: {
         dataHostId: id.dataHostId,

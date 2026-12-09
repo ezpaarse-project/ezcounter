@@ -14,6 +14,31 @@ describe('find all releases supported by Data Host', () => {
     expect.hasAssertions();
     vi.mocked(dbClient.dataHostRelease.findMany).mockResolvedValueOnce([]);
 
+    await findAllDataHostRelease('id', {}, dbClient);
+
+    expect(dbClient.dataHostRelease.findMany).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        include: { changes: { orderBy: { createdAt: 'asc' } } },
+        where: expect.objectContaining({
+          dataHostId: 'id',
+        }),
+      })
+    );
+  });
+
+  it('should return array', async () => {
+    expect.hasAssertions();
+    vi.mocked(dbClient.dataHostRelease.findMany).mockResolvedValueOnce([]);
+
+    const promise = findAllDataHostRelease('id', {}, dbClient);
+
+    await expect(promise).resolves.toBeInstanceOf(Array);
+  });
+
+  it('should resolve pagination', async () => {
+    expect.hasAssertions();
+    vi.mocked(dbClient.dataHostRelease.findMany).mockResolvedValueOnce([]);
+
     await findAllDataHostRelease(
       'id',
       {
@@ -24,24 +49,48 @@ describe('find all releases supported by Data Host', () => {
       dbClient
     );
 
-    expect(dbClient.dataHostRelease.findMany).toHaveBeenCalledExactlyOnceWith({
-      include: { changes: { orderBy: { createdAt: 'asc' } } },
-      orderBy: { id: 'asc' },
-      skip: 50,
-      take: 25,
-      where: {
-        dataHostId: 'id',
-      },
-    });
+    expect(dbClient.dataHostRelease.findMany).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        orderBy: { id: 'asc' },
+        skip: 50,
+        take: 25,
+      })
+    );
   });
 
-  it('should return array', async () => {
+  it('should resolve filters', async () => {
     expect.hasAssertions();
     vi.mocked(dbClient.dataHostRelease.findMany).mockResolvedValueOnce([]);
 
-    const promise = findAllDataHostRelease('id', {}, dbClient);
+    const now = new Date();
 
-    await expect(promise).resolves.toBeInstanceOf(Array);
+    await findAllDataHostRelease(
+      'id',
+      {
+        compliant: true,
+        'createdAt[gte]': now,
+        // oxlint-disable-next-line id-length
+        q: 'URL or ID',
+        supported: false,
+        'updatedAt[lte]': now,
+      },
+      dbClient
+    );
+
+    expect(dbClient.dataHostRelease.findMany).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          OR: [
+            // oxlint-disable-next-line unicorn/max-nested-calls
+            { baseURL: expect.objectContaining({ contains: 'URL or ID' }) },
+          ],
+          compliant: true,
+          createdAt: { gte: now },
+          supported: false,
+          updatedAt: { lte: now },
+        }),
+      })
+    );
   });
 });
 
@@ -53,14 +102,54 @@ describe('count all releases supported by Data Host', () => {
       releaseId: 0,
     });
 
-    await countAllDataHostRelease('id', null, dbClient);
+    await countAllDataHostRelease('id', {}, dbClient);
 
-    expect(dbClient.dataHostRelease.count).toHaveBeenCalledExactlyOnceWith({
-      select: { releaseId: true },
-      where: {
-        dataHostId: 'id',
-      },
+    expect(dbClient.dataHostRelease.count).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        select: { releaseId: true },
+        where: expect.objectContaining({
+          dataHostId: 'id',
+        }),
+      })
+    );
+  });
+
+  it('should resolve filters', async () => {
+    expect.hasAssertions();
+    // @ts-expect-error Prisma types are complex
+    vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce({
+      releaseId: 0,
     });
+
+    const now = new Date();
+
+    await countAllDataHostRelease(
+      'id',
+      {
+        compliant: true,
+        'createdAt[gte]': now,
+        // oxlint-disable-next-line id-length
+        q: 'URL or ID',
+        supported: false,
+        'updatedAt[lte]': now,
+      },
+      dbClient
+    );
+
+    expect(dbClient.dataHostRelease.count).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          OR: [
+            // oxlint-disable-next-line unicorn/max-nested-calls
+            { baseURL: expect.objectContaining({ contains: 'URL or ID' }) },
+          ],
+          compliant: true,
+          createdAt: { gte: now },
+          supported: false,
+          updatedAt: { lte: now },
+        }),
+      })
+    );
   });
 });
 

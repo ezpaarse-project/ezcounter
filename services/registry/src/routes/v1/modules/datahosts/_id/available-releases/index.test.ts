@@ -75,7 +75,7 @@ describe('get /data-hosts/:id/available-releases', () => {
     );
     expect(mockedDataHostReleaseModel.countAll).toHaveBeenCalledExactlyOnceWith(
       'id',
-      null
+      {}
     );
     expect(content).toBeInstanceOf(Array);
     expect(content).toHaveLength(releases.length);
