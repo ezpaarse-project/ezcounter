@@ -28,6 +28,7 @@ describe('get /datahosts', () => {
       method: 'GET',
       query: {
         count: '25',
+        enabled: 'true',
         page: '3',
         sort: 'id',
       },
@@ -38,11 +39,14 @@ describe('get /datahosts', () => {
 
     expect(response).toHaveProperty('statusCode', 200);
     expect(mockedDataHostModel.findAll).toHaveBeenCalledExactlyOnceWith({
+      enabled: true,
       orderBy: { id: 'asc' },
       skip: 50,
       take: 25,
     });
-    expect(mockedDataHostModel.countAll).toHaveBeenCalledExactlyOnceWith(null);
+    expect(mockedDataHostModel.countAll).toHaveBeenCalledExactlyOnceWith({
+      enabled: true,
+    });
     expect(content).toBeInstanceOf(Array);
   });
 });

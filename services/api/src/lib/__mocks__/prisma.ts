@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import { mockDeep } from 'vitest-mock-extended';
 
-import type * as original from '..';
+import type * as original from '../prisma';
 
 export const dbClient = mockDeep<typeof original.dbClient>();
 

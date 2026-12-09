@@ -7,6 +7,7 @@ import { objectDiff } from '~/models/diff/methods';
 import type {
   CreateDataHost,
   DataHost,
+  DataHostFilters,
   DataHostID,
   UpdateDataHost,
 } from './dto';
@@ -72,7 +73,9 @@ export class DataHostModel extends DBModel {
    *
    * @returns The hosts matching filters
    */
-  async findAll(query: PaginationParams = {}): Promise<DataHost[]> {
+  async findAll(
+    query: PaginationParams & DataHostFilters = {}
+  ): Promise<DataHost[]> {
     const hosts = await findAllDataHost(query, this.db);
 
     return hosts.map((host) => applyDataHostChanges(host));
@@ -85,7 +88,7 @@ export class DataHostModel extends DBModel {
    *
    * @returns The count of data hosts matching filters
    */
-  async countAll(query: null): Promise<number> {
+  async countAll(query: DataHostFilters): Promise<number> {
     const count = await countAllDataHost(query, this.db);
 
     return count;

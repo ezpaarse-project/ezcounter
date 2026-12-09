@@ -1,7 +1,7 @@
 import type { HarvestJob, Prisma } from '@ezcounter/database';
+import { buildDateFilter } from '@ezcounter/database/filters';
 
 import type { PaginationParams } from '~/lib/prisma';
-import { buildDateFilter } from '~/lib/prisma/utils';
 
 import type { HarvestJobFilters } from '../dto';
 
@@ -23,6 +23,7 @@ const buildWhereClause = (
   status: filters.status,
   updatedAt: buildDateFilter<HarvestJob>('updatedAt', filters),
 });
+
 /**
  * Get all harvest jobs with pagination options
  *

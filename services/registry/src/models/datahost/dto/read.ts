@@ -34,6 +34,31 @@ export const queryDataHostRaw = {
 export type DataHostRaw = Prisma.DataHostGetPayload<typeof queryDataHostRaw>;
 
 /**
+ * Validation for filtering data hosts
+ */
+export const DataHostFilters = z
+  .object({
+    'createdAt[gte]': z.coerce.date().describe('Filter hosts queued after'),
+    'createdAt[lte]': z.coerce.date().describe('Filter hosts queued before'),
+
+    enabled: z.coerce.boolean().describe('Filter hosts enabled'),
+
+    // oxlint-disable-next-line id-length
+    q: z.string().describe('Filter hosts with query'),
+
+    remote: z.coerce.boolean().describe('Filter hosts present in remote'),
+
+    'updatedAt[gte]': z.coerce.date().describe('Filter hosts updated after'),
+    'updatedAt[lte]': z.coerce.date().describe('Filter hosts updated before'),
+  })
+  .partial();
+
+/**
+ * Type for filtering data hosts
+ */
+export type DataHostFilters = z.infer<typeof DataHostFilters>;
+
+/**
  * Validation for a change on a Data Host
  */
 export const DataHostChange = z.object({

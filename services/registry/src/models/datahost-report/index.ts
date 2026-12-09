@@ -8,6 +8,7 @@ import { objectDiff } from '~/models/diff/methods';
 import type {
   CreateDataHostReport,
   DataHostReport,
+  DataHostReportFilters,
   DataHostReportID,
   UpdateDataHostReport,
 } from './dto';
@@ -102,7 +103,7 @@ export class DataHostReportModel extends DBModel {
    */
   async findAll(
     releaseId: DataHostReleaseID,
-    query: PaginationParams = {}
+    query: PaginationParams & DataHostReportFilters = {}
   ): Promise<DataHostReport[]> {
     const hosts = await findAllDataHostReport(releaseId, query, this.db);
 
@@ -117,7 +118,10 @@ export class DataHostReportModel extends DBModel {
    *
    * @returns The count of reports matching filters
    */
-  async countAll(releaseId: DataHostReleaseID, query: null): Promise<number> {
+  async countAll(
+    releaseId: DataHostReleaseID,
+    query: DataHostReportFilters
+  ): Promise<number> {
     const count = await countAllDataHostReport(releaseId, query, this.db);
 
     return count;

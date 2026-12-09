@@ -1,14 +1,32 @@
-import type { Prisma } from '@ezcounter/database';
+import type { DataHostReport, Prisma } from '@ezcounter/database';
+import { buildDateFilter, buildQueryFilter } from '@ezcounter/database/filters';
 
 import type { PaginationParams } from '~/lib/prisma';
 
 import type { DataHostReleaseID } from '~/models/datahost-release/dto';
 
 import {
+  type DataHostReportFilters,
   type DataHostReportID,
   type DataHostReportRaw,
   queryDataHostReportRaw,
 } from '../dto';
+
+/**
+ * Build the WHERE clause of a query using filters
+ *
+ * @param filters - The filters to apply
+ *
+ * @returns The WHERE clause
+ */
+const buildWhereClause = (
+  filters: DataHostReportFilters
+): Prisma.DataHostReportWhereInput => ({
+  OR: buildQueryFilter<DataHostReport>(['reportId'], filters),
+  createdAt: buildDateFilter<DataHostReport>('createdAt', filters),
+  supported: filters.supported,
+  updatedAt: buildDateFilter<DataHostReport>('updatedAt', filters),
+});
 
 /**
  * Get all reports supported by a data host for a given release with pagination options
@@ -21,7 +39,7 @@ import {
  */
 export const findAllDataHostReport = (
   releaseId: DataHostReleaseID,
-  query: PaginationParams,
+  query: PaginationParams & DataHostReportFilters,
   tx: Prisma.TransactionClient
 ): Promise<DataHostReportRaw[]> =>
   tx.dataHostReport.findMany({
@@ -30,6 +48,7 @@ export const findAllDataHostReport = (
     skip: query.skip,
     take: query.take,
     where: {
+      ...buildWhereClause(query),
       dataHostId: releaseId.dataHostId,
       releaseId: releaseId.releaseId,
     },
@@ -46,12 +65,13 @@ export const findAllDataHostReport = (
  */
 export async function countAllDataHostReport(
   releaseId: DataHostReleaseID,
-  query: null,
+  query: DataHostReportFilters,
   tx: Prisma.TransactionClient
 ): Promise<number> {
   const { reportId: count } = await tx.dataHostReport.count({
     select: { reportId: true },
     where: {
+      ...buildWhereClause(query),
       dataHostId: releaseId.dataHostId,
       releaseId: releaseId.releaseId,
     },

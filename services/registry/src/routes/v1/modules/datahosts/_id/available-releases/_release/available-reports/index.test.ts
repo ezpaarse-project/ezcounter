@@ -53,6 +53,7 @@ describe('get /datahosts/:id/available-releases/:releaseId/available-reports', (
         count: '25',
         page: '3',
         sort: 'reportId',
+        supported: 'true',
       },
       url: '/datahosts/id/available-releases/5/available-reports',
     });
@@ -65,12 +66,13 @@ describe('get /datahosts/:id/available-releases/:releaseId/available-reports', (
       {
         orderBy: { reportId: 'asc' },
         skip: 50,
+        supported: true,
         take: 25,
       }
     );
     expect(mockedDataHostReportModel.countAll).toHaveBeenCalledExactlyOnceWith(
       { dataHostId: 'id', releaseId: '5' },
-      null
+      { supported: true }
     );
     expect(content).toBeInstanceOf(Array);
     expect(content).toHaveLength(reports.length);

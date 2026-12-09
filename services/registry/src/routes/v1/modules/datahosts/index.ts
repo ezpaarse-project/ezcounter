@@ -4,7 +4,11 @@ import { StatusCodes } from 'http-status-codes';
 import { z } from '@ezcounter/dto';
 
 import { DataHostModel } from '~/models/datahost';
-import { CreateDataHost, DataHost } from '~/models/datahost/dto';
+import {
+  CreateDataHost,
+  DataHost,
+  DataHostFilters,
+} from '~/models/datahost/dto';
 
 import { PaginationQuery } from '~/routes/v1/shared/query';
 import {
@@ -18,16 +22,17 @@ import {
 export const routes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.route({
     handler: async (request, reply) => {
-      const { count, order, page, sort } = request.query;
+      const { count, order, page, sort, ...filters } = request.query;
 
       const [hosts, total] = await DataHostModel.$transaction((dataHosts) =>
         Promise.all([
           dataHosts.findAll({
+            ...filters,
             orderBy: { [sort || 'createdAt']: order },
             skip: count * (page - 1),
             take: count > 0 ? count : undefined,
           }),
-          dataHosts.countAll(null),
+          dataHosts.countAll(filters),
         ])
       );
 
@@ -37,6 +42,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
     schema: {
       querystring: z.object({
         ...PaginationQuery.shape,
+        ...DataHostFilters.shape,
       }),
       response: {
         ...describeErrors([StatusCodes.INTERNAL_SERVER_ERROR]),

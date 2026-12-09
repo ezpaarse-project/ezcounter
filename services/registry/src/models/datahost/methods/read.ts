@@ -1,8 +1,40 @@
-import type { Prisma } from '@ezcounter/database';
+import type { DataHost, DataHostRelease, Prisma } from '@ezcounter/database';
+import { buildDateFilter, buildQueryFilter } from '@ezcounter/database/filters';
 
 import type { PaginationParams } from '~/lib/prisma';
 
-import { type DataHostRaw, queryDataHostRaw } from '../dto';
+import {
+  type DataHostFilters,
+  type DataHostRaw,
+  queryDataHostRaw,
+} from '../dto';
+
+/**
+ * Build the WHERE clause of a query using filters
+ *
+ * @param filters - The filters to apply
+ *
+ * @returns The WHERE clause
+ */
+const buildWhereClause = (
+  filters: DataHostFilters
+): Prisma.DataHostWhereInput => ({
+  OR: [
+    ...buildQueryFilter<DataHost>(['name'], filters),
+    // Allowing to query by baseURL
+    {
+      availableReleases: {
+        some: {
+          OR: buildQueryFilter<DataHostRelease>(['baseURL'], filters),
+        },
+      },
+    },
+  ],
+  createdAt: buildDateFilter<DataHost>('createdAt', filters),
+  enabled: filters.enabled,
+  sourceURL: filters.remote ? { not: null } : null,
+  updatedAt: buildDateFilter<DataHost>('updatedAt', filters),
+});
 
 /**
  * Get all data hosts with pagination options
@@ -13,7 +45,7 @@ import { type DataHostRaw, queryDataHostRaw } from '../dto';
  * @returns The hosts
  */
 export const findAllDataHost = (
-  query: PaginationParams,
+  query: PaginationParams & DataHostFilters,
   tx: Prisma.TransactionClient
 ): Promise<DataHostRaw[]> =>
   tx.dataHost.findMany({
@@ -21,6 +53,7 @@ export const findAllDataHost = (
     orderBy: query.orderBy,
     skip: query.skip,
     take: query.take,
+    where: buildWhereClause(query),
   });
 
 /**
@@ -32,7 +65,7 @@ export const findAllDataHost = (
  * @yields The hosts
  */
 export async function* scrollAllDataHosts(
-  query: Omit<PaginationParams, 'skip'>,
+  query: Omit<PaginationParams, 'skip'> & DataHostFilters,
   tx: Prisma.TransactionClient
 ): AsyncGenerator<DataHostRaw, void, unknown> {
   // oxlint-disable-next-line no-magic-numbers
@@ -46,6 +79,7 @@ export async function* scrollAllDataHosts(
       orderBy: query.orderBy || { createdAt: 'asc' },
       skip,
       take,
+      where: buildWhereClause(query),
     });
 
     if (hosts.length === 0) {
@@ -67,11 +101,12 @@ export async function* scrollAllDataHosts(
  * @returns The count of data hosts matching filters
  */
 export async function countAllDataHost(
-  query: null,
+  query: DataHostFilters,
   tx: Prisma.TransactionClient
 ): Promise<number> {
   const { id: count } = await tx.dataHost.count({
     select: { id: true },
+    where: buildWhereClause(query),
   });
 
   return count;

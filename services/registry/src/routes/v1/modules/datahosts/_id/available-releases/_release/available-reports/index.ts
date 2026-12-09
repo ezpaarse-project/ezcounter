@@ -4,7 +4,10 @@ import { StatusCodes } from 'http-status-codes';
 import { z } from '@ezcounter/dto';
 
 import { DataHostReportModel } from '~/models/datahost-report';
-import { DataHostReport } from '~/models/datahost-report/dto';
+import {
+  DataHostReport,
+  DataHostReportFilters,
+} from '~/models/datahost-report/dto';
 
 import { assertReleaseRegistered } from '~/routes/v1/modules/datahosts/utils';
 import { PaginationQuery } from '~/routes/v1/shared/query';
@@ -28,7 +31,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.route({
     handler: async (request, reply) => {
       const { id, releaseId } = request.params;
-      const { count, order, page, sort } = request.query;
+      const { count, order, page, sort, ...filters } = request.query;
 
       const [results, total] = await DataHostReportModel.$transaction(
         (reports) =>
@@ -36,12 +39,13 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
             reports.findAll(
               { dataHostId: id, releaseId },
               {
+                ...filters,
                 orderBy: { [sort || 'createdAt']: order },
                 skip: count * (page - 1),
                 take: count > 0 ? count : undefined,
               }
             ),
-            reports.countAll({ dataHostId: id, releaseId }, null),
+            reports.countAll({ dataHostId: id, releaseId }, filters),
           ])
       );
 
@@ -63,6 +67,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
       params: ModuleParams,
       querystring: z.object({
         ...PaginationQuery.shape,
+        ...DataHostReportFilters.shape,
       }),
       response: {
         ...describeErrors([
