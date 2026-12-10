@@ -5,6 +5,7 @@ import { formatPeriod, parsePeriod, splitPeriodByMonths } from './period';
 describe('parse period as dates', () => {
   it('should parse standard period', () => {
     expect.hasAssertions();
+
     const period = { end: '2025-12', start: '2025-01' };
 
     const result = parsePeriod(period);
@@ -15,6 +16,7 @@ describe('parse period as dates', () => {
 
   it('should NOT parse invalid period', () => {
     expect.hasAssertions();
+
     const period = { end: '202512', start: '202501' };
 
     const result = parsePeriod(period);
@@ -27,6 +29,7 @@ describe('parse period as dates', () => {
 describe('format dates as period', () => {
   it('should parse dates', () => {
     expect.hasAssertions();
+
     const period = { end: new Date(2025, 11), start: new Date(2025, 0) };
 
     const result = formatPeriod(period);
@@ -37,6 +40,7 @@ describe('format dates as period', () => {
 
   it('should NOT format invalid dates', () => {
     expect.hasAssertions();
+
     const period = { end: new Date('barfoo'), start: new Date('foobar') };
 
     const fnc = (): unknown => formatPeriod(period);
@@ -50,6 +54,7 @@ describe('split period by months', () => {
 
   it('should split by equal parts if possible', () => {
     expect.hasAssertions();
+
     const jobs = splitPeriodByMonths(period, 6);
 
     expect(jobs).toHaveLength(2);
@@ -60,6 +65,7 @@ describe('split period by months', () => {
 
   it('should split with last part smaller if equal parts are not possible', () => {
     expect.hasAssertions();
+
     const jobs = splitPeriodByMonths(period, 5);
 
     expect(jobs).toHaveLength(3);
@@ -71,6 +77,7 @@ describe('split period by months', () => {
 
   it('should be able to split by periods of 1 month', () => {
     expect.hasAssertions();
+
     const jobs = splitPeriodByMonths(period, 1);
 
     expect(jobs).toHaveLength(12);
@@ -84,6 +91,7 @@ describe('split period by months', () => {
 
   it('should return the period if not split', () => {
     expect.hasAssertions();
+
     const jobs = splitPeriodByMonths(period, 0);
 
     expect(jobs).toHaveLength(1);
@@ -94,6 +102,8 @@ describe('split period by months', () => {
 
   it('should throw if number of months is less than 0', () => {
     expect.hasAssertions();
+
+    // oxlint-disable-next-line unicorn/consistent-function-scoping - Scoped to test
     const fnc = (): unknown => splitPeriodByMonths(period, -1);
 
     expect(fnc).toThrow('monthsPerPart must be at least 0');

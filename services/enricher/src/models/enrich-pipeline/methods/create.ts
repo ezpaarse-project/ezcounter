@@ -19,7 +19,7 @@ export async function createEnrichPipeline<
   params: { content: EnrichJobContent; options: EnrichOptions }
 ): Promise<true> {
   // No need to pipeline
-  if (enrichers.length <= 0) {
+  if (enrichers.length === 0) {
     return true;
   }
 

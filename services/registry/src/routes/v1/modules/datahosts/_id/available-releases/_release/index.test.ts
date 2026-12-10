@@ -48,6 +48,7 @@ describe('get /datahosts/:id/available-releases/:releaseId', () => {
 
   it('should return data host release', async () => {
     expect.assertions(2);
+
     vi.mocked(assertReleaseRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostReleaseModel.findOne).mockResolvedValueOnce(
       release
@@ -69,6 +70,7 @@ describe('get /datahosts/:id/available-releases/:releaseId', () => {
 
   it('should return NOT_FOUND if data host release does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(assertReleaseRegistered).mockRejectedValueOnce(
       new HTTPError(404, 'Release "5" is not registered for data host "id"')
     );
@@ -110,6 +112,7 @@ describe('put /datahosts/:id/available-releases/:releaseId', () => {
 
   it('should create local release', async () => {
     expect.assertions(2);
+
     vi.mocked(assertDataHostRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostReleaseModel.doesExists).mockResolvedValueOnce(
       false
@@ -130,6 +133,7 @@ describe('put /datahosts/:id/available-releases/:releaseId', () => {
 
   it('should update local release', async () => {
     expect.assertions(2);
+
     vi.mocked(assertDataHostRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostReleaseModel.doesExists).mockResolvedValueOnce(
       true
@@ -171,6 +175,7 @@ describe('put /datahosts/:id/available-releases/:releaseId', () => {
 
   it('should return NOT_FOUND if data host does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(assertDataHostRegistered).mockRejectedValueOnce(
       new HTTPError(404, 'Data host "id" is not registered')
     );
@@ -191,6 +196,7 @@ describe('put /datahosts/:id/available-releases/:releaseId', () => {
 describe('delete /datahosts/:id/available-releases/:releaseId', () => {
   it('should delete data host release', async () => {
     expect.assertions(1);
+
     vi.mocked(assertDataHostRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostReleaseModel.delete).mockResolvedValueOnce(true);
 
@@ -207,6 +213,7 @@ describe('delete /datahosts/:id/available-releases/:releaseId', () => {
 
   it('should return NOT_FOUND if data host does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(assertDataHostRegistered).mockRejectedValueOnce(
       new HTTPError(404, 'Data host "id" is not registered')
     );

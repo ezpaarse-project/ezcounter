@@ -16,17 +16,20 @@ describe('create a throttled function', () => {
 
   it('should call original function', async () => {
     expect.hasAssertions();
+
     const throttled = createThrottledFunction(spy, 500);
 
     throttled();
 
     // Waiting for last call to resolve
     await vi.runAllTimersAsync();
+
     expect(spy).toHaveBeenCalledOnce();
   });
 
   it('should bubble async error', async () => {
     expect.hasAssertions();
+
     const errSpy = vi
       .fn<ExampleFunction>()
       .mockRejectedValue(new Error('Not Implemented'));
@@ -36,11 +39,13 @@ describe('create a throttled function', () => {
     const promise = throttled();
 
     vi.runAllTimers();
+
     await expect(promise).rejects.toThrow('Not Implemented');
   });
 
   it('should bubble sync error', async () => {
     expect.hasAssertions();
+
     const errSpy = vi.fn<ExampleFunction>(() => {
       throw new Error('Not Implemented');
     });
@@ -50,11 +55,13 @@ describe('create a throttled function', () => {
     const promise = throttled();
 
     vi.runAllTimers();
+
     await expect(promise).rejects.toThrow('Not Implemented');
   });
 
   it('should call at most 1 times in interval', async () => {
     expect.hasAssertions();
+
     const throttled = createThrottledFunction(spy, 500);
 
     throttled();
@@ -64,11 +71,13 @@ describe('create a throttled function', () => {
 
     // Waiting for last call to resolve
     await vi.runAllTimersAsync();
+
     expect(spy).toHaveBeenCalledOnce();
   });
 
   it('should call every interval', async () => {
     expect.hasAssertions();
+
     const throttled = createThrottledFunction(spy, 500);
 
     // Should call - First should always call
@@ -90,11 +99,13 @@ describe('create a throttled function', () => {
     throttled();
 
     await vi.runAllTimersAsync();
+
     expect(spy).toHaveBeenCalledTimes(4);
   });
 
   it('should call with last argument', async () => {
     expect.hasAssertions();
+
     const throttled = createThrottledFunction(spy, 500);
 
     throttled();
@@ -104,11 +115,13 @@ describe('create a throttled function', () => {
 
     // Waiting for last call to resolve
     await vi.runAllTimersAsync();
+
     expect(spy).toHaveBeenCalledWith('foobar');
   });
 
   it('should return same promise if no delay', async () => {
     expect.hasAssertions();
+
     const throttled = createThrottledFunction(spy, 500);
 
     const promise1 = throttled();
@@ -116,6 +129,7 @@ describe('create a throttled function', () => {
 
     // Waiting for last call to resolve
     await vi.runAllTimersAsync();
+
     expect(promise1).toBe(promise2);
   });
 });
@@ -125,17 +139,20 @@ describe('create a debounced', () => {
 
   it('should call original function', async () => {
     expect.hasAssertions();
+
     const debounced = createDebouncedFunction(spy, 500);
 
     debounced();
 
     // Waiting for last call to resolve
     await vi.runAllTimersAsync();
+
     expect(spy).toHaveBeenCalledOnce();
   });
 
   it('should bubble async error', async () => {
     expect.hasAssertions();
+
     const errSpy = vi
       .fn<ExampleFunction>()
       .mockRejectedValue(new Error('Async Not Implemented'));
@@ -146,11 +163,13 @@ describe('create a debounced', () => {
 
     // Waiting for last call to resolve
     vi.runAllTimers();
+
     await expect(promise).rejects.toThrow('Not Implemented');
   });
 
   it('should bubble sync error', async () => {
     expect.hasAssertions();
+
     const errSpy = vi.fn<ExampleFunction>(() => {
       throw new Error('Not Implemented');
     });
@@ -161,11 +180,13 @@ describe('create a debounced', () => {
 
     // Waiting for last call to resolve
     vi.runAllTimers();
+
     await expect(promise).rejects.toThrow('Not Implemented');
   });
 
   it('should call after final call', async () => {
     expect.hasAssertions();
+
     const debounced = createDebouncedFunction(spy, 500);
 
     debounced();
@@ -175,11 +196,13 @@ describe('create a debounced', () => {
 
     // Waiting for last call to resolve
     await vi.runAllTimersAsync();
+
     expect(spy).toHaveBeenCalledOnce();
   });
 
   it('should NOT call every interval', async () => {
     expect.hasAssertions();
+
     const debounced = createDebouncedFunction(spy, 500);
 
     // Should not call
@@ -198,11 +221,13 @@ describe('create a debounced', () => {
     debounced();
 
     await vi.runAllTimersAsync();
+
     expect(spy).toHaveBeenCalledOnce();
   });
 
   it('should call with last argument', async () => {
     expect.hasAssertions();
+
     const debounced = createDebouncedFunction(spy, 500);
 
     debounced();
@@ -212,11 +237,13 @@ describe('create a debounced', () => {
 
     // Waiting for last call to resolve
     await vi.runAllTimersAsync();
+
     expect(spy).toHaveBeenCalledWith('foobar');
   });
 
   it('should NOT return same promise if no delay', async () => {
     expect.hasAssertions();
+
     const throttled = createDebouncedFunction(spy, 500);
 
     const promise1 = throttled();
@@ -224,6 +251,7 @@ describe('create a debounced', () => {
 
     // Waiting for last call to resolve
     await vi.runAllTimersAsync();
+
     expect(promise1).not.toBe(promise2);
   });
 });
@@ -300,6 +328,7 @@ describe('wait for generator function', () => {
 
   it('should iterate generator', async () => {
     expect.hasAssertions();
+
     const process = gen();
     const spy = vi.spyOn(process, 'next');
 
@@ -310,11 +339,13 @@ describe('wait for generator function', () => {
 
   it('should NOT wait between two iterations if no delay', async () => {
     expect.hasAssertions();
+
     const process = gen();
     const spy = vi.spyOn(process, 'next');
 
     const promise = waitForGenerator(process);
     await vi.advanceTimersByTimeAsync(100);
+
     expect(spy).toHaveBeenCalledTimes(11);
 
     await promise;
@@ -322,12 +353,16 @@ describe('wait for generator function', () => {
 
   it('should wait between two iterations', async () => {
     expect.hasAssertions();
+
     const process = gen();
     const spy = vi.spyOn(process, 'next');
 
     const promise = waitForGenerator(process, 100);
+
     expect(spy).toHaveBeenCalledOnce();
+
     await vi.advanceTimersByTimeAsync(150);
+
     expect(spy).toHaveBeenCalledTimes(2);
 
     await vi.runAllTimersAsync();
@@ -336,6 +371,7 @@ describe('wait for generator function', () => {
 
   it('should bubble error', async () => {
     expect.hasAssertions();
+
     const process = gen();
     const spy = vi.spyOn(process, 'next');
     spy.mockImplementationOnce(() => {
@@ -351,6 +387,7 @@ describe('wait for generator function', () => {
 describe('get keys of object', () => {
   it('should return keys of object', () => {
     expect.assertions(1);
+
     const obj = {
       first: 1,
       last: 3,

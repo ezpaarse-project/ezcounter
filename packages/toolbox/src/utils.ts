@@ -191,7 +191,7 @@ export async function waitForGenerator(
 /**
  * `Object.keys` but with type inference
  *
- * @param obj The object
+ * @param obj - The object
  *
  * @returns The names of the enumerable string properties and methods of an object
  */
@@ -202,8 +202,8 @@ export const keysOf = <Type extends Record<string, unknown>>(
 /**
  * Add prefix before value but with type inference
  *
- * @param prefix The prefix
- * @param value The value
+ * @param prefix - The prefix
+ * @param value - The value
  *
  * @returns The prefixed value
  */

@@ -33,6 +33,7 @@ describe('archive report', () => {
 
     it('should archive', async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       expect(createGzip).toHaveBeenCalledOnce();
@@ -40,6 +41,7 @@ describe('archive report', () => {
 
     it('should read file', async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       expect(createReadStream).toHaveBeenCalledWith(REPORT.path);
@@ -47,6 +49,7 @@ describe('archive report', () => {
 
     it('should write archive', async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       await expect(exists(`${REPORT.path}.gz`)).resolves.toBe(true);
@@ -54,6 +57,7 @@ describe('archive report', () => {
 
     it('should delete file', async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       expect(unlink).toHaveBeenCalledWith(REPORT.path);
@@ -61,6 +65,7 @@ describe('archive report', () => {
 
     it('should be able to be aborted', async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
 
       const promise = archiveReport(REPORT, OPTIONS, timeout);
@@ -81,6 +86,7 @@ describe('archive report', () => {
 
     it('should archive', async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       expect(createGzip).toHaveBeenCalledOnce();
@@ -88,6 +94,7 @@ describe('archive report', () => {
 
     it('should read file', async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       expect(createReadStream).toHaveBeenCalledWith(REPORT.path);
@@ -95,6 +102,7 @@ describe('archive report', () => {
 
     it('should write archive', async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       await expect(exists(`${REPORT.path}.gz`)).resolves.toBe(true);
@@ -102,6 +110,7 @@ describe('archive report', () => {
 
     it('should delete file', async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       await expect(exists(REPORT.path)).resolves.toBe(false);
@@ -109,6 +118,7 @@ describe('archive report', () => {
 
     it('should be able to be aborted', async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
 
       const promise = archiveReport(REPORT, OPTIONS, timeout);
@@ -129,6 +139,7 @@ describe('archive report', () => {
 
     it("shouldn't archive", async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       expect(createGzip).not.toHaveBeenCalled();
@@ -136,6 +147,7 @@ describe('archive report', () => {
 
     it("shouldn't read file", async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       expect(createReadStream).not.toHaveBeenCalledWith(REPORT.path);
@@ -143,6 +155,7 @@ describe('archive report', () => {
 
     it("shouldn't write archive", async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       expect(createWriteStream).not.toHaveBeenCalledWith(`${REPORT.path}.gz`);
@@ -150,6 +163,7 @@ describe('archive report', () => {
 
     it('should delete file', async () => {
       expect.hasAssertions();
+
       await archiveReport(REPORT, OPTIONS);
 
       await expect(exists(REPORT.path)).resolves.toBe(false);
@@ -157,6 +171,7 @@ describe('archive report', () => {
 
     it("shouldn't be able to be aborted", async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
 
       const promise = archiveReport(REPORT, OPTIONS, timeout);
@@ -169,6 +184,7 @@ describe('archive report', () => {
 
   it("should NOT throw if file doesn't exists", async () => {
     expect.hasAssertions();
+
     const promise = archiveReport(
       {
         cache: { source: 'remote' as const },
@@ -183,6 +199,7 @@ describe('archive report', () => {
 
   it('should tick timeout', async () => {
     expect.hasAssertions();
+
     const timeout = new IdleTimeoutController();
     const spy = vi.spyOn(timeout, 'tick');
 

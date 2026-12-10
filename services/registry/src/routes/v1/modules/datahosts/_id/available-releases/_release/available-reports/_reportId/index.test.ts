@@ -46,6 +46,7 @@ describe('get /data-hosts/:id/available-releases/:releaseId/available-reports/:r
 
   it('should return data host report', async () => {
     expect.assertions(2);
+
     vi.mocked(assertReportRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostReportModel.findOne).mockResolvedValueOnce(report);
 
@@ -65,6 +66,7 @@ describe('get /data-hosts/:id/available-releases/:releaseId/available-reports/:r
 
   it('should return NOT_FOUND if data host report does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(assertReportRegistered).mockRejectedValueOnce(
       new HTTPError(
         404,
@@ -111,6 +113,7 @@ describe('put /data-hosts/:id/available-releases/:releaseId/available-reports/:r
 
   it('should create data host report', async () => {
     expect.assertions(1);
+
     vi.mocked(assertReleaseRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostReportModel.doesExists).mockResolvedValueOnce(
       false
@@ -130,6 +133,7 @@ describe('put /data-hosts/:id/available-releases/:releaseId/available-reports/:r
 
   it('should update data host report', async () => {
     expect.assertions(1);
+
     vi.mocked(assertReleaseRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostReportModel.doesExists).mockResolvedValueOnce(true);
     vi.mocked(mockedDataHostReportModel.updateLocal).mockResolvedValueOnce(
@@ -166,6 +170,7 @@ describe('put /data-hosts/:id/available-releases/:releaseId/available-reports/:r
 
   it('should return NOT_FOUND if data host release does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(assertReleaseRegistered).mockRejectedValueOnce(
       new HTTPError(404, 'Release "5" is not registered for data host "id"')
     );
@@ -189,6 +194,7 @@ describe('put /data-hosts/:id/available-releases/:releaseId/available-reports/:r
 describe('delete /data-hosts/:id/available-releases/:releaseId/available-reports/:reportId', () => {
   it('should delete data host report', async () => {
     expect.assertions(1);
+
     vi.mocked(assertReleaseRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostReportModel.delete).mockResolvedValueOnce(true);
 
@@ -206,6 +212,7 @@ describe('delete /data-hosts/:id/available-releases/:releaseId/available-reports
 
   it('should return NOT_FOUND if data host release does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(assertReleaseRegistered).mockRejectedValueOnce(
       new HTTPError(404, 'Release "5" is not registered for data host "id"')
     );

@@ -11,6 +11,7 @@ import {
 describe('find all Harvest Job', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.harvestJob.findMany).mockResolvedValueOnce([]);
 
     await findAllHarvestJob(
@@ -38,6 +39,7 @@ describe('find all Harvest Job', () => {
 
   it('should return array', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.harvestJob.findMany).mockResolvedValueOnce([]);
 
     const promise = findAllHarvestJob({}, dbClient);
@@ -49,6 +51,7 @@ describe('find all Harvest Job', () => {
 describe('count all Harvest Job', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.harvestJob.count).mockResolvedValueOnce({ id: 0 });
 
@@ -74,6 +77,7 @@ describe('count all Harvest Job', () => {
 describe('find many Harvest Job by ID', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.harvestJob.findMany).mockResolvedValueOnce([]);
 
     await findManyHarvestJobById([], dbClient);
@@ -83,6 +87,7 @@ describe('find many Harvest Job by ID', () => {
 
   it('should return array', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.harvestJob.findMany).mockResolvedValueOnce([]);
 
     const promise = findManyHarvestJobById([], dbClient);

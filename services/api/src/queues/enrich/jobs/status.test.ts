@@ -10,6 +10,7 @@ vi.mock(import('~/models/harvest'));
 describe('handle job status', () => {
   it('should update harvest job using throttle', async () => {
     expect.hasAssertions();
+
     onEnrichJobStatus({
       id: '',
       status: 'processing',

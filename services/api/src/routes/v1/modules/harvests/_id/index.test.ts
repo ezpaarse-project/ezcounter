@@ -19,6 +19,7 @@ const server = await createTestServer(async (fastify) => {
 describe('get /harvests/:id', () => {
   it('should return status', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedHarvestJobModel.findManyById).mockResolvedValueOnce([
       {} as HarvestJob,
     ]);
@@ -35,6 +36,7 @@ describe('get /harvests/:id', () => {
 
   it('should return NOT_FOUND if id is not found', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedHarvestJobModel.findManyById).mockResolvedValueOnce([]);
 
     const response = await server.inject({

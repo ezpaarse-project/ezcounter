@@ -8,6 +8,7 @@ import { bufferedFetchOneWorkByDOI } from './works';
 describe('fetch Documents by DOI', () => {
   it('should fetch remote using debounce', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedRemote).fetchManyWorkByDOI.mockResolvedValueOnce([]);
 
     await bufferedFetchOneWorkByDOI(
@@ -32,6 +33,7 @@ describe('fetch Documents by DOI', () => {
     );
 
     await vi.runAllTimersAsync();
+
     expect(mockedRemote.fetchManyWorkByDOI).toHaveBeenCalledExactlyOnceWith([
       '10.9999/xxxxxx1',
       '10.9999/xxxxxx2',
@@ -42,6 +44,7 @@ describe('fetch Documents by DOI', () => {
 
   it('should pause if buffer is full', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedRemote).fetchManyWorkByDOI.mockResolvedValueOnce([]);
     const addToBuffer = vi.fn<() => Promise<boolean>>(() =>
       bufferedFetchOneWorkByDOI(vi.mocked(mockedRemote), '', vi.fn())
@@ -66,6 +69,7 @@ describe('fetch Documents by DOI', () => {
 
   it('should trigger every callback', async () => {
     expect.hasAssertions();
+
     // Deduplicate 10.9999/xxxxxx1 + missing 10.9999/xxxxxx4
     vi.mocked(mockedRemote).fetchManyWorkByDOI.mockResolvedValueOnce([
       {
@@ -106,6 +110,7 @@ describe('fetch Documents by DOI', () => {
     );
 
     await vi.runAllTimersAsync();
+
     expect(spy1).toHaveBeenCalledExactlyOnceWith({
       authorships: [],
       ids: { doi: '10.9999/xxxxxx1', openalex: '' },

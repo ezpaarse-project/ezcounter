@@ -14,6 +14,7 @@ vi.mock(import('ofetch'));
 describe('create store', () => {
   it('should create store', () => {
     expect.hasAssertions();
+
     createOpenAlexStore();
 
     expect(createStore).toHaveBeenCalledExactlyOnceWith(
@@ -30,6 +31,7 @@ describe('create store', () => {
 describe('create remote', () => {
   it('should create OpenAlex remote', async () => {
     expect.assertions(1);
+
     vi.mocked(ofetch).mockResolvedValueOnce({ name: 'OpenAlex API' });
 
     await createOpenAlexRemote();
@@ -46,6 +48,7 @@ describe('create remote', () => {
 
   it('should create CNRS OpenAlex remote', async () => {
     expect.assertions(1);
+
     vi.mocked(ofetch).mockResolvedValueOnce('openalex gateway api service');
 
     await createOpenAlexRemote();

@@ -5,8 +5,8 @@ import { z } from '@ezcounter/dto';
 /**
  * Describe a diff value (based on https://github.com/unjs/ohash)
  *
- * @param key The validation for the key that changed
- * @param value The validation to use for value
+ * @param key - The validation for the key that changed
+ * @param value - The validation to use for value
  *
  * @returns Validation for a diff value
  */
@@ -21,8 +21,8 @@ const describeDiffValue = <
 /**
  * Describe a diff entry (based on https://github.com/unjs/ohash)
  *
- * @param key The validation for the key that changed
- * @param value The validation to use for value
+ * @param key - The validation for the key that changed
+ * @param value - The validation to use for value
  *
  * @returns Validation for a diff entry
  */

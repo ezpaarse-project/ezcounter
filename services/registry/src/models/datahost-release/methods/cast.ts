@@ -9,7 +9,7 @@ import {
 /**
  * Helper to apply changes on a release
  *
- * @param release The release with changes
+ * @param release - The release with changes
  *
  * @returns The release with list of id applied
  */

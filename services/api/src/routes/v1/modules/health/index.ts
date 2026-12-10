@@ -122,7 +122,7 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.route({
     handler: async (request, reply) => {
       const missing = getMissingMandatoryServices();
-      if (missing.length <= 0) {
+      if (missing.length === 0) {
         reply.status(StatusCodes.NO_CONTENT);
         return;
       }

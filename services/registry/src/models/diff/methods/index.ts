@@ -55,8 +55,8 @@ export function unflatten(
 /**
  *  Wrapper around ohash to calculate the differences between two objects and returns a list of differences
  *
- * @param source The first object to compare
- * @param target The second object to compare
+ * @param source - The first object to compare
+ * @param target - The second object to compare
  *
  * @returns An array with the differences between the two objects.
  */
@@ -105,8 +105,8 @@ export const objectDiff = (
 /**
  * Transform target to apply diff
  *
- * @param target The target to update
- * @param entries The changes to apply
+ * @param target - The target to update
+ * @param entries - The changes to apply
  *
  * @returns A new object with updated properties
  */

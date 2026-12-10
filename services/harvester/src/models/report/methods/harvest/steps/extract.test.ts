@@ -51,6 +51,7 @@ const OPTIONS: HarvestJobData = {
 describe('get report exceptions', () => {
   it('should extract exceptions from report', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
     await getReportExceptions({ path: '' }, OPTIONS);
@@ -60,6 +61,7 @@ describe('get report exceptions', () => {
 
   it('should treat HTTP status as exception', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
     const result = await getReportExceptions(
@@ -72,6 +74,7 @@ describe('get report exceptions', () => {
 
   it('should not throw on error', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockRejectedValueOnce(
       new Error('Something happened')
     );
@@ -83,6 +86,7 @@ describe('get report exceptions', () => {
 
   it('should throw on abort', async () => {
     expect.hasAssertions();
+
     const timeout = new IdleTimeoutController();
     timeout.abort();
 
@@ -98,6 +102,7 @@ describe('get report exceptions', () => {
 
   it('should tick timeout', async () => {
     expect.hasAssertions();
+
     const timeout = new IdleTimeoutController();
     timeout.tick = vi.spyOn(timeout, 'tick');
 
@@ -110,6 +115,7 @@ describe('get report exceptions', () => {
 
   it('should notify progress', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
     const res = await getReportExceptions({ path: '' }, OPTIONS);
@@ -128,6 +134,7 @@ describe('get report exceptions', () => {
 describe('get report header', () => {
   it('should extract header', async () => {
     expect.hasAssertions();
+
     await getReportHeader('', OPTIONS);
 
     expect(extractReportHeader).toHaveBeenCalledOnce();
@@ -135,6 +142,7 @@ describe('get report header', () => {
 
   it('should extract registryId', async () => {
     expect.hasAssertions();
+
     await getReportHeader('', OPTIONS);
 
     expect(extractRegistryId).toHaveBeenCalledOnce();
@@ -142,6 +150,7 @@ describe('get report header', () => {
 
   it('should throw on error', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportHeader).mockRejectedValueOnce(
       new Error('Something happened')
     );
@@ -153,6 +162,7 @@ describe('get report header', () => {
 
   it('should tick timeout', async () => {
     expect.hasAssertions();
+
     const timeout = new IdleTimeoutController();
     timeout.tick = vi.spyOn(timeout, 'tick');
 
@@ -163,6 +173,7 @@ describe('get report header', () => {
 
   it('should notify progress', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractRegistryId).mockReturnValueOnce(null);
 
     await getReportHeader('', OPTIONS);
@@ -184,6 +195,7 @@ describe('get report items', () => {
 
   it('should extract items', async () => {
     expect.hasAssertions();
+
     await queueReportItems({ date: '', header, path: '' }, OPTIONS);
 
     expect(extractReportItems).toHaveBeenCalledOnce();
@@ -191,6 +203,7 @@ describe('get report items', () => {
 
   it('should throw on error', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportItems).mockImplementationOnce(() => {
       throw new Error('Something happened');
     });
@@ -202,6 +215,7 @@ describe('get report items', () => {
 
   it('should tick timeout', async () => {
     expect.hasAssertions();
+
     const timeout = new IdleTimeoutController();
     timeout.tick = vi.spyOn(timeout, 'tick');
 
@@ -212,6 +226,7 @@ describe('get report items', () => {
 
   it('should tick timeout after every item', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportItems).mockImplementationOnce(
       async function* dummy() {
         for (let index = 0; index < 5000; index += 1) {
@@ -231,6 +246,7 @@ describe('get report items', () => {
 
   it('should notify progress', async () => {
     expect.hasAssertions();
+
     await queueReportItems({ date: '', header, path: '' }, OPTIONS);
 
     expect(sendHarvestJobStatusEvent).toHaveBeenCalledWith({
@@ -245,6 +261,7 @@ describe('get report items', () => {
 
   it('should notify progress after time', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportItems).mockImplementationOnce(
       async function* dummy() {
         for (let index = 0; index < 5000; index += 1) {
@@ -256,8 +273,11 @@ describe('get report items', () => {
     const promise = queueReportItems({ date: '', header, path: '' }, OPTIONS);
 
     expect(sendHarvestJobStatusEvent).not.toHaveBeenCalled();
+
     vi.advanceTimersByTime(900);
+
     expect(sendHarvestJobStatusEvent).toHaveBeenCalledTimes(3);
+
     await promise;
   });
 });

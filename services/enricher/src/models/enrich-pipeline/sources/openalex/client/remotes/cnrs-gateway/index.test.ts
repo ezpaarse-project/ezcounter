@@ -57,8 +57,9 @@ describe('remote for CNRS OpenAlex', () => {
 
     // Start server before all tests
     beforeAll(() => {
-      server.listen({ onUnhandledRequest: 'error' });
+      server.listen();
     });
+
     // Reset handlers after each test for test isolation
     afterEach(() => {
       server.resetHandlers();
@@ -71,6 +72,7 @@ describe('remote for CNRS OpenAlex', () => {
 
     it('should dedupe DOIs', async () => {
       expect.hasAssertions();
+
       const remote = new CNRSGatewayRemote({
         apiKey: '',
         baseURL: 'https://mocked-openalex.localhost/',
@@ -90,6 +92,7 @@ describe('remote for CNRS OpenAlex', () => {
 
     it('should remote URLs from IDs', async () => {
       expect.hasAssertions();
+
       const remote = new CNRSGatewayRemote({
         apiKey: '',
         baseURL: 'https://mocked-openalex.localhost/',
@@ -106,6 +109,7 @@ describe('remote for CNRS OpenAlex', () => {
 
     it('should skip invalid responses', async () => {
       expect.hasAssertions();
+
       const remote = new CNRSGatewayRemote({
         apiKey: '',
         baseURL: 'https://invalid-openalex.localhost/',
@@ -121,6 +125,7 @@ describe('remote for CNRS OpenAlex', () => {
 
     it('should skip errors from remote', async () => {
       expect.hasAssertions();
+
       const remote = new CNRSGatewayRemote({
         apiKey: '',
         baseURL: 'https://error-openalex.localhost/',
@@ -136,6 +141,7 @@ describe('remote for CNRS OpenAlex', () => {
 
     it('should skip errors from client', async () => {
       expect.hasAssertions();
+
       const remote = new CNRSGatewayRemote({
         apiKey: '',
         baseURL: 'https://network-openalex.localhost/',

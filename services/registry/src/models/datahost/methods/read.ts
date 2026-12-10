@@ -1,9 +1,5 @@
 import type { DataHost, DataHostRelease, Prisma } from '@ezcounter/database';
-import {
-  buildDateFilter,
-  buildNullAsBoolFilter,
-  buildQueryFilter,
-} from '@ezcounter/database/filters';
+import { buildDateFilter, buildQueryFilter } from '@ezcounter/database/filters';
 
 import type { PaginationParams } from '~/lib/prisma';
 
@@ -22,25 +18,33 @@ import {
  */
 const buildWhereClause = (
   filters: DataHostFilters
-): Prisma.DataHostWhereInput => ({
-  OR: filters.q
-    ? [
-        ...buildQueryFilter<DataHost>(['name'], filters),
-        // Allowing to query by baseURL
-        {
-          availableReleases: {
-            some: {
-              OR: buildQueryFilter<DataHostRelease>(['baseURL'], filters),
+): Prisma.DataHostWhereInput => {
+  let sourceURL;
+  if (filters.remote != null) {
+    sourceURL = filters.remote ? { not: null } : null;
+  }
+
+  return {
+    OR: filters.q
+      ? [
+          ...buildQueryFilter<DataHost>(['name'], filters),
+          // Allowing to query by baseURL
+          {
+            availableReleases: {
+              some: {
+                OR: buildQueryFilter<DataHostRelease>(['baseURL'], filters),
+              },
             },
           },
-        },
-      ]
-    : undefined,
-  createdAt: buildDateFilter<DataHost>('createdAt', filters),
-  enabled: filters.enabled,
-  sourceURL: buildNullAsBoolFilter<DataHost>('sourceURL', filters),
-  updatedAt: buildDateFilter<DataHost>('updatedAt', filters),
-});
+        ]
+      : undefined,
+    createdAt: buildDateFilter<DataHost>('createdAt', filters),
+    enabled: filters.enabled,
+    // oxlint-disable-next-line no-nested-ternary
+    sourceURL,
+    updatedAt: buildDateFilter<DataHost>('updatedAt', filters),
+  };
+};
 
 /**
  * Get all data hosts with pagination options

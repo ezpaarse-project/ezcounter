@@ -1,6 +1,6 @@
 # region Common
 
-FROM node:26.14.0-alpine3.24 AS base
+FROM node:26.15.0-alpine3.24 AS base
 
 LABEL maintainer="ezTEAM <ezteam@couperin.org>"
 LABEL org.opencontainers.image.source="https://github.com/ezpaarse-project/ezcounter"
@@ -16,11 +16,13 @@ WORKDIR /usr/dev
 
 ENV TURBO_CACHE_DIR="/turbo"
 
+# Install pnpm
 COPY --from=ghcr.io/pnpm/pnpm:12-alpine /opt/pnpm /opt/pnpm
 RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 
 COPY . .
 
+# Install dependencies
 RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm pnpm --store-dir /var/cache/pnpm ci
 
 # Run check to ensure everything can be bundled safely

@@ -14,12 +14,14 @@ import {
 const EXAMPLES_DIR = join(process.cwd(), '__tests__/examples/items/');
 
 describe('counter unknown', () => {
+  // oxlint-disable-next-line unicorn/consistent-function-scoping - Scope to have similar tests
   const readExampleFile = async (file: string): Promise<R5ReportItem> =>
     JSON.parse(await readFile(join(EXAMPLES_DIR, '5', file), 'utf8')).item;
 
   describe('extract DOI', () => {
     it('should return undefined if release is unknown', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getDOIOfItem(item, 'foobar');
@@ -31,6 +33,7 @@ describe('counter unknown', () => {
   describe('extract Print ISSN', () => {
     it('should return undefined if release is unknown', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getPrintISSNOfItem(item, 'foobar');
@@ -42,6 +45,7 @@ describe('counter unknown', () => {
   describe('extract Online ISSN', () => {
     it('should return undefined if release is unknown', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getOnlineISSNOfItem(item, 'foobar');
@@ -52,12 +56,14 @@ describe('counter unknown', () => {
 });
 
 describe('counter 5', () => {
+  // oxlint-disable-next-line unicorn/consistent-function-scoping - Scope to have similar tests
   const readExampleFile = async (file: string): Promise<R51ReportItem> =>
     JSON.parse(await readFile(join(EXAMPLES_DIR, '5', file), 'utf8')).item;
 
   describe('extract DOI', () => {
     it('should return DOI', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getDOIOfItem(item, '5');
@@ -67,6 +73,7 @@ describe('counter 5', () => {
 
     it('should return undefined if not available', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('pr.json');
 
       const result = getDOIOfItem(item, '5');
@@ -76,6 +83,7 @@ describe('counter 5', () => {
 
     it('should return undefined if wrong COUNTER version', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getDOIOfItem(item, '5.1');
@@ -87,6 +95,7 @@ describe('counter 5', () => {
   describe('extract Print ISSN', () => {
     it('should return Print ISSN', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getPrintISSNOfItem(item, '5');
@@ -96,6 +105,7 @@ describe('counter 5', () => {
 
     it('should return undefined if not available', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('pr.json');
 
       const result = getPrintISSNOfItem(item, '5');
@@ -105,6 +115,7 @@ describe('counter 5', () => {
 
     it('should return undefined if wrong COUNTER version', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getPrintISSNOfItem(item, '5.1');
@@ -116,6 +127,7 @@ describe('counter 5', () => {
   describe('extract Online ISSN', () => {
     it('should return Online ISSN', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getOnlineISSNOfItem(item, '5');
@@ -125,6 +137,7 @@ describe('counter 5', () => {
 
     it('should return undefined if not available', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('pr.json');
 
       const result = getOnlineISSNOfItem(item, '5');
@@ -134,6 +147,7 @@ describe('counter 5', () => {
 
     it('should return undefined if wrong COUNTER version', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getOnlineISSNOfItem(item, '5.1');
@@ -144,12 +158,14 @@ describe('counter 5', () => {
 });
 
 describe('counter 5.1', () => {
+  // oxlint-disable-next-line unicorn/consistent-function-scoping - Scope to have similar tests
   const readExampleFile = async (file: string): Promise<R51ReportItem> =>
     JSON.parse(await readFile(join(EXAMPLES_DIR, '5.1', file), 'utf8')).item;
 
   describe('extract DOI', () => {
     it('should return DOI', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getDOIOfItem(item, '5.1');
@@ -159,6 +175,7 @@ describe('counter 5.1', () => {
 
     it('should return undefined if not available', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('pr.json');
 
       const result = getDOIOfItem(item, '5.1');
@@ -168,6 +185,7 @@ describe('counter 5.1', () => {
 
     it('should return undefined if wrong COUNTER version', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getDOIOfItem(item, '5');
@@ -179,6 +197,7 @@ describe('counter 5.1', () => {
   describe('extract Print ISSN', () => {
     it('should return Print ISSN', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getPrintISSNOfItem(item, '5.1');
@@ -188,6 +207,7 @@ describe('counter 5.1', () => {
 
     it('should return undefined if not available', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('pr.json');
 
       const result = getPrintISSNOfItem(item, '5.1');
@@ -197,6 +217,7 @@ describe('counter 5.1', () => {
 
     it('should return undefined if wrong COUNTER version', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getPrintISSNOfItem(item, '5');
@@ -208,6 +229,7 @@ describe('counter 5.1', () => {
   describe('extract Online ISSN', () => {
     it('should return Online ISSN', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getOnlineISSNOfItem(item, '5.1');
@@ -217,6 +239,7 @@ describe('counter 5.1', () => {
 
     it('should return undefined if not available', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('pr.json');
 
       const result = getOnlineISSNOfItem(item, '5.1');
@@ -226,6 +249,7 @@ describe('counter 5.1', () => {
 
     it('should return undefined if wrong COUNTER version', async () => {
       expect.hasAssertions();
+
       const item = await readExampleFile('ir.json');
 
       const result = getOnlineISSNOfItem(item, '5');

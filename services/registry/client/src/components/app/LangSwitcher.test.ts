@@ -14,6 +14,7 @@ describe('switch language', () => {
 
     // Get button
     const button = locator.getByRole('button');
+
     await expect.element(button).toBeVisible();
 
     // Show the menu

@@ -25,6 +25,7 @@ describe('transform COUNTER 5 Item', () => {
 
   it('should return iterator', async () => {
     expect.hasAssertions();
+
     const data = await readExampleFile('pr.json');
 
     const iterator = transformR5ItemToDocuments(data, OPTIONS);
@@ -36,6 +37,7 @@ describe('transform COUNTER 5 Item', () => {
 
   it('should transform item', async () => {
     expect.hasAssertions();
+
     const data = await readExampleFile('pr.json');
 
     const iterator = transformR5ItemToDocuments(data, OPTIONS);
@@ -73,6 +75,7 @@ describe('transform COUNTER 5 Item', () => {
 
   it('should transform parent', async () => {
     expect.hasAssertions();
+
     const data = await readExampleFile('ir.json');
 
     const iterator = transformR5ItemToDocuments(data, OPTIONS);
@@ -87,6 +90,7 @@ describe('transform COUNTER 5 Item', () => {
 
   it('should generate id with additionalIdParts', async () => {
     expect.hasAssertions();
+
     const data = await readExampleFile('pr.json');
 
     const iterator = transformR5ItemToDocuments(data, OPTIONS);
@@ -98,6 +102,7 @@ describe('transform COUNTER 5 Item', () => {
 
   it('should format ISBN', async () => {
     expect.hasAssertions();
+
     const data = await readExampleFile('ir.json');
 
     const iterator = transformR5ItemToDocuments(data, OPTIONS);
@@ -109,6 +114,7 @@ describe('transform COUNTER 5 Item', () => {
 
   it('should resolve on each count on each Performance on each Attribute_Performance', async () => {
     expect.hasAssertions();
+
     const data = await readExampleFile('pr.json');
 
     const iterator = transformR5ItemToDocuments(data, OPTIONS);

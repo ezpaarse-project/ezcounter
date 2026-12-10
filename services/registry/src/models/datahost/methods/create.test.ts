@@ -23,6 +23,7 @@ describe('create Data Host', () => {
 
   it('should query DB', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHost.create).mockResolvedValueOnce(dataHost);
 
     await createDataHost(
@@ -37,6 +38,7 @@ describe('create Data Host', () => {
 
   it('should return created data host', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHost.create).mockResolvedValueOnce(dataHost);
 
     const promise = createDataHost(
@@ -65,6 +67,7 @@ describe('create Data Host Change', () => {
 
   it('should query DB', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHostChange.create).mockResolvedValueOnce(change);
 
     await createDataHostChange(
@@ -82,6 +85,7 @@ describe('create Data Host Change', () => {
 
   it('should return created change', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHostChange.create).mockResolvedValueOnce(change);
 
     const promise = createDataHostChange(

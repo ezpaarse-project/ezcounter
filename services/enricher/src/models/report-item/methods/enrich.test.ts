@@ -31,6 +31,7 @@ describe('enrich report item', () => {
 
   it('should mark job as processing', async () => {
     expect.hasAssertions();
+
     await enrichReportItem('ezunpaywall', job);
 
     expect(sendEnrichJobStatusEvent).toHaveBeenCalledExactlyOnceWith({
@@ -41,6 +42,7 @@ describe('enrich report item', () => {
 
   it('should queue next step', async () => {
     expect.hasAssertions();
+
     vi.mocked(enrichItemUsingOpenAlex).mockImplementationOnce(
       (_data, _opts, next) => {
         // oxlint-disable-next-line typescript/no-explicit-any
@@ -65,6 +67,7 @@ describe('enrich report item', () => {
 
   it('should allow enrich using unpaywall', async () => {
     expect.hasAssertions();
+
     await enrichReportItem('ezunpaywall', job);
 
     expect(enrichItemUsingEzUnpaywall).toHaveBeenCalledOnce();
@@ -72,6 +75,7 @@ describe('enrich report item', () => {
 
   it('should allow enrich using openalex', async () => {
     expect.hasAssertions();
+
     await enrichReportItem('openalex', job);
 
     expect(enrichItemUsingOpenAlex).toHaveBeenCalledOnce();
@@ -79,6 +83,7 @@ describe('enrich report item', () => {
 
   it('should resolves independent from next step', async () => {
     expect.hasAssertions();
+
     // Delay next step
     vi.mocked(enrichItemUsingEzUnpaywall).mockImplementationOnce(
       (_data, _opts, next) => {
@@ -93,11 +98,13 @@ describe('enrich report item', () => {
     await enrichReportItem('ezunpaywall', job).then(() => resolveSpy());
 
     await vi.runAllTimersAsync();
+
     expect(resolveSpy).toHaveBeenCalledBefore(vi.mocked(queueEnrichJob));
   });
 
   it('should notify status', async () => {
     expect.hasAssertions();
+
     vi.mocked(enrichItemUsingEzUnpaywall).mockImplementationOnce(
       (_data, _opts, next) => {
         // oxlint-disable-next-line typescript/no-explicit-any
@@ -128,6 +135,7 @@ describe('enrich report item', () => {
 
   it('should notify status if enrich is from store', async () => {
     expect.hasAssertions();
+
     vi.mocked(enrichItemUsingEzUnpaywall).mockImplementationOnce(
       (_data, _opts, next) => {
         // oxlint-disable-next-line typescript/no-explicit-any
@@ -158,6 +166,7 @@ describe('enrich report item', () => {
 
   it('should notify if enrich fails', async () => {
     expect.hasAssertions();
+
     vi.mocked(enrichItemUsingOpenAlex).mockImplementationOnce(
       (_data, _opts, next) => {
         next(null, 'miss');
@@ -187,6 +196,7 @@ describe('enrich report item', () => {
 
   it('should notify if enrich cannot be done (no suitable identifiers)', async () => {
     expect.hasAssertions();
+
     vi.mocked(enrichItemUsingOpenAlex).mockImplementationOnce(
       (_data, _opts, next) => {
         next(null, 'skipped');
@@ -216,6 +226,7 @@ describe('enrich report item', () => {
 
   it('should notify if error occurs', async () => {
     expect.hasAssertions();
+
     vi.mocked(enrichItemUsingOpenAlex).mockRejectedValueOnce(
       new Error('Enrich error')
     );
@@ -233,6 +244,7 @@ describe('enrich report item', () => {
 
   it('should notify if source is unknown', async () => {
     expect.hasAssertions();
+
     await enrichReportItem('foobar' as 'ezunpaywall', job);
 
     expect(sendEnrichJobStatusEvent).toHaveBeenLastCalledWith({

@@ -17,7 +17,7 @@ export abstract class DBModel {
   /**
    * Create a new model with a prisma client
    *
-   * @param clientOrModel Prisma instance or service.
+   * @param clientOrModel - Prisma instance or service.
    * Default to global prisma instance, if a model is provided it'll reuse the prisma instance
    * and transaction
    */

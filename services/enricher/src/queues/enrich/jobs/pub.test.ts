@@ -12,6 +12,7 @@ import { queueEnrichJob } from './pub';
 describe('queue Enrich Job', () => {
   it('should queue with next source as routingKey', async () => {
     expect.hasAssertions();
+
     await queueEnrichJob({
       data: mockDeep<EnrichJobContent>(),
       enrich: {
@@ -36,6 +37,7 @@ describe('queue Enrich Job', () => {
 
   it('should queue with _insert if no sources left', async () => {
     expect.hasAssertions();
+
     await queueEnrichJob({
       data: mockDeep<EnrichJobContent>(),
       enrich: {
@@ -57,6 +59,7 @@ describe('queue Enrich Job', () => {
 
   it('should queue with first key if no sources are defined', async () => {
     expect.hasAssertions();
+
     await queueEnrichJob({
       data: mockDeep<EnrichJobContent>(),
       enrich: {},
@@ -76,6 +79,7 @@ describe('queue Enrich Job', () => {
 
   it('should NOT throw if queue fails', async () => {
     expect.hasAssertions();
+
     mockedPublisher.send.mockRejectedValueOnce(new Error('Send error'));
 
     const promise = queueEnrichJob({

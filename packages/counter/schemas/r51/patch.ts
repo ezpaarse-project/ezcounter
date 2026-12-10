@@ -8,7 +8,7 @@ import r51Schema from './schema.json' with { type: 'json' };
  *
  * Updates by reference
  *
- * @param schemas to fix
+ * @param schemas - to fix
  */
 function fixRegistryRecord(
   ...schemas: {
@@ -31,7 +31,7 @@ function fixRegistryRecord(
  *
  * Updates by reference
  *
- * @param schemas to fix
+ * @param schemas - to fix
  */
 function fixPeriodDateFormat(
   ...schemas: {
@@ -62,7 +62,7 @@ function fixPeriodDateFormat(
  *
  * Updates by reference
  *
- * @param  {...object} schemas to fix
+ * @param  {...object} schemas - to fix
  */
 function removeISSNCase(
   ...schemas: {
@@ -93,7 +93,7 @@ function removeISSNCase(
  *
  * Updates by reference
  *
- * @param schemas to fix
+ * @param schemas - to fix
  */
 function removeAuthorsUniqueness(
   ...schemas: {
@@ -113,7 +113,7 @@ function removeAuthorsUniqueness(
  *
  * Updates by reference
  *
- * @param schemas to fix
+ * @param schemas - to fix
  */
 function fixSeverityException(
   ...schemas: {
@@ -138,7 +138,7 @@ function fixSeverityException(
  *
  * @deprecated should be fixed by R5.2
  *
- * @param schemas to fix
+ * @param schemas - to fix
  */
 function fixPerfMinProperties(
   ...schemas: {
@@ -160,7 +160,7 @@ function fixPerfMinProperties(
  *
  * @deprecated should be partially fixed by R5.2
  *
- * @param schemas to fix
+ * @param schemas - to fix
  */
 function fixISBNHyphens(
   ...schemas: {

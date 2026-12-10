@@ -15,6 +15,7 @@ import {
 describe('does sync activity exists', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.registrySyncActivity.count).mockResolvedValueOnce({
       id: 1,
@@ -27,6 +28,7 @@ describe('does sync activity exists', () => {
 
   it('should return true if found', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.registrySyncActivity.count).mockResolvedValueOnce({
       id: 1,
@@ -39,6 +41,7 @@ describe('does sync activity exists', () => {
 
   it('should return false if not found', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.registrySyncActivity.count).mockResolvedValueOnce({
       id: 0,
@@ -53,6 +56,7 @@ describe('does sync activity exists', () => {
 describe('find all sync activity', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.registrySyncActivity.findMany).mockResolvedValueOnce([]);
 
     await findAllSyncActivity(
@@ -75,6 +79,7 @@ describe('find all sync activity', () => {
 
   it('should return array', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.registrySyncActivity.findMany).mockResolvedValueOnce([]);
 
     const promise = findAllSyncActivity({}, dbClient);
@@ -86,6 +91,7 @@ describe('find all sync activity', () => {
 describe('count all sync activity', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.registrySyncActivity.count).mockResolvedValueOnce({
       id: 0,
@@ -115,6 +121,7 @@ describe('find one sync activity', () => {
 
   it('should query DB', async () => {
     expect.hasAssertions();
+
     vi.mocked(
       dbClient.registrySyncActivity.findUniqueOrThrow
     ).mockResolvedValueOnce(activity);
@@ -138,6 +145,7 @@ describe('find one sync activity', () => {
 
   it('should return activity', async () => {
     expect.hasAssertions();
+
     vi.mocked(
       dbClient.registrySyncActivity.findUniqueOrThrow
     ).mockResolvedValueOnce(activity);
@@ -162,6 +170,7 @@ describe('find one active sync activity', () => {
 
   it('should query DB', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.registrySyncActivity.findFirst).mockResolvedValueOnce(
       activity
     );
@@ -185,6 +194,7 @@ describe('find one active sync activity', () => {
 
   it('should return activity', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.registrySyncActivity.findFirst).mockResolvedValueOnce(
       activity
     );
@@ -196,6 +206,7 @@ describe('find one active sync activity', () => {
 
   it('should return null if not found', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.registrySyncActivity.findFirst).mockResolvedValueOnce(
       null
     );

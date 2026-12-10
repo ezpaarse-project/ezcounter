@@ -15,7 +15,7 @@ export abstract class RemoteModel {
   /**
    * Create a new model with a fetch client
    *
-   * @param defaults Default fetch options
+   * @param defaults - Default fetch options
    */
   constructor(defaults: FetchOptions) {
     this.$fetch = ofetch.create({

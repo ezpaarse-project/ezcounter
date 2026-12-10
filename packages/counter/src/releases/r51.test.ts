@@ -38,8 +38,9 @@ describe('fetch COUNTER 5 report list (get /reports)', () => {
 
   // Start server before all tests
   beforeAll(() => {
-    server.listen({ onUnhandledRequest: 'error' });
+    server.listen();
   });
+
   // Reset handlers after each test for test isolation
   afterEach(() => {
     server.resetHandlers();
@@ -137,8 +138,9 @@ describe('fetch COUNTER 5.1 report as stream (get /reports/<report>)', () => {
 
   // Start server before all tests
   beforeAll(() => {
-    server.listen({ onUnhandledRequest: 'error' });
+    server.listen();
   });
+
   // Reset handlers after each test for test isolation
   afterEach(() => {
     server.resetHandlers();

@@ -35,6 +35,7 @@ describe('update one harvest job', () => {
 
   it('should query DB', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     vi.mocked(dbClient.harvestJob.findUniqueOrThrow).mockResolvedValueOnce(job);
@@ -51,6 +52,7 @@ describe('update one harvest job', () => {
 
   it('should return job', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     vi.mocked(dbClient.harvestJob.findUniqueOrThrow).mockResolvedValueOnce(job);
@@ -63,6 +65,7 @@ describe('update one harvest job', () => {
 
   it('should update status and took if completed', async () => {
     expect.hasAssertions();
+
     const job = getJob();
     job.status = 'processing';
     job.startedAt = new Date();
@@ -93,6 +96,7 @@ describe('update one harvest job', () => {
 
   it('should update status and took if started and error occurred', async () => {
     expect.hasAssertions();
+
     const job = getJob();
     job.status = 'processing';
     job.startedAt = new Date();
@@ -126,6 +130,7 @@ describe('update one harvest job', () => {
 
   it('should update enrich step', async () => {
     expect.hasAssertions();
+
     const job = getJob();
     job.enrichSources = ['ezunpaywall', 'openalex'];
     job.extract = { items: 10, status: 'done' };
@@ -198,6 +203,7 @@ describe('update one harvest job', () => {
 
   it('should update insert step', async () => {
     expect.hasAssertions();
+
     const job = getJob();
     job.extract = { items: 10, status: 'done' };
     job.insert = {
@@ -243,6 +249,7 @@ describe('update one harvest job', () => {
 
   it('should NOT update status if processing', async () => {
     expect.hasAssertions();
+
     const job = getJob();
     job.status = 'processing';
     job.startedAt = new Date();
@@ -276,6 +283,7 @@ describe('update one harvest job', () => {
 
   it('should NOT update status if not started', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     vi.mocked(dbClient.harvestJob.findUniqueOrThrow).mockResolvedValueOnce(job);
@@ -307,6 +315,7 @@ describe('update one harvest job', () => {
 
   it('should throw if trying to update a done job', async () => {
     expect.hasAssertions();
+
     const job = getJob();
     job.status = 'done';
 
@@ -321,6 +330,7 @@ describe('update one harvest job', () => {
 
   it('should throw if trying to update a error job', async () => {
     expect.hasAssertions();
+
     const job = getJob();
     job.status = 'error';
 

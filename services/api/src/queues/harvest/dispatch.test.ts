@@ -16,6 +16,7 @@ describe('create queues', () => {
 
   it('should create one queue per host', async () => {
     expect.hasAssertions();
+
     mockedChannel.queueDeclare.mockResolvedValueOnce({
       consumerCount: 0,
       messageCount: 0,
@@ -29,6 +30,7 @@ describe('create queues', () => {
 
   it('should create quorum queues', async () => {
     expect.hasAssertions();
+
     mockedChannel.queueDeclare.mockResolvedValueOnce({
       consumerCount: 0,
       messageCount: 0,
@@ -46,6 +48,7 @@ describe('create queues', () => {
 
   it('should return Map', async () => {
     expect.hasAssertions();
+
     mockedChannel.queueDeclare.mockResolvedValueOnce({
       consumerCount: 0,
       messageCount: 0,
@@ -59,6 +62,7 @@ describe('create queues', () => {
 
   it('should track queue creation status', async () => {
     expect.hasAssertions();
+
     // First queue doesn't exists
     mockedChannel.queueDeclare.mockResolvedValueOnce({
       consumerCount: 0,
@@ -80,6 +84,7 @@ describe('create queues', () => {
 
   it('should correctly name queues', async () => {
     expect.hasAssertions();
+
     mockedChannel.queueDeclare.mockResolvedValueOnce({
       consumerCount: 0,
       messageCount: 0,
@@ -95,6 +100,7 @@ describe('create queues', () => {
 
   it('should not throw but report error', async () => {
     expect.hasAssertions();
+
     mockedChannel.queueDeclare.mockRejectedValueOnce(
       new Error('Creation error')
     );
@@ -102,6 +108,7 @@ describe('create queues', () => {
     const result = await ensureDataHostQueues(mockedChannel, hosts);
 
     const queue = result.get(hosts[0]);
+
     expect(queue).toHaveProperty('created', false);
     expect(queue).toHaveProperty('error', {
       code: 'app:ERROR',
@@ -115,6 +122,7 @@ describe('queue harvest jobs', () => {
 
   it('should send jobs', () => {
     expect.hasAssertions();
+
     sendHarvestJobsInQueue({ created: true, name: 'foobar' }, jobs);
 
     expect(mockedPublisher.send).toHaveBeenCalledWith(
@@ -125,6 +133,7 @@ describe('queue harvest jobs', () => {
 
   it('should return id of jobs', async () => {
     expect.hasAssertions();
+
     const result = await sendHarvestJobsInQueue(
       { created: true, name: 'foobar' },
       jobs
@@ -135,6 +144,7 @@ describe('queue harvest jobs', () => {
 
   it('should not throw but bubble error', async () => {
     expect.hasAssertions();
+
     const error = {
       code: 'app:ERROR',
       message: 'Creation error',
@@ -150,6 +160,7 @@ describe('queue harvest jobs', () => {
 
   it('should not throw but report error', async () => {
     expect.hasAssertions();
+
     mockedPublisher.send.mockRejectedValueOnce(new Error('Send error'));
 
     const result = await sendHarvestJobsInQueue(
@@ -167,6 +178,7 @@ describe('queue harvest jobs', () => {
 describe('queue dispatch', () => {
   it('should send dispatch', async () => {
     expect.hasAssertions();
+
     await sendDispatchEvent(mockedChannel, { created: true, name: 'foobar' });
 
     expect(mockedPublisher.send).toHaveBeenCalledOnce();
@@ -174,6 +186,7 @@ describe('queue dispatch', () => {
 
   it('should NOT send dispatch if queue existed', async () => {
     expect.hasAssertions();
+
     await sendDispatchEvent(mockedChannel, { created: false, name: 'foobar' });
 
     expect(mockedPublisher.send).not.toHaveBeenCalled();
@@ -181,6 +194,7 @@ describe('queue dispatch', () => {
 
   it('should not throw but bubble error', async () => {
     expect.hasAssertions();
+
     const error = {
       code: 'app:ERROR',
       message: 'Creation error',
@@ -197,6 +211,7 @@ describe('queue dispatch', () => {
 
   it('should not throw but report error', async () => {
     expect.hasAssertions();
+
     mockedPublisher.send.mockRejectedValueOnce(new Error('Dispatch error'));
 
     const promise = sendDispatchEvent(mockedChannel, {
@@ -212,6 +227,7 @@ describe('queue dispatch', () => {
 
   it('should delete queue if dispatch failed', async () => {
     expect.hasAssertions();
+
     mockedPublisher.send.mockRejectedValueOnce(new Error('Send error'));
 
     await sendDispatchEvent(mockedChannel, { created: true, name: 'foobar' });

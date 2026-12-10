@@ -16,6 +16,7 @@ describe('enrich with Unpaywall', () => {
 
   it('should look for DOI in item', async () => {
     expect.hasAssertions();
+
     const data = mockDeep<EnrichJobContent>();
     data.header.Release = '5.1';
 
@@ -26,6 +27,7 @@ describe('enrich with Unpaywall', () => {
 
   it('should fallback to COUNTER 5', async () => {
     expect.hasAssertions();
+
     const data = mockDeep<EnrichJobContent>();
     data.header.Release = null;
 
@@ -36,6 +38,7 @@ describe('enrich with Unpaywall', () => {
 
   it('should mark item as skipped if no DOI is found', async () => {
     expect.hasAssertions();
+
     const data = mockDeep<EnrichJobContent>();
 
     await enrichItemUsingEzUnpaywall(data, {}, spy);
@@ -45,6 +48,7 @@ describe('enrich with Unpaywall', () => {
 
   it('should mark item as missed if remote sent no response', async () => {
     expect.hasAssertions();
+
     const data = mockDeep<EnrichJobContent>();
 
     vi.mocked(getDOIOfItem).mockReturnValueOnce('10.9999/xxxxxx1');
@@ -60,6 +64,7 @@ describe('enrich with Unpaywall', () => {
 
   it('should transform response to item', async () => {
     expect.hasAssertions();
+
     const data = mockDeep<EnrichJobContent>();
 
     vi.mocked(getDOIOfItem).mockReturnValueOnce('10.9999/xxxxxx1');
@@ -88,6 +93,7 @@ describe('enrich with Unpaywall', () => {
 
   it('should resolves independent from next step', async () => {
     expect.hasAssertions();
+
     const data = mockDeep<EnrichJobContent>();
 
     vi.mocked(getDOIOfItem).mockReturnValueOnce('10.9999/xxxxxx1');
@@ -103,6 +109,7 @@ describe('enrich with Unpaywall', () => {
     await enrichItemUsingEzUnpaywall(data, {}, spy).then(() => resolveSpy());
 
     await vi.runAllTimersAsync();
+
     expect(resolveSpy).toHaveBeenCalledBefore(spy);
   });
 });

@@ -23,6 +23,7 @@ describe('update Data Host', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHost.update).mockResolvedValueOnce(dataHost);
 
     await updateDataHost(
@@ -38,6 +39,7 @@ describe('update Data Host', () => {
 
   it('should return updated data host', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHost.update).mockResolvedValueOnce(dataHost);
 
     const promise = updateDataHost(
@@ -71,6 +73,7 @@ describe('make Data Host local', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHost.update).mockResolvedValueOnce(dataHost);
 
     await unlinkDataHost('id', dbClient);
@@ -87,6 +90,7 @@ describe('make Data Host local', () => {
 
   it('should return updated data host with local set to true', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHost.update).mockResolvedValueOnce(dataHost);
 
     const promise = unlinkDataHost('id', dbClient);

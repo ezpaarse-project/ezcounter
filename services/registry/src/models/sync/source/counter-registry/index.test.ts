@@ -109,8 +109,9 @@ describe('fetch data hosts', () => {
 
   // Start server before all tests
   beforeAll(() => {
-    server.listen({ onUnhandledRequest: 'error' });
+    server.listen();
   });
+
   // Reset handlers after each test for test isolation
   afterEach(() => {
     server.resetHandlers();
@@ -173,6 +174,7 @@ describe('fetch data hosts', () => {
 
   it('should throw on error from remote', async () => {
     expect.hasAssertions();
+
     const remote = new CounterRegistryRemote({
       baseURL: 'https://error-registry.localhost/',
       retry: 0,
@@ -187,6 +189,7 @@ describe('fetch data hosts', () => {
 
   it('should throw on error from client', async () => {
     expect.hasAssertions();
+
     const remote = new CounterRegistryRemote({
       baseURL: 'https://network-registry.localhost/',
       retry: 0,

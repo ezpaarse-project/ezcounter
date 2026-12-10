@@ -360,6 +360,7 @@ describe('count all Data Host', () => {
 describe('does Data Host exists', () => {
   it('should query DB', async () => {
     expect.assertions(1);
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHost.count).mockResolvedValueOnce({
       id: 5,
@@ -372,6 +373,7 @@ describe('does Data Host exists', () => {
 
   it('should return true if found', async () => {
     expect.assertions(1);
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHost.count).mockResolvedValueOnce({ id: 1 });
 
@@ -382,6 +384,7 @@ describe('does Data Host exists', () => {
 
   it('should return false if not found', async () => {
     expect.assertions(1);
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHost.count).mockResolvedValueOnce({ id: 0 });
 
@@ -394,6 +397,7 @@ describe('does Data Host exists', () => {
 describe('find one Data Host', () => {
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHost.findUniqueOrThrow).mockResolvedValueOnce({
       createdAt: new Date(),
       enabled: true,

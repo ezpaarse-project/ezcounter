@@ -32,8 +32,8 @@ type Target = Omit<DataHostRaw, (typeof READONLY_KEYS)[number]>;
 /**
  * Shorthand to resolve diff between two hosts
  *
- * @param source The first host
- * @param target The second host
+ * @param source - The first host
+ * @param target - The second host
  *
  * @returns AThe diff
  */
@@ -43,8 +43,8 @@ const safeDiff = (source: DataHostRaw, target: DataHostRaw): DiffEntry[] =>
 /**
  * Shorthand to resolve diff between source and update data
  *
- * @param source The source
- * @param input The update data (without relations)
+ * @param source - The source
+ * @param input - The update data (without relations)
  *
  * @returns The diff
  */
@@ -94,7 +94,7 @@ const upsertHost = (syncId: string, host: DataHostSync): Promise<DataHostRaw> =>
     // Skip if nothing changed
     const data = await findOneDataHost(input.id, tx);
     const diff = updateDiff(data, input);
-    if (diff.length <= 0) {
+    if (diff.length === 0) {
       return data;
     }
 

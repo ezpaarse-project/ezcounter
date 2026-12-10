@@ -146,7 +146,7 @@ async function getAuthExceptions(
 
   return {
     errors,
-    success: errors.length <= 0,
+    success: errors.length === 0,
   };
 }
 

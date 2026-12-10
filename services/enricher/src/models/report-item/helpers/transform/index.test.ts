@@ -20,6 +20,7 @@ describe('transform COUNTER Item', () => {
 
   it('should supports COUNTER 5', () => {
     expect.hasAssertions();
+
     const data = mockDeep<EnrichJobContent>();
     data.header.Release = '5';
 
@@ -33,6 +34,7 @@ describe('transform COUNTER Item', () => {
 
   it('should supports COUNTER 5.1', () => {
     expect.hasAssertions();
+
     const data = mockDeep<EnrichJobContent>();
     data.header.Release = '5.1';
 
@@ -46,6 +48,7 @@ describe('transform COUNTER Item', () => {
 
   it('should throw if COUNTER Release is not supported', () => {
     expect.hasAssertions();
+
     const data = mockDeep<EnrichJobContent>();
     data.header.Release = '0';
 

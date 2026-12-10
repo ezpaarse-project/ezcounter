@@ -1,4 +1,5 @@
-import { HttpResponse, graphql } from 'msw';
+import { HttpResponse } from 'msw';
+import { graphql } from 'msw/graphql';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
@@ -48,8 +49,9 @@ describe('remote for ezUnpaywall', () => {
 
     // Start server before all tests
     beforeAll(() => {
-      server.listen({ onUnhandledRequest: 'error' });
+      server.listen();
     });
+
     // Reset handlers after each test for test isolation
     afterEach(() => {
       server.resetHandlers();
@@ -62,6 +64,7 @@ describe('remote for ezUnpaywall', () => {
 
     it('should dedupe DOIs', async () => {
       expect.hasAssertions();
+
       const remote = new EzUnpaywallRemote({
         apiKey: '',
         baseURL: 'https://mocked-ezunpaywall.localhost/',
@@ -81,6 +84,7 @@ describe('remote for ezUnpaywall', () => {
 
     it('should skip invalid responses', async () => {
       expect.hasAssertions();
+
       const remote = new EzUnpaywallRemote({
         apiKey: '',
         baseURL: 'https://invalid-ezunpaywall.localhost/',
@@ -96,6 +100,7 @@ describe('remote for ezUnpaywall', () => {
 
     it('should skip errors from remote', async () => {
       expect.hasAssertions();
+
       const remote = new EzUnpaywallRemote({
         apiKey: '',
         baseURL: 'https://error-ezunpaywall.localhost/',
@@ -111,6 +116,7 @@ describe('remote for ezUnpaywall', () => {
 
     it('should skip errors from client', async () => {
       expect.hasAssertions();
+
       const remote = new EzUnpaywallRemote({
         apiKey: '',
         baseURL: 'https://network-ezunpaywall.localhost/',

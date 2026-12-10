@@ -40,7 +40,7 @@
     "date-fns": "catalog:",
     "http-status-codes": "catalog:",
     "json5": "catalog:build",
-    "memfs": "^4.57.2",
+    "memfs": "^4.80.1",
     "pino-pretty": "catalog:dev",
     "stream-chain": "catalog:",
     "stream-json": "catalog:",

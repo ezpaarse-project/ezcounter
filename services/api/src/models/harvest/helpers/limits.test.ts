@@ -28,6 +28,7 @@ describe('limit report with supported', () => {
 
   it('should change nothing if request is supported', () => {
     expect.hasAssertions();
+
     const options = getReportOptions();
     const report = getSupportedReport();
 
@@ -38,6 +39,7 @@ describe('limit report with supported', () => {
 
   it('should change nothing if report is unknown', () => {
     expect.hasAssertions();
+
     const options = getReportOptions();
     options.id = 'custom:tr';
 
@@ -49,6 +51,7 @@ describe('limit report with supported', () => {
 
   it('should return null if unsupported', () => {
     expect.hasAssertions();
+
     const options = getReportOptions();
     const report = getSupportedReport();
     report.supported = false;
@@ -60,6 +63,7 @@ describe('limit report with supported', () => {
 
   it("should change period if there's limits", () => {
     expect.hasAssertions();
+
     const options = getReportOptions();
     const report = getSupportedReport();
     report.firstMonthAvailable = '2025-03';

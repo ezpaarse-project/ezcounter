@@ -12,6 +12,7 @@ vi.mock(import('./steps/extract'));
 describe('handle report exceptions', () => {
   it('should return null if no exceptions', () => {
     expect.hasAssertions();
+
     const result = handleExceptions([]);
 
     expect(result).toBeNull();
@@ -19,6 +20,7 @@ describe('handle report exceptions', () => {
 
   it('should return null if no error exceptions', () => {
     expect.hasAssertions();
+
     const result = handleExceptions([
       {
         code: 'foobar',
@@ -37,6 +39,7 @@ describe('handle report exceptions', () => {
 
   it('should return processing if report is processing', () => {
     expect.hasAssertions();
+
     const result = handleExceptions([
       {
         code: 'counter:1011',
@@ -55,6 +58,7 @@ describe('handle report exceptions', () => {
 
   it('should return unavailable if data host is unavailable', () => {
     expect.hasAssertions();
+
     const result = handleExceptions([
       {
         code: 'counter:1000',
@@ -73,6 +77,7 @@ describe('handle report exceptions', () => {
 
   it('should throw last HarvestError if error exception', () => {
     expect.hasAssertions();
+
     let err: unknown = null;
     try {
       handleExceptions([
@@ -122,6 +127,7 @@ describe('re-harvest or return error', () => {
 
   it('should return null if file is not from remote', () => {
     expect.hasAssertions();
+
     const options = getOptions();
 
     const result = reharvestOrMarkAsError(
@@ -135,6 +141,7 @@ describe('re-harvest or return error', () => {
 
   it('should set forceDownload if file is not from remote', () => {
     expect.hasAssertions();
+
     const options = getOptions();
 
     reharvestOrMarkAsError(
@@ -148,6 +155,7 @@ describe('re-harvest or return error', () => {
 
   it('should return that harvest failed if from remote', () => {
     expect.hasAssertions();
+
     const options = getOptions();
 
     const result = reharvestOrMarkAsError(
@@ -161,6 +169,7 @@ describe('re-harvest or return error', () => {
 
   it('should notify that harvest failed if from remote', () => {
     expect.hasAssertions();
+
     const options = getOptions();
 
     reharvestOrMarkAsError(

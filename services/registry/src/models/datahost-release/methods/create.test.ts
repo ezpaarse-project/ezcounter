@@ -26,6 +26,7 @@ describe('create Release of Data Host', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostRelease.create).mockResolvedValueOnce(release);
 
     await createDataHostRelease(
@@ -42,6 +43,7 @@ describe('create Release of Data Host', () => {
 
   it('should return updated release', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostRelease.create).mockResolvedValueOnce(release);
 
     const promise = createDataHostRelease(
@@ -80,6 +82,7 @@ describe('create Release Change of Data Host', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostReleaseChange.create).mockResolvedValueOnce(
       change
     );
@@ -104,6 +107,7 @@ describe('create Release Change of Data Host', () => {
 
   it('should return created change', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostReleaseChange.create).mockResolvedValueOnce(
       change
     );

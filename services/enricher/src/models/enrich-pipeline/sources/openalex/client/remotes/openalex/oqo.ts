@@ -275,7 +275,7 @@ type OQO = {
 /**
  * Utility to create a builder for an OQO query
  *
- * @param entity the entity to return
+ * @param entity - the entity to return
  *
  * @returns Function that setup the OQO query
  */

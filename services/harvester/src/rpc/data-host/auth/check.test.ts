@@ -13,6 +13,7 @@ vi.mock(import('~/models/data-host/auth/check'));
 describe('handle Credentials check Request', () => {
   it('should call checkCredentials with provided options', async () => {
     expect.hasAssertions();
+
     vi.mocked(checkCredentials).mockResolvedValueOnce({
       errors: [],
       success: true,
@@ -46,6 +47,7 @@ describe('handle Credentials check Request', () => {
 
   it('should use expiration of message as timeout', async () => {
     expect.hasAssertions();
+
     vi.mocked(checkCredentials).mockResolvedValueOnce({
       errors: [],
       success: true,

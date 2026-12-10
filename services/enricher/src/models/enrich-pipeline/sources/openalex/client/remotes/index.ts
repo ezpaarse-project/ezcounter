@@ -17,7 +17,7 @@ type RemoteTypes = 'openalex' | 'cnrs-gateway' | null;
 /**
  * Guess remote type by trying to fetch remote
  *
- * @param conf The config to fetch remote
+ * @param conf - The config to fetch remote
  *
  * @returns Type of remote
  */

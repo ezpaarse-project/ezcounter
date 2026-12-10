@@ -20,6 +20,7 @@ describe('update sync activity', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.registrySyncActivity.update).mockResolvedValueOnce(
       activity
     );
@@ -38,6 +39,7 @@ describe('update sync activity', () => {
 
   it('should return updated activity', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.registrySyncActivity.update).mockResolvedValueOnce(
       activity
     );

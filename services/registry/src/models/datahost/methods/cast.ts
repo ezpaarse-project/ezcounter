@@ -8,7 +8,7 @@ import { DataHost, DataHostDiffEntry, type DataHostRaw } from '../dto/read';
  *
  * Also resolve available releases ids
  *
- * @param host The host with changes
+ * @param host - The host with changes
  *
  * @returns The host with list of id applied
  */

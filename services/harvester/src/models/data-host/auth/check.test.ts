@@ -17,6 +17,7 @@ vi.mock(import('~/models/report/methods/extract/exceptions'));
 describe('credentials check', () => {
   it('should fetch report', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
     const options: AuthCheckOptions = {
@@ -44,6 +45,7 @@ describe('credentials check', () => {
 
   it('should set period to 3 months prior if not provided', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
     vi.setSystemTime(new Date(2025, 5));
 
@@ -72,6 +74,7 @@ describe('credentials check', () => {
 
   it('should write file into temp dir', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
     const options: AuthCheckOptions = {
@@ -97,6 +100,7 @@ describe('credentials check', () => {
 
   it('should ignore non auth related exceptions', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([
       {
         Code: '1010',
@@ -123,6 +127,7 @@ describe('credentials check', () => {
 
   it('should return HTTP errors', async () => {
     expect.hasAssertions();
+
     vi.mocked(fetchReportAsStream).mockImplementationOnce(
       (_release, _report) => {
         // oxlint-disable-next-line no-empty-function
@@ -160,6 +165,7 @@ describe('credentials check', () => {
 
   it('should return auth related exceptions', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([
       {
         Code: '2000',
@@ -188,6 +194,7 @@ describe('credentials check', () => {
 
   it('should return error if exception is invalid', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockRejectedValueOnce(
       new Error('Invalid exception')
     );
@@ -213,6 +220,7 @@ describe('credentials check', () => {
 
   it('should delete temporary report', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);
 
     const options: AuthCheckOptions = {
@@ -233,6 +241,7 @@ describe('credentials check', () => {
 
   it('should return error if unable to cache report', async () => {
     expect.hasAssertions();
+
     vi.mocked(mkdir).mockRejectedValueOnce(new Error('Folder error'));
 
     vi.mocked(extractReportExceptions).mockResolvedValueOnce([]);

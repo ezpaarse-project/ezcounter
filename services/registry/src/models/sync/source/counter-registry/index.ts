@@ -101,7 +101,7 @@ export class CounterRegistryRemote extends RemoteModel implements ISyncRemote {
   /**
    * Fetch a COUNTER Registry "sushi-service"
    *
-   * @param url The URL to the service
+   * @param url - The URL to the service
    *
    * @returns The parsed service
    */

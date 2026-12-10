@@ -9,8 +9,8 @@ import {
 /**
  * Helper to apply changes on a report
  *
- * @param report The report
- * @param report.changes The changes to apply
+ * @param report - The report
+ * @param report.changes - The changes to apply
  *
  * @returns The report with list of id applied
  */

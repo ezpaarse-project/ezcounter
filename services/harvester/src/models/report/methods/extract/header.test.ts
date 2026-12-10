@@ -20,6 +20,7 @@ describe('counter 5', () => {
   describe('extract report header', () => {
     it('should return header', async () => {
       expect.hasAssertions();
+
       const header = await extractReportHeader(
         '/examples/reports/5/ir/valid.json',
         OPTIONS
@@ -33,6 +34,7 @@ describe('counter 5', () => {
 
     it("should throw if release doesn't match", async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5.1/ir/empty.json',
         OPTIONS
@@ -43,6 +45,7 @@ describe('counter 5', () => {
 
     it("should throw if id doesn't match", async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5/pr/valid.json',
         OPTIONS
@@ -53,6 +56,7 @@ describe('counter 5', () => {
 
     it('should throw if no header is found', async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5/ir/missing_header.json',
         OPTIONS
@@ -65,6 +69,7 @@ describe('counter 5', () => {
 
     it('should throw if header is invalid', async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5/ir/invalid_header.json',
         OPTIONS
@@ -76,6 +81,7 @@ describe('counter 5', () => {
 
     it("shouldn't throw if header is invalid and validation doesn't exists", async () => {
       expect.hasAssertions();
+
       const options = {
         ...OPTIONS,
         report: {
@@ -94,6 +100,7 @@ describe('counter 5', () => {
 
     it('should throw if not JSON', async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5/ir/invalid.json.txt',
         OPTIONS
@@ -106,6 +113,7 @@ describe('counter 5', () => {
 
     it("should throw if doesn't exists", async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5/ir/does-not-exists.json.txt',
         OPTIONS
@@ -117,6 +125,7 @@ describe('counter 5', () => {
 
     it('should be able to be aborted', async () => {
       expect.hasAssertions();
+
       const controller = new AbortController();
 
       const promise = extractReportHeader(
@@ -171,6 +180,7 @@ describe('counter 5', () => {
 
     it('should return null if unable to parse', () => {
       expect.hasAssertions();
+
       const id = extractRegistryId({
         ...HEADER,
         // @ts-expect-error - Registry_Record shouldn't be present in R5
@@ -196,6 +206,7 @@ describe('counter 5.1', () => {
   describe('extract report header', () => {
     it('should return header', async () => {
       expect.hasAssertions();
+
       const header = await extractReportHeader(
         '/examples/reports/5.1/ir/valid.json',
         OPTIONS
@@ -209,6 +220,7 @@ describe('counter 5.1', () => {
 
     it("should throw if release doesn't match", async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5/ir/empty.json',
         OPTIONS
@@ -219,6 +231,7 @@ describe('counter 5.1', () => {
 
     it("should throw if id doesn't match", async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5.1/pr/valid.json',
         OPTIONS
@@ -229,6 +242,7 @@ describe('counter 5.1', () => {
 
     it('should throw if no header is found', async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5.1/ir/missing_header.json',
         OPTIONS
@@ -241,6 +255,7 @@ describe('counter 5.1', () => {
 
     it('should throw if header is invalid', async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5.1/ir/invalid_header.json',
         OPTIONS
@@ -252,6 +267,7 @@ describe('counter 5.1', () => {
 
     it("shouldn't throw if header is invalid and validation doesn't exists", async () => {
       expect.hasAssertions();
+
       const options = {
         ...OPTIONS,
         report: {
@@ -270,6 +286,7 @@ describe('counter 5.1', () => {
 
     it('should throw if not JSON', async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5.1/ir/invalid.json.txt',
         OPTIONS
@@ -282,6 +299,7 @@ describe('counter 5.1', () => {
 
     it("should throw if doesn't exists", async () => {
       expect.hasAssertions();
+
       const promise = extractReportHeader(
         '/examples/reports/5.1/ir/does-not-exists.json.txt',
         OPTIONS
@@ -293,6 +311,7 @@ describe('counter 5.1', () => {
 
     it('should be able to be aborted', async () => {
       expect.hasAssertions();
+
       const controller = new AbortController();
 
       const promise = extractReportHeader(
@@ -328,6 +347,7 @@ describe('counter 5.1', () => {
 
     it('should return ID from Registry_Record', () => {
       expect.hasAssertions();
+
       const id = extractRegistryId(HEADER);
 
       expect(id).toBe(ID);
@@ -335,6 +355,7 @@ describe('counter 5.1', () => {
 
     it('should return null if unable to parse', () => {
       expect.hasAssertions();
+
       const id = extractRegistryId({
         ...HEADER,
         Registry_Record: undefined,

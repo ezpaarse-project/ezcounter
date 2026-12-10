@@ -33,6 +33,7 @@ const MOCKED_SERVICE: Heartbeat = {
 describe('get /health', () => {
   it('should return information about self', async () => {
     expect.hasAssertions();
+
     vi.mocked(getAllServices).mockReturnValueOnce([MOCKED_SERVICE]);
 
     const promise = server.inject({
@@ -54,6 +55,7 @@ describe('get /health', () => {
 describe('get /health/services', () => {
   it('should return OK', async () => {
     expect.hasAssertions();
+
     vi.mocked(getAllServices).mockReturnValueOnce([MOCKED_SERVICE]);
 
     const promise = server.inject({
@@ -66,6 +68,7 @@ describe('get /health/services', () => {
 
   it('should return information about others', async () => {
     expect.hasAssertions();
+
     await server.inject({
       method: 'GET',
       url: '/health/services',
@@ -78,6 +81,7 @@ describe('get /health/services', () => {
 describe('get /health/services/:name', () => {
   it('should return OK', async () => {
     expect.hasAssertions();
+
     vi.mocked(getAllServices).mockReturnValueOnce([MOCKED_SERVICE]);
 
     const promise = server.inject({
@@ -90,6 +94,7 @@ describe('get /health/services/:name', () => {
 
   it("should return NOT_FOUND if service doesn't exists", async () => {
     expect.hasAssertions();
+
     vi.mocked(getAllServices).mockReturnValueOnce([MOCKED_SERVICE]);
 
     const response = await server.inject({
@@ -107,6 +112,7 @@ describe('get /health/services/:name', () => {
 describe('get /health/probes/liveness', () => {
   it('should return OK (204)', async () => {
     expect.hasAssertions();
+
     const promise = server.inject({
       method: 'GET',
       url: '/health/probes/liveness',
@@ -119,6 +125,7 @@ describe('get /health/probes/liveness', () => {
 describe('get /health/probes/readiness', () => {
   it('should return OK (204)', async () => {
     expect.hasAssertions();
+
     vi.mocked(getMissingMandatoryServices).mockReturnValueOnce([]);
 
     const promise = server.inject({
@@ -131,6 +138,7 @@ describe('get /health/probes/readiness', () => {
 
   it('should check if services are missing', async () => {
     expect.hasAssertions();
+
     vi.mocked(getMissingMandatoryServices).mockReturnValueOnce([]);
 
     await server.inject({
@@ -143,6 +151,7 @@ describe('get /health/probes/readiness', () => {
 
   it('should return SERVICE_UNAVAILABLE if some mandatory services are missing', async () => {
     expect.hasAssertions();
+
     vi.mocked(getMissingMandatoryServices).mockReturnValueOnce([
       'missing-service',
     ]);

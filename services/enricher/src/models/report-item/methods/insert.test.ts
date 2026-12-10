@@ -30,6 +30,7 @@ describe('insert report item', () => {
 
   it('should mark job as processing', async () => {
     expect.hasAssertions();
+
     await insertReportItem(job);
 
     expect(sendEnrichJobStatusEvent).toHaveBeenCalledExactlyOnceWith({
@@ -40,6 +41,7 @@ describe('insert report item', () => {
 
   it('should transform item with provided options', async () => {
     expect.hasAssertions();
+
     await insertReportItem(job);
 
     expect(transformReportItemToDocuments).toHaveBeenCalledWith(
@@ -50,6 +52,7 @@ describe('insert report item', () => {
 
   it('should add to COUNTER document buffer with additional data', async () => {
     expect.hasAssertions();
+
     // Generate some mocked documents
     // oxlint-disable-next-line vitest/prefer-mock-return-shorthand - Need to have generator function
     vi.mocked(transformReportItemToDocuments).mockImplementationOnce(
@@ -74,6 +77,7 @@ describe('insert report item', () => {
 
   it('should notify about progress once per item', async () => {
     expect.hasAssertions();
+
     // Generate some mocked documents
     vi.mocked(transformReportItemToDocuments).mockImplementationOnce(
       function* generate() {
@@ -115,6 +119,7 @@ describe('insert report item', () => {
 
     // Wait for debounce to resolve
     await vi.runAllTimersAsync();
+
     expect(sendEnrichJobStatusEvent).toHaveBeenLastCalledWith(
       expect.objectContaining({
         id: 'job-id',
@@ -131,6 +136,7 @@ describe('insert report item', () => {
 
   it('should NOT notify about progress if document is not inserted', async () => {
     expect.hasAssertions();
+
     // Generate some mocked documents
     // oxlint-disable-next-line vitest/prefer-mock-return-shorthand - Need to have generator function
     vi.mocked(transformReportItemToDocuments).mockImplementationOnce(
@@ -151,12 +157,14 @@ describe('insert report item', () => {
 
     // Wait for debounce to resolve
     await vi.runAllTimersAsync();
+
     // 1 for initial status
     expect(sendEnrichJobStatusEvent).toHaveBeenCalledOnce();
   });
 
   it('should notify about error', async () => {
     expect.hasAssertions();
+
     // Generate some mocked documents
     // oxlint-disable-next-line vitest/prefer-mock-return-shorthand - Need to have generator function
     vi.mocked(transformReportItemToDocuments).mockImplementationOnce(

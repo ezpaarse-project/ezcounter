@@ -21,6 +21,7 @@ describe('update report of Data Host', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostReport.update).mockResolvedValueOnce(report);
 
     await updateDataHostReport(
@@ -40,6 +41,7 @@ describe('update report of Data Host', () => {
 
   it('should return updated report', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostReport.update).mockResolvedValueOnce(report);
 
     const promise = updateDataHostReport(
@@ -74,6 +76,7 @@ describe('unsupport Data Host Report', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostReport.update).mockResolvedValueOnce(report);
 
     await unsupportDataHostReport(
@@ -96,6 +99,7 @@ describe('unsupport Data Host Report', () => {
 
   it('should return updated report with supported set to false', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostReport.update).mockResolvedValueOnce(report);
 
     const promise = unsupportDataHostReport(

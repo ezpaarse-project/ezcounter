@@ -53,6 +53,7 @@ describe('trigger harvest hooks', () => {
   describe('on job end', () => {
     it('should trigger if job is errored', async () => {
       expect.assertions(1);
+
       const target = getJob();
       const source = getJob();
 
@@ -71,6 +72,7 @@ describe('trigger harvest hooks', () => {
 
     it('should trigger if job is complete', async () => {
       expect.assertions(1);
+
       const target = getJob();
 
       target.status = 'done';
@@ -88,6 +90,7 @@ describe('trigger harvest hooks', () => {
 
     it('should NOT trigger if job not ended', async () => {
       expect.assertions(1);
+
       const target = getJob();
       const source = getJob();
 
@@ -100,6 +103,7 @@ describe('trigger harvest hooks', () => {
 
     it('should NOT trigger if job already ended', async () => {
       expect.assertions(1);
+
       const target = getJob();
       const source = getJob();
 
@@ -115,6 +119,7 @@ describe('trigger harvest hooks', () => {
   describe('on step end', () => {
     it('should trigger if step is complete', async () => {
       expect.assertions(1);
+
       const target = getJob();
       const source = getJob();
 
@@ -133,6 +138,7 @@ describe('trigger harvest hooks', () => {
 
     it('should NOT trigger if step not ended', async () => {
       expect.assertions(1);
+
       const target = getJob();
       const source = getJob();
 
@@ -145,6 +151,7 @@ describe('trigger harvest hooks', () => {
 
     it('should trigger before job completion', async () => {
       expect.assertions(2);
+
       const target = getJob();
       const source = getJob();
 
@@ -167,6 +174,7 @@ describe('trigger harvest hooks', () => {
 
     it('should NOT trigger if step already ended', async () => {
       expect.assertions(1);
+
       const target = getJob();
       const source = getJob();
 

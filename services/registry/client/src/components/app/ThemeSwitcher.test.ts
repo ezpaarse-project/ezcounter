@@ -13,6 +13,7 @@ describe('switch theme', () => {
 
     // Get button
     const button = locator.getByRole('button');
+
     await expect.element(button).toBeVisible();
   });
 

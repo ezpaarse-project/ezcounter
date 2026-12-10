@@ -30,8 +30,8 @@ type Target = Omit<DataHostReleaseRaw, (typeof READONLY_KEYS)[number]>;
 /**
  * Shorthand to resolve diff between two releases
  *
- * @param source The first release
- * @param target The second release
+ * @param source - The first release
+ * @param target - The second release
  *
  * @returns AThe diff
  */
@@ -44,8 +44,8 @@ const safeDiff = (
 /**
  * Shorthand to resolve diff between source and update data
  *
- * @param source The source
- * @param input The update data (without relations)
+ * @param source - The source
+ * @param input - The update data (without relations)
  *
  * @returns The diff
  */
@@ -104,7 +104,7 @@ const upsertHostRelease = (
     // Skip if nothing changed
     const data = await findOneDataHostRelease(releaseId, tx);
     const diff = updateDiff(data, input);
-    if (diff.length <= 0) {
+    if (diff.length === 0) {
       return data;
     }
 

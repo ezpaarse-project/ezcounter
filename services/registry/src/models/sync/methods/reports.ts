@@ -29,8 +29,8 @@ type Target = Omit<DataHostReportRaw, (typeof READONLY_KEYS)[number]>;
 /**
  * Shorthand to resolve diff between two hosts
  *
- * @param source The first host
- * @param target The second host
+ * @param source - The first host
+ * @param target - The second host
  *
  * @returns AThe diff
  */
@@ -43,8 +43,8 @@ const safeDiff = (
 /**
  * Shorthand to resolve diff between source and update data
  *
- * @param source The source
- * @param input The update data (without relations)
+ * @param source - The source
+ * @param input - The update data (without relations)
  *
  * @returns The diff
  */
@@ -99,7 +99,7 @@ const upsertHostReport = (
     // Skip if nothing changed
     const data = await findOneDataHostReport(reportId, tx);
     const diff = updateDiff(data, input);
-    if (diff.length <= 0) {
+    if (diff.length === 0) {
       return data;
     }
 

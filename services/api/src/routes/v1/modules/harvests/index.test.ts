@@ -30,6 +30,7 @@ const server = await createTestServer(async (fastify) => {
 describe('get /harvests', () => {
   it('should return array of harvest jobs', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedHarvestJobModel.countAll).mockResolvedValueOnce(0);
     vi.mocked(mockedHarvestJobModel.findAll).mockResolvedValueOnce([]);
 
@@ -114,6 +115,7 @@ describe('post /harvests/_bulk', () => {
 
   it('should return CREATED with requestId', async () => {
     expect.hasAssertions();
+
     vi.mocked(queueHarvestRequest).mockResolvedValueOnce('test-request');
 
     const response = await server.inject({
@@ -132,6 +134,7 @@ describe('post /harvests/_bulk', () => {
 
   it('should queue request', async () => {
     expect.hasAssertions();
+
     vi.mocked(queueHarvestRequest).mockResolvedValueOnce('foobar');
 
     await server.inject({
@@ -145,6 +148,7 @@ describe('post /harvests/_bulk', () => {
 
   it('should return BAD_REQUEST if body is invalid', async () => {
     expect.hasAssertions();
+
     vi.mocked(queueHarvestRequest).mockResolvedValueOnce('test-request');
 
     const response = await server.inject({

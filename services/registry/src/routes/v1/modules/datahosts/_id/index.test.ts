@@ -40,6 +40,7 @@ describe('get /datahosts/:id', () => {
 
   it('should return data host', async () => {
     expect.assertions(2);
+
     vi.mocked(assertDataHostRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostModel.findOne).mockResolvedValueOnce(host);
 
@@ -59,6 +60,7 @@ describe('get /datahosts/:id', () => {
 
   it('should return NOT_FOUND if data host does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(assertDataHostRegistered).mockRejectedValueOnce(
       new HTTPError(404, 'Data host "id" is not registered')
     );
@@ -99,6 +101,7 @@ describe('put /datahosts/:id', () => {
 
   it('should return data host', async () => {
     expect.assertions(2);
+
     vi.mocked(assertDataHostRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostModel.updateLocal).mockResolvedValueOnce(host);
 
@@ -119,6 +122,7 @@ describe('put /datahosts/:id', () => {
 
   it('should update data host', async () => {
     expect.assertions(1);
+
     vi.mocked(assertDataHostRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostModel.updateLocal).mockResolvedValueOnce(host);
 
@@ -136,6 +140,7 @@ describe('put /datahosts/:id', () => {
 
   it('should return BAD_REQUEST if body is invalid', async () => {
     expect.assertions(3);
+
     const response = await server.inject({
       body: [],
       method: 'PUT',
@@ -154,6 +159,7 @@ describe('put /datahosts/:id', () => {
 
   it('should return NOT_FOUND if data host does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(assertDataHostRegistered).mockRejectedValueOnce(
       new HTTPError(404, 'Data host "id" is not registered')
     );
@@ -174,6 +180,7 @@ describe('put /datahosts/:id', () => {
 describe('delete /datahosts/:id', () => {
   it('should delete data host', async () => {
     expect.assertions(1);
+
     vi.mocked(mockedDataHostModel.delete).mockResolvedValueOnce(true);
 
     await server.inject({

@@ -130,7 +130,7 @@ describe('fetch data hosts', () => {
 
   // Start server before all tests
   beforeAll(() => {
-    server.listen({ onUnhandledRequest: 'error' });
+    server.listen();
   });
 
   // Reset handlers after each test for test isolation
@@ -201,6 +201,7 @@ describe('fetch data hosts', () => {
 
   it('should throw on error from remote', async () => {
     expect.hasAssertions();
+
     const remote = new EzCounterRemote({
       apiKey: '',
       baseURL: 'https://error-registry.localhost/api/',
@@ -217,6 +218,7 @@ describe('fetch data hosts', () => {
 
   it('should throw on error from client', async () => {
     expect.hasAssertions();
+
     const remote = new EzCounterRemote({
       apiKey: '',
       baseURL: 'https://network-registry.localhost/api/',

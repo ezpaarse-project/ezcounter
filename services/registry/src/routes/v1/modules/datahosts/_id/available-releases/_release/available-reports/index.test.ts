@@ -41,6 +41,7 @@ describe('get /datahosts/:id/available-releases/:releaseId/available-reports', (
 
   it('should return array of available reports', async () => {
     expect.assertions(5);
+
     vi.mocked(assertReleaseRegistered).mockResolvedValueOnce();
     vi.mocked(mockedDataHostReportModel.findAll).mockResolvedValueOnce(reports);
     vi.mocked(mockedDataHostReportModel.countAll).mockResolvedValueOnce(
@@ -80,6 +81,7 @@ describe('get /datahosts/:id/available-releases/:releaseId/available-reports', (
 
   it('should return NOT_FOUND if data host release does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(assertReleaseRegistered).mockRejectedValueOnce(
       new HTTPError(404, 'Release "5" is not registered for data host "id"')
     );

@@ -17,6 +17,7 @@ describe('get Document by DOI', () => {
 
   it('should try to get document from store', async () => {
     expect.hasAssertions();
+
     await getWorkByDOI('10.9999/xxxxxx1', spy);
 
     expect(mockedStore.get).toHaveBeenCalledExactlyOnceWith(
@@ -26,6 +27,7 @@ describe('get Document by DOI', () => {
 
   it('should return stored document', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedStore).get.mockResolvedValueOnce({
       authorships: [],
       ids: {
@@ -54,6 +56,7 @@ describe('get Document by DOI', () => {
 
   it('should ignore invalid stored document', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedStore).get.mockResolvedValueOnce({
       foobar: true,
       // oxlint-disable-next-line typescript/no-explicit-any - have many overloads
@@ -73,6 +76,7 @@ describe('get Document by DOI', () => {
 
   it('should ignore store failures', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedStore).get.mockRejectedValueOnce(new Error('Store error'));
 
     vi.mocked(bufferedFetchOneWorkByDOI).mockImplementationOnce(
@@ -89,6 +93,7 @@ describe('get Document by DOI', () => {
 
   it('should buffer fetch if store is unavailable', async () => {
     expect.hasAssertions();
+
     await getWorkByDOI('10.9999/xxxxxx1', spy);
 
     expect(bufferedFetchOneWorkByDOI).toHaveBeenCalledOnce();
@@ -96,6 +101,7 @@ describe('get Document by DOI', () => {
 
   it('should store fetch results', async () => {
     expect.hasAssertions();
+
     vi.mocked(bufferedFetchOneWorkByDOI).mockImplementationOnce(
       (_remote, _doi, onFetched) => {
         onFetched({
@@ -125,6 +131,7 @@ describe('get Document by DOI', () => {
 
   it('should NOT store fetch results if no results', async () => {
     expect.hasAssertions();
+
     vi.mocked(bufferedFetchOneWorkByDOI).mockImplementationOnce(
       (_remote, _doi, onFetched) => {
         onFetched(null);
@@ -139,6 +146,7 @@ describe('get Document by DOI', () => {
 
   it('should NOT throw if store failure', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedStore).set.mockRejectedValueOnce(new Error('Store error'));
 
     vi.mocked(bufferedFetchOneWorkByDOI).mockImplementationOnce(
@@ -165,6 +173,7 @@ describe('get Document by DOI', () => {
 
   it('should resolves independent from onDocument', async () => {
     expect.hasAssertions();
+
     vi.mocked(bufferedFetchOneWorkByDOI).mockImplementationOnce(
       (_remote, _doi, onFetched) => {
         setTimeout(() => {
@@ -189,6 +198,7 @@ describe('get Document by DOI', () => {
     await getWorkByDOI('10.9999/xxxxxx1', spy).then(() => resolveSpy());
 
     await vi.runAllTimersAsync();
+
     expect(resolveSpy).toHaveBeenCalledBefore(spy);
   });
 });

@@ -7,6 +7,7 @@ import { createManyHarvestJob } from './create';
 describe('create many Harvest Job', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     await createManyHarvestJob([], dbClient);
 
     expect(dbClient.harvestJob.createMany).toHaveBeenCalledOnce();

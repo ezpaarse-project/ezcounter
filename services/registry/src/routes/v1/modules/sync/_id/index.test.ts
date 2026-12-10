@@ -34,6 +34,7 @@ describe('get /sync/:id', () => {
 
   it('should return activity', async () => {
     expect.assertions(2);
+
     vi.mocked(mockedSyncActivityModel.findOne).mockResolvedValueOnce(activity);
 
     const response = await server.inject({
@@ -52,6 +53,7 @@ describe('get /sync/:id', () => {
 
   it('should return NOT_FOUND if activity does not exist', async () => {
     expect.assertions(2);
+
     vi.mocked(mockedSyncActivityModel.findOne).mockRejectedValueOnce(
       new Error('Not found')
     );

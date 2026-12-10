@@ -27,6 +27,7 @@ const server = await createTestServer(async (fastify) => {
 describe('get /sync', () => {
   it('should return array of registered data hosts', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedSyncActivityModel.findAll).mockResolvedValueOnce([]);
     vi.mocked(mockedSyncActivityModel.countAll).mockResolvedValueOnce(0);
 

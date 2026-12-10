@@ -5,6 +5,7 @@ import { asHarvestException } from './exceptions';
 describe('http code as HarvestException', () => {
   it('should return pre-registered exception', () => {
     expect.hasAssertions();
+
     const exception = asHarvestException(202);
 
     expect(exception).toMatchObject({
@@ -16,6 +17,7 @@ describe('http code as HarvestException', () => {
 
   it('should return undefined if not an error and not registered', () => {
     expect.hasAssertions();
+
     const exception = asHarvestException(200);
 
     expect(exception).toBeUndefined();
@@ -23,6 +25,7 @@ describe('http code as HarvestException', () => {
 
   it('should return HTTP exception if error and not registered', () => {
     expect.hasAssertions();
+
     const exception = asHarvestException(418);
 
     expect(exception).toMatchObject({
@@ -34,6 +37,7 @@ describe('http code as HarvestException', () => {
 
   it('should return generic error if HTTP code is unknown', () => {
     expect.hasAssertions();
+
     const exception = asHarvestException(999);
 
     expect(exception).toMatchObject({
@@ -47,6 +51,7 @@ describe('http code as HarvestException', () => {
 describe('exception as HarvestException', () => {
   it('should return warn for codes between 1 and 999', () => {
     expect.hasAssertions();
+
     const exception = asHarvestException({
       Code: 512,
       Message: '512 is a custom warning',
@@ -58,6 +63,7 @@ describe('exception as HarvestException', () => {
   describe('should sanitise severity if provided', () => {
     it('debug', () => {
       expect.hasAssertions();
+
       const exception = asHarvestException({
         Code: 9999,
         Message: '9999 is not standard, but should be considered as info',
@@ -69,6 +75,7 @@ describe('exception as HarvestException', () => {
 
     it('fatal', () => {
       expect.hasAssertions();
+
       const exception = asHarvestException({
         Code: 9999,
         Message: '9999 is not standard, but should be considered as error',
@@ -81,6 +88,7 @@ describe('exception as HarvestException', () => {
 
   it('should error if unknown', () => {
     expect.hasAssertions();
+
     const exception = asHarvestException({
       Code: 9999,
       Message: '9999 is not standard, but should be considered as error',
@@ -91,6 +99,7 @@ describe('exception as HarvestException', () => {
 
   it('should return code with prefix', () => {
     expect.hasAssertions();
+
     const exception = asHarvestException({
       Code: 2000,
       Message: 'Requestor Not Authorized to Access Service',
@@ -101,6 +110,7 @@ describe('exception as HarvestException', () => {
 
   it('should return data instead of message', () => {
     expect.hasAssertions();
+
     const exception = asHarvestException({
       Code: 2000,
       Data: 'API key is invalid',
@@ -112,6 +122,7 @@ describe('exception as HarvestException', () => {
 
   it('should return help url if provided', () => {
     expect.hasAssertions();
+
     const exception = asHarvestException({
       Code: 2000,
       Data: 'API key is invalid',

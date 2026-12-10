@@ -24,7 +24,7 @@
     "start": "node --enable-source-maps dist/app.mjs"
   },
   "dependencies": {
-    "@fastify/swagger-ui": "^6.1.1",
+    "@fastify/swagger-ui": "^6.1.5",
     "pino": "catalog:"
   },
   "devDependencies": {
@@ -36,16 +36,16 @@
     "@ezcounter/rabbitmq": "workspace:*",
     "@ezcounter/rolldown": "workspace:*",
     "@ezcounter/toolbox": "workspace:*",
-    "@fastify/cors": "^11.3.0",
-    "@fastify/helmet": "^13.1.1",
-    "@fastify/http-proxy": "^11.7.1",
-    "@fastify/multipart": "^10.1.1",
-    "@fastify/swagger": "^9.8.1",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/http-proxy": "^11.7.2",
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/swagger": "^9.9.6",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:test",
     "date-fns": "catalog:",
-    "fastify": "^5.12.3",
-    "fastify-plugin": "^6.0.0",
+    "fastify": "^5.12.8",
+    "fastify-plugin": "^6.0.1",
     "fastify-type-provider-zod": "^7.0.0",
     "http-status-codes": "catalog:",
     "json5": "catalog:build",

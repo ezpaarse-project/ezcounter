@@ -14,6 +14,7 @@ import {
 describe('does Data Host supports report', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostReport.count).mockResolvedValueOnce({
       reportId: 1,
@@ -29,6 +30,7 @@ describe('does Data Host supports report', () => {
 
   it('should return true if found', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostReport.count).mockResolvedValueOnce({
       reportId: 1,
@@ -44,6 +46,7 @@ describe('does Data Host supports report', () => {
 
   it('should return false if not found', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostReport.count).mockResolvedValueOnce({
       reportId: 0,
@@ -231,6 +234,7 @@ describe('find one report supported by Data Host', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostReport.findUniqueOrThrow).mockResolvedValueOnce(
       report
     );
@@ -257,6 +261,7 @@ describe('find one report supported by Data Host', () => {
 
   it('should return report', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostReport.findUniqueOrThrow).mockResolvedValueOnce(
       report
     );

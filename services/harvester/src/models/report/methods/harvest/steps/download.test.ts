@@ -34,6 +34,7 @@ describe('cache report', () => {
 
     it('should have source "file"', async () => {
       expect.hasAssertions();
+
       const result = await cacheReport(REPORT, OPTIONS);
 
       expect(result.source).toBe('file');
@@ -42,6 +43,7 @@ describe('cache report', () => {
 
     it("shouldn't read archive", async () => {
       expect.hasAssertions();
+
       await cacheReport(REPORT, OPTIONS);
 
       expect(createGunzip).not.toHaveBeenCalled();
@@ -49,6 +51,7 @@ describe('cache report', () => {
 
     it("shouldn't download", async () => {
       expect.hasAssertions();
+
       await cacheReport(REPORT, OPTIONS);
 
       expect(fetchReportAsStream).not.toHaveBeenCalled();
@@ -56,6 +59,7 @@ describe('cache report', () => {
 
     it("shouldn't write file", async () => {
       expect.hasAssertions();
+
       await cacheReport(REPORT, OPTIONS);
 
       expect(createWriteStream).not.toHaveBeenCalledWith(REPORT.path);
@@ -63,6 +67,7 @@ describe('cache report', () => {
 
     it('should notify progress', async () => {
       expect.hasAssertions();
+
       await cacheReport(REPORT, OPTIONS);
 
       expect(sendHarvestJobStatusEvent).toHaveBeenCalledWith({
@@ -77,6 +82,7 @@ describe('cache report', () => {
 
     it("shouldn't be able to be aborted", async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
 
       const promise = cacheReport(REPORT, OPTIONS, timeout);
@@ -84,6 +90,7 @@ describe('cache report', () => {
       vi.runAllTimers();
 
       await expect(promise).resolves.not.toThrow();
+
       vi.useRealTimers();
     });
   });
@@ -96,6 +103,7 @@ describe('cache report', () => {
 
     it('should have source "archive"', async () => {
       expect.hasAssertions();
+
       const result = await cacheReport(ARCHIVED_REPORT, OPTIONS);
 
       expect(result.source).toBe('archive');
@@ -104,6 +112,7 @@ describe('cache report', () => {
 
     it('should read archive', async () => {
       expect.hasAssertions();
+
       await cacheReport(ARCHIVED_REPORT, OPTIONS);
 
       expect(createReadStream).toHaveBeenCalledWith(
@@ -114,6 +123,7 @@ describe('cache report', () => {
 
     it("shouldn't download", async () => {
       expect.hasAssertions();
+
       await cacheReport(ARCHIVED_REPORT, OPTIONS);
 
       expect(fetchReportAsStream).not.toHaveBeenCalled();
@@ -121,6 +131,7 @@ describe('cache report', () => {
 
     it('should write file', async () => {
       expect.hasAssertions();
+
       await cacheReport(ARCHIVED_REPORT, OPTIONS);
 
       await expect(exists(ARCHIVED_REPORT.path)).resolves.toBe(true);
@@ -128,6 +139,7 @@ describe('cache report', () => {
 
     it('should notify progress', async () => {
       expect.hasAssertions();
+
       await cacheReport(ARCHIVED_REPORT, OPTIONS);
 
       expect(sendHarvestJobStatusEvent).toHaveBeenCalledWith({
@@ -142,6 +154,7 @@ describe('cache report', () => {
 
     it('should be able to be aborted', async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
 
       const promise = cacheReport(ARCHIVED_REPORT, OPTIONS, timeout);
@@ -153,6 +166,7 @@ describe('cache report', () => {
 
     it('should tick timeout', async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
       const spy = vi.spyOn(timeout, 'tick');
 
@@ -170,6 +184,7 @@ describe('cache report', () => {
 
     it('should have source "remote"', async () => {
       expect.hasAssertions();
+
       const result = await cacheReport(NO_REPORT, OPTIONS);
 
       expect(result.source).toBe('remote');
@@ -178,6 +193,7 @@ describe('cache report', () => {
 
     it("shouldn't read archive", async () => {
       expect.hasAssertions();
+
       await cacheReport(NO_REPORT, OPTIONS);
 
       expect(createGunzip).not.toHaveBeenCalled();
@@ -185,6 +201,7 @@ describe('cache report', () => {
 
     it('should download', async () => {
       expect.hasAssertions();
+
       await cacheReport(NO_REPORT, OPTIONS);
 
       expect(fetchReportAsStream).toHaveBeenCalledOnce();
@@ -192,6 +209,7 @@ describe('cache report', () => {
 
     it('should write file', async () => {
       expect.hasAssertions();
+
       await cacheReport(NO_REPORT, OPTIONS);
 
       await expect(exists(NO_REPORT.path)).resolves.toBe(true);
@@ -199,6 +217,7 @@ describe('cache report', () => {
 
     it('should notify progress', async () => {
       expect.hasAssertions();
+
       await cacheReport(NO_REPORT, OPTIONS);
 
       expect(sendHarvestJobStatusEvent).toHaveBeenCalledWith({
@@ -213,6 +232,7 @@ describe('cache report', () => {
 
     it('should be able to be aborted', async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
 
       const promise = cacheReport(NO_REPORT, OPTIONS, timeout);
@@ -224,6 +244,7 @@ describe('cache report', () => {
 
     it('should tick timeout', async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
       const spy = vi.spyOn(timeout, 'tick');
 
@@ -242,6 +263,7 @@ describe('cache report', () => {
 
     it('should have source "remote"', async () => {
       expect.hasAssertions();
+
       const result = await cacheReport(REPORT, FORCE_OPTIONS);
 
       expect(result.source).toBe('remote');
@@ -250,6 +272,7 @@ describe('cache report', () => {
 
     it("shouldn't read archive", async () => {
       expect.hasAssertions();
+
       await cacheReport(REPORT, FORCE_OPTIONS);
 
       expect(createGunzip).not.toHaveBeenCalled();
@@ -257,6 +280,7 @@ describe('cache report', () => {
 
     it('should download', async () => {
       expect.hasAssertions();
+
       await cacheReport(REPORT, FORCE_OPTIONS);
 
       expect(fetchReportAsStream).toHaveBeenCalledOnce();
@@ -264,6 +288,7 @@ describe('cache report', () => {
 
     it('should write file', async () => {
       expect.hasAssertions();
+
       await cacheReport(REPORT, FORCE_OPTIONS);
 
       await expect(exists(REPORT.path)).resolves.toBe(true);
@@ -271,6 +296,7 @@ describe('cache report', () => {
 
     it('should notify progress', async () => {
       expect.hasAssertions();
+
       await cacheReport(REPORT, FORCE_OPTIONS);
 
       expect(sendHarvestJobStatusEvent).toHaveBeenCalledWith({
@@ -285,6 +311,7 @@ describe('cache report', () => {
 
     it('should be able to be aborted', async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
 
       const promise = cacheReport(REPORT, FORCE_OPTIONS, timeout);
@@ -296,6 +323,7 @@ describe('cache report', () => {
 
     it('should tick timeout', async () => {
       expect.hasAssertions();
+
       const timeout = new IdleTimeoutController();
       const spy = vi.spyOn(timeout, 'tick');
 

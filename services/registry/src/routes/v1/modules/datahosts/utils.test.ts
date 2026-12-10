@@ -24,6 +24,7 @@ vi.mock(import('~/models/datahost-release'));
 describe('assert if data host is registered', () => {
   it('should not throw if data host is registered', async () => {
     expect.assertions(1);
+
     vi.mocked(mockedDataHostModel.doesExists).mockResolvedValueOnce(true);
 
     const promise = assertDataHostRegistered('id');
@@ -33,6 +34,7 @@ describe('assert if data host is registered', () => {
 
   it('should throw if data host is not registered', async () => {
     expect.assertions(3);
+
     vi.mocked(mockedDataHostModel.doesExists).mockResolvedValueOnce(false);
 
     const promise = assertDataHostRegistered('id');
@@ -51,6 +53,7 @@ describe('assert if data host release is registered', () => {
 
   it('should not throw if release is registered', async () => {
     expect.assertions(1);
+
     vi.mocked(mockedDataHostModel.doesExists).mockResolvedValueOnce(true);
     vi.mocked(mockedDataHostReleaseModel.doesExists).mockResolvedValueOnce(
       true
@@ -63,6 +66,7 @@ describe('assert if data host release is registered', () => {
 
   it('should throw if data host is not registered', async () => {
     expect.assertions(3);
+
     vi.mocked(mockedDataHostModel.doesExists).mockResolvedValueOnce(false);
 
     const promise = assertReleaseRegistered(id);
@@ -74,6 +78,7 @@ describe('assert if data host release is registered', () => {
 
   it('should throw if release is not registered', async () => {
     expect.assertions(3);
+
     vi.mocked(mockedDataHostModel.doesExists).mockResolvedValueOnce(true);
     vi.mocked(mockedDataHostReleaseModel.doesExists).mockResolvedValueOnce(
       false
@@ -98,6 +103,7 @@ describe('assert if data host report is registered', () => {
 
   it('should not throw if report is registered', async () => {
     expect.assertions(1);
+
     vi.mocked(mockedDataHostModel.doesExists).mockResolvedValueOnce(true);
     vi.mocked(mockedDataHostReleaseModel.doesExists).mockResolvedValueOnce(
       true
@@ -111,6 +117,7 @@ describe('assert if data host report is registered', () => {
 
   it('should throw if data host release is not registered', async () => {
     expect.assertions(3);
+
     vi.mocked(mockedDataHostModel.doesExists).mockResolvedValueOnce(true);
     vi.mocked(mockedDataHostReleaseModel.doesExists).mockResolvedValueOnce(
       false
@@ -127,6 +134,7 @@ describe('assert if data host report is registered', () => {
 
   it('should throw if data host is not registered', async () => {
     expect.assertions(3);
+
     vi.mocked(mockedDataHostModel.doesExists).mockResolvedValueOnce(false);
 
     const promise = assertReportRegistered(id);
@@ -138,6 +146,7 @@ describe('assert if data host report is registered', () => {
 
   it('should throw if report is not registered', async () => {
     expect.assertions(3);
+
     vi.mocked(mockedDataHostModel.doesExists).mockResolvedValueOnce(true);
     vi.mocked(mockedDataHostReleaseModel.doesExists).mockResolvedValueOnce(
       true

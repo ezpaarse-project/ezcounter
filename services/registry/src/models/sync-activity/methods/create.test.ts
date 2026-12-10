@@ -23,6 +23,7 @@ describe('create activity for sync', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.registrySyncActivity.create).mockResolvedValueOnce(
       activity
     );
@@ -40,6 +41,7 @@ describe('create activity for sync', () => {
 
   it('should return updated report', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.registrySyncActivity.create).mockResolvedValueOnce(
       activity
     );
@@ -69,6 +71,7 @@ describe('create action of sync on host', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.registrySyncHostAction.create).mockResolvedValueOnce(
       action
     );
@@ -88,6 +91,7 @@ describe('create action of sync on host', () => {
 
   it('should return updated activity', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.registrySyncHostAction.create).mockResolvedValueOnce(
       action
     );

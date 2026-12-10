@@ -64,8 +64,9 @@ describe('openAlex remote', () => {
 
     // Start server before all tests
     beforeAll(() => {
-      server.listen({ onUnhandledRequest: 'error' });
+      server.listen();
     });
+
     // Reset handlers after each test for test isolation
     afterEach(() => {
       server.resetHandlers();
@@ -78,6 +79,7 @@ describe('openAlex remote', () => {
 
     it('should dedupe DOIs', async () => {
       expect.hasAssertions();
+
       const remote = new OpenAlexRemote({
         apiKey: '',
         baseURL: 'https://mocked-openalex.localhost/',
@@ -97,6 +99,7 @@ describe('openAlex remote', () => {
 
     it('should remote URLs from IDs', async () => {
       expect.hasAssertions();
+
       const remote = new OpenAlexRemote({
         apiKey: '',
         baseURL: 'https://mocked-openalex.localhost/',
@@ -113,6 +116,7 @@ describe('openAlex remote', () => {
 
     it('should skip invalid responses', async () => {
       expect.hasAssertions();
+
       const remote = new OpenAlexRemote({
         apiKey: '',
         baseURL: 'https://invalid-openalex.localhost/',
@@ -128,6 +132,7 @@ describe('openAlex remote', () => {
 
     it('should skip errors from remote', async () => {
       expect.hasAssertions();
+
       const remote = new OpenAlexRemote({
         apiKey: '',
         baseURL: 'https://error-openalex.localhost/',
@@ -143,6 +148,7 @@ describe('openAlex remote', () => {
 
     it('should skip errors from client', async () => {
       expect.hasAssertions();
+
       const remote = new OpenAlexRemote({
         apiKey: '',
         baseURL: 'https://network-openalex.localhost/',

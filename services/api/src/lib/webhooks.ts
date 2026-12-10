@@ -21,7 +21,7 @@ const logger = appLogger.child({ scope: 'webhooks' });
  */
 function loadBannedHosts(): RegExp[] {
   // Warn if no domains was provided
-  if (!Array.isArray(config.bannedHosts) || config.bannedHosts.length <= 0) {
+  if (!Array.isArray(config.bannedHosts) || config.bannedHosts.length === 0) {
     logger.warn(
       'No banned domains defined. Please set HOOKS_BANNED_DOMAINS or "hooks.bannedDomains" in a config file to avoid SSRF attacks'
     );

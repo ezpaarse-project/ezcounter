@@ -17,6 +17,7 @@ vi.mock(import('~/models/report/methods/extract/items'));
 describe('validate report from stream', () => {
   it('should write file into temp dir', async () => {
     expect.hasAssertions();
+
     const stream = createReadStream('/examples/reports/5.1/ir/valid.json');
 
     await validateReport(stream, { release: '5.1', reportId: 'ir' });
@@ -29,6 +30,7 @@ describe('validate report from stream', () => {
 
   it('should validate header', async () => {
     expect.hasAssertions();
+
     const stream = createReadStream('/examples/reports/5.1/ir/valid.json');
 
     await validateReport(stream, { release: '5.1', reportId: 'ir' });
@@ -38,6 +40,7 @@ describe('validate report from stream', () => {
 
   it('should validate items', async () => {
     expect.hasAssertions();
+
     const stream = createReadStream('/examples/reports/5.1/ir/valid.json');
 
     await validateReport(stream, { release: '5.1', reportId: 'ir' });
@@ -47,6 +50,7 @@ describe('validate report from stream', () => {
 
   it('should delete temporary report', async () => {
     expect.hasAssertions();
+
     const stream = createReadStream('/examples/reports/5.1/ir/valid.json');
 
     await validateReport(stream, { release: '5.1', reportId: 'ir' });
@@ -56,6 +60,7 @@ describe('validate report from stream', () => {
 
   it('should return validation errors', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportHeader).mockImplementationOnce(() => {
       validate({});
       throw new Error('Validation error', {
@@ -79,6 +84,7 @@ describe('validate report from stream', () => {
 
   it('should return basic errors', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportHeader).mockRejectedValueOnce('Unknown error');
 
     const stream = createReadStream('/examples/reports/5.1/ir/valid.json');
@@ -94,6 +100,7 @@ describe('validate report from stream', () => {
 
   it('should return generic errors', async () => {
     expect.hasAssertions();
+
     vi.mocked(extractReportItems).mockImplementationOnce(
       async function* dummy() {
         yield { item: {} as COUNTERReportItem };
@@ -114,6 +121,7 @@ describe('validate report from stream', () => {
 
   it('should throw if unable to cache report', async () => {
     expect.hasAssertions();
+
     vi.mocked(mkdir).mockRejectedValueOnce(new Error('Folder error'));
 
     const stream = createReadStream('/examples/reports/5.1/ir/valid.json');
@@ -125,6 +133,7 @@ describe('validate report from stream', () => {
 
     await expect(promise).rejects.toThrow('Folder error');
     expect(unlink).toHaveBeenCalledOnce();
+
     stream.destroy();
   });
 });

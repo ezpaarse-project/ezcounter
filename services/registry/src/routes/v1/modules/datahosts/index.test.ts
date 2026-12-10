@@ -21,6 +21,7 @@ const server = await createTestServer(async (fastify) => {
 describe('get /datahosts', () => {
   it('should return array of registered data hosts', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedDataHostModel.findAll).mockResolvedValueOnce([]);
     vi.mocked(mockedDataHostModel.countAll).mockResolvedValueOnce(0);
 
@@ -75,6 +76,7 @@ describe('post /datahosts', () => {
 
   it('should return data host', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedDataHostModel.createLocal).mockResolvedValueOnce(host);
 
     const response = await server.inject({
@@ -94,6 +96,7 @@ describe('post /datahosts', () => {
 
   it('should update data host', async () => {
     expect.hasAssertions();
+
     vi.mocked(mockedDataHostModel.createLocal).mockResolvedValueOnce(host);
 
     await server.inject({
@@ -107,6 +110,7 @@ describe('post /datahosts', () => {
 
   it('should return BAD_REQUEST if body is invalid', async () => {
     expect.hasAssertions();
+
     const response = await server.inject({
       body: [],
       method: 'POST',

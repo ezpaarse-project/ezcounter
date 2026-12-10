@@ -61,6 +61,7 @@ const server = await createTestServer(async (fastify) => {
 describe('http server', () => {
   it("should return NOT_FOUND if route doesn't exists", async () => {
     expect.hasAssertions();
+
     const response = await server.inject({
       method: 'GET',
       url: '/not-found',
@@ -74,6 +75,7 @@ describe('http server', () => {
 
   it('should return BAD_REQUEST if request is invalid', async () => {
     expect.hasAssertions();
+
     const response = await server.inject({
       method: 'POST',
       url: '/',
@@ -91,6 +93,7 @@ describe('http server', () => {
 
   it('should return INTERNAL_SERVER_ERROR if response is invalid', async () => {
     expect.hasAssertions();
+
     const response = await server.inject({
       method: 'GET',
       url: '/invalid-response',
@@ -111,6 +114,7 @@ describe('http server', () => {
 
   it('should return UNAUTHORIZED if error with UNAUTHORIZED is thrown', async () => {
     expect.hasAssertions();
+
     const response = await server.inject({
       method: 'GET',
       url: '/private',
@@ -124,6 +128,7 @@ describe('http server', () => {
 
   it('should return INTERNAL_SERVER_ERROR if error is thrown', async () => {
     expect.hasAssertions();
+
     const response = await server.inject({
       method: 'GET',
       url: '/not-implemented',
@@ -137,6 +142,7 @@ describe('http server', () => {
 
   it('should return INTERNAL_SERVER_ERROR if literal error is thrown', async () => {
     expect.hasAssertions();
+
     const response = await server.inject({
       method: 'GET',
       url: '/literal-error',

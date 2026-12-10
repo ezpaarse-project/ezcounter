@@ -17,6 +17,7 @@ vi.mock(import('~/models/report/methods/validate'));
 describe('handle Validation Request', () => {
   it('should setup TCP server before sending address', async () => {
     expect.hasAssertions();
+
     vi.mocked(receiveThroughTCP).mockResolvedValueOnce({
       addr: { address: '1.2.3.4', family: 'IPv4', port: 4567 },
       stream: new PassThrough(),
@@ -37,6 +38,7 @@ describe('handle Validation Request', () => {
 
   it('should validate once before socket is closed', async () => {
     expect.hasAssertions();
+
     vi.mocked(receiveThroughTCP).mockImplementationOnce((reply) => {
       setTimeout(() => reply?.(), 10);
 
@@ -52,11 +54,13 @@ describe('handle Validation Request', () => {
     await onValidationRequest({ release: '5', reportId: 'ir' }, meta, reply);
 
     await vi.runAllTimersAsync();
+
     expect(validateReport).toHaveBeenCalledBefore(reply);
   });
 
   it('should use expiration of message as timeout to setup TCP server', async () => {
     expect.hasAssertions();
+
     vi.mocked(receiveThroughTCP).mockResolvedValueOnce({
       addr: { address: '1.2.3.4', family: 'IPv4', port: 4567 },
       stream: new PassThrough(),

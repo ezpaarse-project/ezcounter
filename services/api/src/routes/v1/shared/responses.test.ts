@@ -26,6 +26,7 @@ describe('success responses', () => {
 
     it('should describe a response with content', () => {
       expect.hasAssertions();
+
       const response: SuccessResponse<Content> = {
         apiVersion: 1,
         content: [
@@ -46,6 +47,7 @@ describe('success responses', () => {
 
     it('should throw if no content content', () => {
       expect.hasAssertions();
+
       const response: SuccessResponse<null> = {
         apiVersion: 1,
         content: null,
@@ -62,6 +64,7 @@ describe('success responses', () => {
 
     it('should throw if status is invalid', () => {
       expect.hasAssertions();
+
       const response = {
         apiVersion: 1,
         content: null,
@@ -78,6 +81,7 @@ describe('success responses', () => {
 
     it('should describe a response with meta', () => {
       expect.hasAssertions();
+
       const response: SuccessResponse<Content, Meta> = {
         apiVersion: 1,
         content: [
@@ -101,6 +105,7 @@ describe('success responses', () => {
 
     it('should throw if no meta', () => {
       expect.hasAssertions();
+
       const response: SuccessResponse<z.infer<typeof content>, null> = {
         apiVersion: 1,
         content: [
@@ -150,6 +155,7 @@ describe('success responses', () => {
 
     it('should build valid response', () => {
       expect.hasAssertions();
+
       const response = buildResponse({ statusCode: 200 }, [{ foo: 'bar' }]);
 
       const result = expectedResponse.safeParse(response);
@@ -159,6 +165,7 @@ describe('success responses', () => {
 
     it('should build valid response with meta', () => {
       expect.hasAssertions();
+
       const response = buildResponse({ statusCode: 200 }, [{ foo: 'bar' }], {
         size: 1,
       });
@@ -174,6 +181,7 @@ describe('error responses', () => {
   describe('validation (describeErrors)', () => {
     it('should allow to describe one error', () => {
       expect.hasAssertions();
+
       const errors = describeErrors([500]);
 
       expect(errors).toHaveProperty('500');
@@ -181,6 +189,7 @@ describe('error responses', () => {
 
     it('should allow to describe multiple errors', () => {
       expect.hasAssertions();
+
       const errors = describeErrors([400, 406]);
 
       expect(errors).toHaveProperty('400');
@@ -189,6 +198,7 @@ describe('error responses', () => {
 
     it('should describe a response with error', () => {
       expect.hasAssertions();
+
       const response: ErrorResponse = {
         apiVersion: 1,
         error: {
@@ -208,6 +218,7 @@ describe('error responses', () => {
 
     it('should throw if no error', () => {
       expect.hasAssertions();
+
       const response = {
         apiVersion: 1,
         error: null,
@@ -225,6 +236,7 @@ describe('error responses', () => {
 
     it('should throw if status is invalid', () => {
       expect.hasAssertions();
+
       const response = {
         apiVersion: 1,
         error: {
@@ -255,6 +267,7 @@ describe('error responses', () => {
 
       it('should build valid response', () => {
         expect.hasAssertions();
+
         const response = buildResponse(
           { statusCode: 500 },
           new Error('Sample error')

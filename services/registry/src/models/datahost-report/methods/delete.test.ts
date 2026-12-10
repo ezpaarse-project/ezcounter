@@ -8,6 +8,7 @@ import { deleteDataHostReport } from './delete';
 describe('delete report supported by Data Host', () => {
   it('should query DB', async () => {
     expect.assertions(2);
+
     const mockedTx = mockDeep<typeof dbClient>();
     vi.mocked(dbClient.$transaction).mockImplementationOnce((exec) =>
       exec(mockedTx)
@@ -37,6 +38,7 @@ describe('delete report supported by Data Host', () => {
 
   it('should return if deleted', async () => {
     expect.assertions(1);
+
     const mockedTx = mockDeep<typeof dbClient>();
     vi.mocked(dbClient.$transaction).mockImplementationOnce((exec) =>
       exec(mockedTx)

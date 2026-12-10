@@ -12,6 +12,7 @@ import {
 describe('find all releases supported by Data Host', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHostRelease.findMany).mockResolvedValueOnce([]);
 
     await findAllDataHostRelease('id', {}, dbClient);
@@ -28,6 +29,7 @@ describe('find all releases supported by Data Host', () => {
 
   it('should return array', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHostRelease.findMany).mockResolvedValueOnce([]);
 
     const promise = findAllDataHostRelease('id', {}, dbClient);
@@ -37,6 +39,7 @@ describe('find all releases supported by Data Host', () => {
 
   it('should resolve pagination', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHostRelease.findMany).mockResolvedValueOnce([]);
 
     await findAllDataHostRelease(
@@ -60,6 +63,7 @@ describe('find all releases supported by Data Host', () => {
 
   it('should resolve filters', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHostRelease.findMany).mockResolvedValueOnce([]);
 
     const now = new Date();
@@ -97,6 +101,7 @@ describe('find all releases supported by Data Host', () => {
 describe('count all releases supported by Data Host', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce({
       releaseId: 0,
@@ -116,6 +121,7 @@ describe('count all releases supported by Data Host', () => {
 
   it('should resolve filters', async () => {
     expect.hasAssertions();
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce({
       releaseId: 0,
@@ -156,6 +162,7 @@ describe('count all releases supported by Data Host', () => {
 describe('does Data Host supports release', () => {
   it('should query DB', async () => {
     expect.assertions(1);
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce({
       releaseId: 1,
@@ -174,6 +181,7 @@ describe('does Data Host supports release', () => {
 
   it('should return true if found', async () => {
     expect.assertions(1);
+
     // @ts-expect-error Prisma types are complex
     vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce({
       releaseId: 1,
@@ -189,6 +197,7 @@ describe('does Data Host supports release', () => {
 
   it('should return false if not found', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHostRelease.count).mockResolvedValueOnce(0);
 
     const promise = doesDataHostReleaseExists(
@@ -203,6 +212,7 @@ describe('does Data Host supports release', () => {
 describe('find one release supported by Data Host', () => {
   it('should query DB', async () => {
     expect.hasAssertions();
+
     vi.mocked(dbClient.dataHostRelease.findUniqueOrThrow).mockResolvedValueOnce(
       {
         availableSince: null,

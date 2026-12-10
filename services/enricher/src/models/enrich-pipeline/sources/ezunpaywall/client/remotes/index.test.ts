@@ -10,6 +10,7 @@ vi.mock(import('./ezunpaywall'));
 describe('create store', () => {
   it('should create store', () => {
     expect.hasAssertions();
+
     createEzUnpaywallStore();
 
     expect(createStore).toHaveBeenCalledExactlyOnceWith(
@@ -26,6 +27,7 @@ describe('create store', () => {
 describe('create remote', () => {
   it('should create remote', () => {
     expect.hasAssertions();
+
     createEzUnpaywallRemote();
 
     expect(EzUnpaywallRemote).toHaveBeenCalledExactlyOnceWith(

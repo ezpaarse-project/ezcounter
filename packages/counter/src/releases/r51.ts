@@ -43,7 +43,7 @@ export async function fetchR51ReportList(
     throw new Error(`Expected "array", found "${typeof data}"`);
   }
 
-  if (data.length <= 0) {
+  if (data.length === 0) {
     throw new Error(
       `Expected "length" to be at least "1", found "${data.length}"`
     );

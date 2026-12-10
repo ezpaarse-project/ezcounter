@@ -25,8 +25,8 @@ type PlatformMatchOptions = {
 /**
  * Extract platform parameter out of the description
  *
- * @param description The description of the platform parameter
- * @param matchOptions Options to match more precisely
+ * @param description - The description of the platform parameter
+ * @param matchOptions - Options to match more precisely
  *
  * @returns The value of the param or undefined if not needed
  */
@@ -61,7 +61,7 @@ function extractPlatformParamValue(
 /**
  * Check if given release is supported by ezCOUNTER
  *
- * @param release The release to check
+ * @param release - The release to check
  *
  * @returns `true` if supported
  */
@@ -82,7 +82,7 @@ function isReleaseSupported(release: string): release is '5' | '5.1' {
 /**
  * Check if a COUNTER Registry "sushi-service" is ezCOUNTER-compliant
  *
- * @param service The service
+ * @param service - The service
  *
  * @returns If ezCOUNTER-compliant
  */
@@ -94,8 +94,8 @@ const isServiceCompliant = (service: CounterService): boolean =>
 /**
  * Format a COUNTER Registry "platform".reports to a ezCOUNTER "DataHostReport"
  *
- * @param report The report
- * @param platformId The ID of the platform having the report
+ * @param report - The report
+ * @param platformId - The ID of the platform having the report
  *
  * @returns The data needed to sync a report of the data host
  */
@@ -120,9 +120,9 @@ export function formatReport(
 /**
  * Format a COUNTER Registry "sushi-service" to a ezCOUNTER "DataHostRelease"
  *
- * @param service The service
- * @param platform The platform using the service
- * @param availableReports The reports of the service (from "platform".reports)
+ * @param service - The service
+ * @param platform - The platform using the service
+ * @param availableReports - The reports of the service (from "platform".reports)
  *
  * @returns The data needed to sync a release of the data host
  */
@@ -160,7 +160,7 @@ export function formatServiceToRelease(
 /**
  * Format required auth from multiple COUNTER Registry "sushi-service"
  *
- * @param services The services
+ * @param services - The services
  *
  * @returns The data needed to properly auth
  */
@@ -175,8 +175,8 @@ export const formatRequiredAuth = (
 /**
  * Format a COUNTER Registry "platform" to a ezCOUNTER "DataHost"
  *
- * @param platform The platform
- * @param availableReleases The releases of platform (from "sushi-service")
+ * @param platform - The platform
+ * @param availableReleases - The releases of platform (from "sushi-service")
  *
  * @returns The data needed to sync a data host
  */

@@ -10,7 +10,7 @@ import type {
 /**
  * Format a ezCOUNTER DataHostReport into sync data
  *
- * @param report The report
+ * @param report - The report
  *
  * @returns The data needed to sync a report of the data host
  */
@@ -27,8 +27,8 @@ export const formatReport = (report: DataHostReport): DataHostReportSync => ({
 /**
  * Format a ezCOUNTER DataHostRelease into sync data
  *
- * @param release The release
- * @param availableReports The reports of the release
+ * @param release - The release
+ * @param availableReports - The reports of the release
  *
  * @returns The data needed to sync a release of the data host
  */
@@ -51,8 +51,8 @@ export const formatRelease = (
 /**
  * Format a ezCOUNTER DataHost into sync data
  *
- * @param host The host
- * @param availableReleases The releases of the platform
+ * @param host - The host
+ * @param availableReleases - The releases of the platform
  *
  * @returns The data needed to sync a data host
  */

@@ -50,6 +50,7 @@ describe('harvest Process', () => {
 
   it('should ensure temporary quorum queue', async () => {
     expect.hasAssertions();
+
     const process = processHarvestQueue('foobar');
 
     await process.next();
@@ -63,6 +64,7 @@ describe('harvest Process', () => {
 
   it('should harvest report if message is present', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -78,6 +80,7 @@ describe('harvest Process', () => {
 
   it('should ack message once harvest is complete', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -96,6 +99,7 @@ describe('harvest Process', () => {
 
   it('should nack message if input is invalid', async () => {
     expect.hasAssertions();
+
     const process = processHarvestQueue('foobar');
 
     const msg = getMessage('');
@@ -110,6 +114,7 @@ describe('harvest Process', () => {
 
   it('should requeue job if endpoint is processing', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -141,6 +146,7 @@ describe('harvest Process', () => {
 
   it('should requeue job if endpoint is unavailable', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -166,6 +172,7 @@ describe('harvest Process', () => {
 
   it('should NOT requeue job if try limit is reached', async () => {
     expect.hasAssertions();
+
     const job = getJob();
     job.try = appConfig.download.maxTries;
 
@@ -183,6 +190,7 @@ describe('harvest Process', () => {
 
   it('should NOT throw if requeued failed', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -202,6 +210,7 @@ describe('harvest Process', () => {
 
   it('should delete queue if no more messages are in queue', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -220,6 +229,7 @@ describe('harvest Process', () => {
 
   it('should NOT delete queue if some messages are delayed', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -239,6 +249,7 @@ describe('harvest Process', () => {
 
   it("should throw if queue couldn't be deleted", async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -260,6 +271,7 @@ describe('harvest Process', () => {
 
   it('should close channel if no more messages are in queue', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -278,6 +290,7 @@ describe('harvest Process', () => {
 
   it('should notify that job is processing', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');
@@ -297,6 +310,7 @@ describe('harvest Process', () => {
 
   it('should notify that job is delayed', async () => {
     expect.hasAssertions();
+
     const job = getJob();
 
     const process = processHarvestQueue('foobar');

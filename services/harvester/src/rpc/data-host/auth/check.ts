@@ -27,7 +27,7 @@ export async function onCredentialsCheckRequest(
   reply: Reply<AuthCheckResponse>
 ): Promise<void> {
   try {
-    let timeout: IdleTimeoutController | undefined = undefined;
+    let timeout: IdleTimeoutController | undefined;
     if (meta.expiration) {
       const expiration = Number(meta.expiration);
       timeout = new IdleTimeoutController(expiration);

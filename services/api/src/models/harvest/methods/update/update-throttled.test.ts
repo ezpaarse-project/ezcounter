@@ -10,6 +10,7 @@ vi.mock(import('.'));
 describe('update one harvest job - throttled', () => {
   it('should merge updates', async () => {
     expect.assertions(1);
+
     vi.mocked(updateOneHarvestJob).mockRejectedValueOnce({ status: 'done' });
 
     // Send events of 2 jobs to check if updates are correctly merged by job id
@@ -65,6 +66,7 @@ describe('update one harvest job - throttled', () => {
 
   it('should throttle updates', async () => {
     expect.assertions(1);
+
     vi.mocked(updateOneHarvestJob).mockRejectedValueOnce({ status: 'done' });
 
     // Send events of 2 jobs to check if updates are correctly throttled by job id

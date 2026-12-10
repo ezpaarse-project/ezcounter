@@ -23,6 +23,7 @@ describe('update release of Data Host', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostRelease.update).mockResolvedValueOnce(release);
 
     await updateDataHostRelease(
@@ -39,6 +40,7 @@ describe('update release of Data Host', () => {
 
   it('should return updated release', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostRelease.update).mockResolvedValueOnce(release);
 
     const promise = updateDataHostRelease(
@@ -77,6 +79,7 @@ describe('unsupport Data Host Release', () => {
 
   it('should query DB', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostRelease.update).mockResolvedValueOnce(release);
 
     await unsupportDataHostRelease(
@@ -98,6 +101,7 @@ describe('unsupport Data Host Release', () => {
 
   it('should return updated release with supported set to false', async () => {
     expect.assertions(1);
+
     vi.mocked(dbClient.dataHostRelease.update).mockResolvedValueOnce(release);
 
     const promise = unsupportDataHostRelease(
