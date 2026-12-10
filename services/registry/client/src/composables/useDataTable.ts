@@ -30,7 +30,7 @@ export function useDataTable<Type>(opts: {
   state: MaybeRefOrGetter<PaginatedState<Type>>;
   status: MaybeRefOrGetter<AsyncStatus>;
 }): UseDataTableReturn {
-  const { sort, order, itemsPerPage } = opts.pagination;
+  const { page, sort, order, itemsPerPage } = opts.pagination;
 
   return {
     tableOptions: computed((): VDataTableOptions => {
@@ -45,10 +45,14 @@ export function useDataTable<Type>(opts: {
         'onUpdate:itemsPerPage': (value) => {
           itemsPerPage.value = value;
         },
+        'onUpdate:page': (value) => {
+          page.value = value;
+        },
         'onUpdate:sortBy': ([col]) => {
           sort.value = col?.key;
           order.value = col?.order;
         },
+        page: page.value,
         sortBy: sort.value
           ? [{ key: sort.value, order: order.value }]
           : undefined,

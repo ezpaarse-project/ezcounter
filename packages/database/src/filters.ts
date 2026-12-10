@@ -36,6 +36,27 @@ export function buildQueryFilter<
 }
 
 /**
+ * Shorthand to build a filter on a nullable as a boolean using common pattern
+ *
+ * @param field - The field to query
+ * @param filters - The filters
+ *
+ * @returns The query on field
+ */
+export function buildNullAsBoolFilter<
+  Target extends Record<string, unknown>,
+  Field extends string = KeysOfType<Target, unknown | null>,
+>(
+  field: Field,
+  filters: Partial<Record<Field, boolean>>
+): { not: null } | null | undefined {
+  if (filters[field] != null) {
+    return filters[field] ? { not: null } : null;
+  }
+  return undefined;
+}
+
+/**
  * Shorthand to build a Date filter using common pattern
  *
  * @param field - The field to query

@@ -21,18 +21,20 @@
     sort: 'reportId',
   });
 
+  const { queryKeys, queryParams, search } = pagination;
+
   const { state, error, asyncStatus, refetch, refresh } = useQuery({
     key: () => [
       'datahost-reports',
       release.value.dataHostId,
       release.value.releaseId,
-      ...pagination.queryOptions.keys.value,
+      ...queryKeys.value,
     ],
     query: ({ signal }) =>
       $fetch(
         `/datahosts/${release.value.dataHostId}/available-releases/${release.value.releaseId}/available-reports/`,
         {
-          query: pagination.queryOptions.params.value,
+          query: queryParams.value,
           signal,
         }
       ),
@@ -55,6 +57,7 @@
   <v-row class="mt-0">
     <v-col>
       <DataHostReportTable
+        v-model:search="search"
         :options="tableOptions"
         class="rounded-b"
         @click:create="upsertForm?.open()"

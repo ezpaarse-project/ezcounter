@@ -1,3 +1,4 @@
+import { refDebounced } from '@vueuse/core';
 import { type ComputedRef, type Ref, computed, shallowRef } from 'vue';
 
 // oxlint-disable-next-line no-magic-numbers - Default value
@@ -13,11 +14,12 @@ export type UseAPIPaginationReturn = {
   page: Ref<number>;
   /** Number of items in the table */
   itemsPerPage: Ref<number>;
-  /** Query utilities */
-  queryOptions: {
-    keys: ComputedRef<string[]>;
-    params: ComputedRef<Record<string, unknown>>;
-  };
+  /** Keys to use in query */
+  queryKeys: ComputedRef<string[]>;
+  /** Params to use in query */
+  queryParams: ComputedRef<Record<string, unknown>>;
+  /** Search */
+  search: Ref<string>;
   /** Key to sort data */
   sort: Ref<string | undefined>;
 };
@@ -39,22 +41,26 @@ export function useAPIPagination(
   const order = shallowRef(rootOpts.order ?? 'asc');
   const page = shallowRef(1);
   const sort = shallowRef(rootOpts.sort);
+  const search = shallowRef('');
+
+  const debouncedSearch = refDebounced(search, 250);
 
   return {
     itemsPerPage: count,
     order,
     page,
-    queryOptions: {
-      keys: computed(() => [
-        `count=${count.value}|order=${order.value}|page=${page.value}|sort=${sort.value}`,
-      ]),
-      params: computed(() => ({
-        count: count.value,
-        order: order.value,
-        page: page.value,
-        sort: sort.value,
-      })),
-    },
+    queryKeys: computed(() => [
+      `count=${count.value}|order=${order.value}|page=${page.value}|sort=${sort.value}|q=${debouncedSearch.value}`,
+    ]),
+    queryParams: computed(() => ({
+      count: count.value,
+      order: order.value,
+      page: page.value,
+      // oxlint-disable-next-line id-length
+      q: debouncedSearch.value || undefined,
+      sort: sort.value,
+    })),
+    search,
     sort,
   };
 }

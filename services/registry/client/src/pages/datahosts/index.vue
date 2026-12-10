@@ -4,6 +4,13 @@
   import { useTemplateRef } from 'vue';
   import { useI18n } from 'vue-i18n';
 
+  import type { DataHost } from '@ezcounter/dto/models/datahost';
+
+  import type {
+    PaginationMeta,
+    SuccessResponse,
+  } from '~/routes/v1/shared/responses';
+
   import DataHostFormCreateDialog from '@/components/datahost/FormCreateDialog.vue';
   import DataHostFormDeleteDialog from '@/components/datahost/FormDeleteDialog.vue';
   import DataHostTable from '@/components/datahost/Table.vue';
@@ -20,11 +27,16 @@
     sort: 'name',
   });
 
+  const { queryKeys, queryParams, search } = pagination;
+
   const { state, asyncStatus, refetch, refresh } = useQuery({
-    key: () => ['datahosts', ...pagination.queryOptions.keys.value],
+    key: () => ['datahosts', ...queryKeys.value],
+    placeholderData: (
+      previous: SuccessResponse<DataHost[], PaginationMeta> | undefined
+    ) => previous,
     query: ({ signal }) =>
       $fetch('/datahosts/', {
-        query: pagination.queryOptions.params.value,
+        query: queryParams.value,
         signal,
       }),
   });
@@ -35,8 +47,6 @@
     status: asyncStatus,
   });
 
-  // TODO: pagination is borked
-
   useHead({
     title: () => t('app.nav.datahosts'),
   });
@@ -44,6 +54,7 @@
 
 <template>
   <DataHostTable
+    v-model:search="search"
     :options="tableOptions"
     @click:create="createForm?.open()"
     @click:delete="deleteForm?.open($event)"

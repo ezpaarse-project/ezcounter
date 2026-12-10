@@ -1,6 +1,5 @@
 <script setup lang="ts" generic="Multiple extends boolean = false">
   import { shallowRef } from 'vue';
-  import { VMonthPicker } from 'vuetify/labs/VMonthPicker';
 
   type Value = Multiple extends true ? string[] : string;
 
@@ -50,7 +49,7 @@
       />
     </template>
 
-    <VMonthPicker
+    <v-month-picker
       v-model="month"
       :multiple
       @update:model-value="isOpen = false"

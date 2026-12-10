@@ -1,5 +1,12 @@
 <script setup lang="ts">
-  import { mdiDelete, mdiMagnify, mdiPlus, mdiRefresh } from '@mdi/js';
+  import {
+    mdiCheck,
+    mdiClose,
+    mdiDelete,
+    mdiMagnify,
+    mdiPlus,
+    mdiRefresh,
+  } from '@mdi/js';
   import { computed } from 'vue';
   import { useI18n } from 'vue-i18n';
 
@@ -29,6 +36,11 @@
       value: 'name',
     },
     {
+      title: t('datahosts.table.columns.enabled.label'),
+      value: 'enabled',
+    },
+    {
+      align: 'end',
       title: t('datahosts.table.columns.availableReleaseIds.label'),
       value: '_availableReleaseIds',
     },
@@ -41,11 +53,7 @@
 </script>
 
 <template>
-  <v-data-table-server
-    :headers
-    v-bind="options"
-    @update:options="$emit('click:refresh', false)"
-  >
+  <v-data-table-server :headers v-bind="options">
     <template #top>
       <v-toolbar
         :title="t('datahosts.table.title')"
@@ -101,6 +109,13 @@
         size="small"
         class="ml-2"
       />
+    </template>
+
+    <template #[`item.enabled`]="{ value, item }">
+      <v-icon v-if="value === true" :icon="mdiCheck" color="green" />
+      <v-icon v-if="value === false" :icon="mdiClose" color="red" />
+
+      {{ t(`datahosts.table.columns.enabled.states.${value}`) }}
     </template>
 
     <template #[`item.#actions`]="{ item }">

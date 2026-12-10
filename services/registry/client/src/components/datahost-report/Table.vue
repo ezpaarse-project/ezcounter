@@ -62,11 +62,7 @@
 </script>
 
 <template>
-  <v-data-table-server
-    :headers
-    v-bind="options"
-    @update:options="$emit('click:refresh', false)"
-  >
+  <v-data-table-server :headers v-bind="options">
     <template #top>
       <v-toolbar
         :title="t('datahost-reports.table.title')"

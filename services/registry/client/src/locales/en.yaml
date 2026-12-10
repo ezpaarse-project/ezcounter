@@ -20,6 +20,11 @@ datahosts:
     columns:
       name:
         label: Name
+      enabled:
+        label: Harvest enabled
+        states:
+          true: Yes
+          false: No
       availableReleaseIds:
         label: Releases available
       actions:
@@ -35,7 +40,7 @@ datahosts:
       refresh:
         label: Refresh data
       search:
-        label: Search (WIP)
+        label: Search
 
   form:
     fields:
@@ -320,7 +325,7 @@ datahost-reports:
       refresh:
         label: Refresh data
       search:
-        label: Search (WIP)
+        label: Search
 
 counter:
   params:

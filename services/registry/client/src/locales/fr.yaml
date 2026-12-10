@@ -20,6 +20,11 @@ datahosts:
     columns:
       name:
         label: Nom
+      enabled:
+        label: Moissonnage actif
+        states:
+          true: Oui
+          false: Non
       availableReleaseIds:
         label: Versions disponibles
       actions:
@@ -35,7 +40,7 @@ datahosts:
       refresh:
         label: Rafraîchir les données
       search:
-        label: Recherche (WIP)
+        label: Recherche
 
   form:
     fields:
@@ -320,7 +325,7 @@ datahost-reports:
       refresh:
         label: Rafraîchir les données
       search:
-        label: Recherche (WIP)
+        label: Recherche
 
 counter:
   params:
