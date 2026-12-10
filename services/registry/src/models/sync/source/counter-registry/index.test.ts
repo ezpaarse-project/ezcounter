@@ -199,6 +199,6 @@ describe('fetch data hosts', () => {
 
     const promise = Array.fromAsync(remote.fetchHostSyncData());
 
-    await expect(promise).rejects.toThrow('Failed to fetch');
+    await expect(promise).rejects.toThrow('fetch failed');
   });
 });

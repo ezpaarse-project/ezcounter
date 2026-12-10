@@ -46,7 +46,7 @@ function setupElasticSearch(): Client {
       ? { apiKey: config.apiKey }
       : { password: config.password, username: config.username },
     nodes: config.nodes.map((node) => ({
-      ssl: {
+      tls: {
         rejectUnauthorized: node.tls?.rejectUnauthorized ?? false,
       },
       url: new URL(node.url),
@@ -80,20 +80,23 @@ export { type estypes as elastic } from '@elastic/elasticsearch';
 export async function esPing(): Promise<
   Omit<Heartbeat, 'nextAt' | 'updatedAt'>
 > {
-  const { body } = await esClient.cluster.stats<elastic.ClusterStatsResponse>();
+  const {
+    nodes: { versions, fs },
+    cluster_name,
+  } = await esClient.cluster.stats();
 
   return {
     filesystems: [
       {
-        available: body.nodes.fs.available_in_bytes,
+        available: fs.available_in_bytes ?? 0,
         name: 'elastic',
-        total: body.nodes.fs.total_in_bytes,
-        used: body.nodes.fs.total_in_bytes - body.nodes.fs.available_in_bytes,
+        total: fs.total_in_bytes ?? 0,
+        used: (fs.total_in_bytes ?? 0) - (fs.available_in_bytes ?? 0),
       },
     ],
-    hostname: body.cluster_name,
+    hostname: cluster_name,
     service: 'elastic',
-    version: body.nodes.versions.at(0),
+    version: versions.at(0),
   };
 }
 
@@ -118,28 +121,28 @@ export type BulkIndexResult = {
 export async function esBulkIndex(
   operations: BulkIndexOperation[]
 ): Promise<BulkIndexResult> {
-  const { body } = await esClient.bulk<elastic.BulkResponse>({
+  const { items } = await esClient.bulk<elastic.BulkResponse>({
     body: operations.flatMap(({ action: index, document }) => [
       { index },
       document,
     ]),
   });
 
-  const items: BulkIndexResult = {
+  const results: BulkIndexResult = {
     created: [],
     errors: [],
     updated: [],
   };
 
-  for (const { index } of body.items) {
+  for (const { index } of items) {
     const { result, error, _id: id } = index ?? {};
     if (result && id) {
       switch (result) {
         case 'created':
-          items.created.push(id);
+          results.created.push(id);
           break;
         case 'updated':
-          items.updated.push(id);
+          results.updated.push(id);
           break;
 
         default:
@@ -148,11 +151,11 @@ export async function esBulkIndex(
     }
 
     if (error) {
-      const err = new Error(error.reason);
+      const err = new Error(error.reason ?? 'Unknown error from ElasticSearch');
       err.name = error.type;
-      items.errors.push(err);
+      results.errors.push(err);
     }
   }
 
-  return items;
+  return results;
 }

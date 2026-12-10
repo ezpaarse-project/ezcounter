@@ -40,6 +40,8 @@ permissions:
     build: false
   prisma:
     build: false
+  tsdown:
+    skills: false
 
 minimumReleaseAge: 60
 minimumReleaseAgeExclude:
